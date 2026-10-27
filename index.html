@@ -126,8 +126,8 @@
         <a class="door" href="#hold" data-nav="hold">
           <span class="door-emoji" aria-hidden="true">🤲</span>
           <span class="door-body">
-            <span class="door-tag">Safety first</span><span class="door-title">How to hold animals safely</span>
-            <span class="door-desc">Goats, bunnies, chickens, ducks, piglets and more, step by step.</span>
+            <span class="door-tag">Safety first</span><span class="door-title">Meet &amp; hold the animals safely</span>
+            <span class="door-desc">Petting zoo friends you can hold, farm-only friends you just say hi to, and our helper rules.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -235,7 +235,7 @@
         <div class="section-head">
           <a class="back-up" href="#lessons" data-nav="lessons">← Lessons</a>
           <h2>How to hold the animals</h2>
-          <p>Calm voice. Soft hands. Always with a grown-up nearby. Same protocol we teach helpers on Critters on Call.</p>
+          <p>Calm voice. Gentle hands. Always listen to the helper. Same rules we teach our helpers on Critters on Call.</p>
         </div>
         <div id="hold-list"></div>
       </section>
@@ -245,7 +245,7 @@
         <div class="section-head">
           <a class="back-up" href="#lessons" data-nav="lessons">← Lessons</a>
           <h2>25 farm animal facts</h2>
-          <p>Real herd knowledge from Sheehan Homestead — goats, ducks, Pyrenees, chickens, bunnies, and more.</p>
+          <p>Real herd knowledge from Sheehan Homestead: goats, bunnies, chicks, chickens, ducks, geese, our pig and the Pyrenees.</p>
         </div>
         <div id="facts-list"></div>
       </section>
@@ -555,29 +555,49 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("hashchange", navFromHash);
   navFromHash();
 
-  /* How to hold */
+  /* How to hold: rules first, then mobile petting zoo (pick-up OK), then Visit-Us-only friends */
   var HOLDS = [
-    { emoji: "🐐", tag: "Goats · Nigerian Dwarf", title: "Scoop chest + caboose",
+    { group: "Our farm rules", note: "Short and simple. Our helpers keep every animal (and every kid) happy." },
+    { emoji: "⭐", tag: "Everyone, every visit", title: "The 5 golden rules",
       steps: [
-        "Stand beside the goat — calm voice, no chasing.",
+        "Always listen to the helper. They know each animal by name.",
+        "Gentle hands. Soft pets, slow moves, inside voices.",
+        "No feeding unless a helper says so. Some snacks make animals sick.",
+        "Geese go to helpers only. Please don't pick them up.",
+        "Don't touch the pig. You can wave and say hi!"
+      ],
+      never: "Never chase, grab, squeeze, or pick up an animal a helper hasn't handed you." },
+    { group: "Mobile petting zoo: friends you can hold", note: "These are the cuddle crew we bring to parties, schools and events. A helper hands them to you while you sit or kneel." },
+    { emoji: "🐐", tag: "Dwarf goats", title: "Scoop chest + caboose",
+      steps: [
+        "Sit or kneel. Let the helper bring the goat to you.",
         "Slide one arm under the chest (behind the front legs).",
         "Support the hindquarters (the caboose) with your other arm.",
         "Hold close to your body. Set rear feet down first.",
-        "Latch pens — these little escape artists love an open gate."
+        "Latch pens. These little escape artists love an open gate."
       ],
       never: "Never lift by horns, collar, or tail. Never drag." },
     { emoji: "🐰", tag: "Bunnies", title: "Chest + hindquarters",
       steps: [
         "Sit or kneel so you're low and calm.",
         "Support the chest with one hand.",
-        "Cup the hindquarters (caboose) with the other — backs are delicate.",
+        "Cup the hindquarters (caboose) with the other. Bunny backs are delicate.",
         "Hold close to your body. Soft pets on back or head.",
-        "Set rear feet first, then front — never drop."
+        "Set rear feet first, then front. Never drop."
       ],
       never: "Never pick up by the ears. Never dangle. Never chase." },
-    { emoji: "🐔", tag: "Chickens", title: "Both hands, wings tucked",
+    { emoji: "🐣", tag: "Chicks", title: "Cupped hands, like a nest",
       steps: [
-        "Approach slowly from the side — no dive-bombs.",
+        "Sit down first. Chicks are tiny and wiggly.",
+        "Make a little nest with both hands.",
+        "Let the helper set the chick in your hands.",
+        "Keep hands low, close to your lap. One finger for soft pets.",
+        "Hand the chick back to the helper when you're done."
+      ],
+      never: "Never squeeze. Never stand up holding a chick. Never toss or drop." },
+    { emoji: "🐔", tag: "Fancy chickens · Silkie, Serama, Bantam, Cochin", title: "Both hands, wings tucked",
+      steps: [
+        "Approach slowly from the side. No dive-bombs.",
         "Use both hands. Tuck wings gently against the body.",
         "Support the feet from underneath.",
         "Keep the bird upright and close to you.",
@@ -586,43 +606,61 @@ if ("serviceWorker" in navigator) {
       never: "Never one-handed wing grabs. Never by the beak or feet alone." },
     { emoji: "🦆", tag: "Ducks", title: "Wings in, belly support",
       steps: [
-        "Corral gently — ducks prefer a calm scoop to a chase.",
+        "Let the helper corral the duck. Ducks like a calm scoop, not a chase.",
         "Both hands: wings tucked, belly and feet supported.",
-        "Keep the head free; don't squeeze the chest hard.",
+        "Keep the head free; don't squeeze the chest.",
         "Carry low and steady to the pen or pond edge.",
-        "Feet down first on soft ground or shallow water edge."
+        "Feet down first on soft ground."
       ],
       never: "Never swing by the wings or neck. No one-hand grabs." },
-    { emoji: "🐷", tag: "Piglets", title: "Football hold (belly up support)",
+    { emoji: "🪿", tag: "Geese · helpers only", title: "Watch, wave, let the helper hold",
       steps: [
-        "Kneel. Let the piglet settle — they wriggle when scared.",
-        "Scoop under the belly with both arms / a secure football hold.",
-        "Support the chest and hind so they can't reverse out.",
-        "Keep them close; talk soft. Short carries only.",
-        "Set all four feet down together on solid ground."
+        "Geese are big, strong and honky. Only our helpers and staff handle them.",
+        "Stand back and let the helper bring the goose close.",
+        "If the helper says OK, one soft pet on the back.",
+        "Keep fingers away from the beak.",
+        "If a goose hisses, step back slowly. That means \"give me space.\""
       ],
-      never: "Never by the ears, tail, or a single leg. No dangling." },
-    { emoji: "🐹", tag: "Guinea pigs", title: "Two-hand scoop",
+      never: "Never pick up, chase, or corner a goose." },
+    { group: "Visit Us only: say hi at the farm", note: "These friends stay home in Callahan. You meet them when you come see us, and this is different from the petting zoo: no picking up." },
+    { emoji: "🐕", tag: "Great Pyrenees · farm only", title: "How to greet a Pyrenees",
       steps: [
-        "Cup both hands under the belly — full body support.",
-        "Keep them against your chest so they feel secure.",
-        "Move slow; guinea pigs startle at sudden lifts.",
-        "Pet gently on the back once settled.",
-        "Return to a soft, enclosed spot — no high drops."
+        "Ask the helper first. Wait for a yes.",
+        "Stand still and let the dog come to you.",
+        "Hold out a loose fist, low, for a sniff.",
+        "Pet the side of the neck or the chest. Slow, soft strokes.",
+        "No hugs around the neck. They're working dogs guarding the herd."
       ],
-      never: "Never squeeze. Never drop from height. Never grab by scruff alone." },
-    { emoji: "🐑", tag: "Sheep / lambs (when on visit)", title: "Chest + rump, stay low",
+      never: "Never run at, climb on, or reach over a Pyrenees' head." },
+    { emoji: "🐐", tag: "Rowdy goats · farm only", title: "Pet over the fence",
       steps: [
-        "Kneel or crouch — don't try a high lift.",
-        "Arm under chest, other hand supporting the rump.",
-        "Keep the head free and the body level.",
-        "Short, calm carries to a pen or photo spot.",
-        "Feet down together; give them a second to stand."
+        "These are our bigger, bouncier goats. They stay in their pen.",
+        "Stand at the fence and let the goat come to you.",
+        "Flat hand, pet the neck or the side of the shoulder.",
+        "Keep fingers and clothes out of reach. Goats nibble!",
+        "Step back if they push or jump. That's just goat play."
       ],
-      never: "Never by the wool alone or by horns. No dragging." }
+      never: "Never climb the fence, grab horns, or pet the top of the head (that's a head-butt invite)." },
+    { emoji: "🐷", tag: "Our pig · farm only", title: "Cutie pie. Do not touch.",
+      steps: [
+        "Our pig lives on the farm only, in his own space away from the others.",
+        "Look, wave, and say hi from outside his pen.",
+        "With a helper's OK, you can toss him an egg or a bit of his food.",
+        "Toss, don't hand-feed. Keep hands outside the fence.",
+        "Petting is just for Michael. The pig is his best friend."
+      ],
+      never: "Never touch, pet, or reach into the pig's pen." }
   ];
   var holdList = document.getElementById("hold-list");
   HOLDS.forEach(function (h) {
+    if (h.group) {
+      holdList.innerHTML +=
+        '<div class="section-head" style="margin-top:1.25rem">' +
+        '<h2>' + h.group + '</h2>' +
+        '<p>' + h.note + '</p>' +
+        '</div>';
+      return;
+    }
     var steps = h.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
     holdList.innerHTML +=
       '<article class="hold-card">' +
@@ -638,7 +676,7 @@ if ("serviceWorker" in navigator) {
   var FACTS = [
     { e: "🐐", t: "Goats", title: "Boys corral travel set", body: "A set of four boy goats often travel together for Critters on Call visits — about 30–40 lb each." },
     { e: "🐐", t: "Goats", title: "Nigerian Dwarf standouts", body: "Our Nigerian Dwarf goats are S-tier for kid-friendly farm visits — small, calm, and easy to hold." },
-    { e: "🐐", t: "Goats", title: "Clever goats", body: "Some goats are very smart — watch the clever ones. They figure out gates before you do." },
+    { e: "🐐", t: "Goats", title: "Rowdy goats stay home", body: "Our bigger, rowdy goats live on the farm. You pet them over the fence when you come visit us." },
     { e: "🐐", t: "Goats", title: "Not every goat travels", body: "In some trios, only one goat is comfortable going off-farm. The others prefer to stay home." },
     { e: "🐰", t: "Bunnies", title: "Colony life", body: "Our rabbits live together in a bunny hut as a colony — social, not solo cages. Guests often rehome bunnies to us." },
     { e: "🐰", t: "Bunnies", title: "Teeth never stop", body: "A rabbit's teeth grow their whole life. They need hay, wood, or safe chew toys so teeth stay the right length." },
@@ -647,16 +685,16 @@ if ("serviceWorker" in navigator) {
     { e: "🐰", t: "Bunnies", title: "About a dozen", body: "The homestead keeps roughly ~12 bunnies — soft, calm, and perfect for gentle hands." },
     { e: "🐰", t: "Bunnies", title: "Never by the ears", body: "Never pick up a bunny by the ears. Support the chest and the hindquarters — the caboose!" },
     { e: "🦆", t: "Ducks", title: "About ~20 ducks", body: "The homestead keeps about ~20 ducks — Pekin-heavy, plus runners, mallards, and Muscovy." },
-    { e: "🦆", t: "Ducks", title: "Muscovy stars", body: "A Muscovy duck stars in Evade Elon. Muscovy pairs are easy for kids to remember on farm visits." },
+    { e: "🐣", t: "Chicks", title: "Tiny peepers", body: "Chicks peep to talk to each other. Soft peeps mean happy; loud peeps mean I need my friends. Always sit down to hold one." },
     { e: "🦆", t: "Ducks", title: "Muscovies hiss", body: "Muscovy ducks hiss more than they quack — a fun fact kids learn in Critters Play." },
-    { e: "🐔", t: "Chickens", title: "Serama, Silkie & RIR", body: "Petting-zoo chickens include tiny Serama show birds, fluffy Silkies, and classic Rhode Island Reds." },
+    { e: "🐔", t: "Chickens", title: "Designer cutie chickens", body: "Our petting-zoo chickens are fancy breeds: fluffy Silkies, tiny Seramas, little Bantams and big, feathery-footed Cochins." },
     { e: "🐔", t: "Chickens", title: "About ~10 zoo chickens", body: "About ~10 petting-zoo chickens travel with Critters on Call and Ann-Marie's STEM framing." },
     { e: "🐔", t: "Chickens", title: "Silkies are fluffy", body: "Silkies are famous for fluffy feathers that feel like soft fur — kids love gentle pets." },
     { e: "🐕", t: "Pyrenees", title: "Lead guardian", body: "A Lead Guardian Great Pyrenees watches the red barn under the live oak — soft with kids, serious about the herd." },
     { e: "🐕", t: "Pyrenees", title: "Guardian trio", body: "A trio of Great Pyrenees guards the homestead. In Pyrenees Guard, kids unlock more guardian dogs as scores climb." },
     { e: "🐕", t: "Pyrenees", title: "Livestock guardians", body: "Great Pyrenees were bred to guard flocks. Soft with kids, serious about the herd — that's the homestead vibe." },
-    { e: "🐷", t: "Piglets", title: "Meet the swine", body: "Piglet visits are a try-a-new-service favorite — curious noses, short cuddles, and lots of giggles." },
-    { e: "🐹", t: "Guinea pigs", title: "Wheek for treats", body: "Guinea pigs often wheek (a happy squeak) when they hear food bags — they recognize routines fast." },
+    { e: "🐷", t: "Pig", title: "Look, don't touch", body: "Our pig is a farm-only cutie pie. Guests can toss him an egg or a bit of food with a helper's OK, but only Michael gets to pet him." },
+    { e: "🪿", t: "Geese", title: "Honk means hello (or back up)", body: "Geese are the farm's loud alarm system. They're handled by our helpers only, so watch, wave, and give them space." },
     { e: "🏡", t: "Homestead", title: "Callahan, Florida", body: "Sheehan Homestead sits at 44065 Cushman Road in Callahan, FL — an educational farm near Jacksonville." },
     { e: "🔬", t: "STEM", title: "STEM on Call", body: "Ann-Marie (STEM educator / COO) frames visits with STEM on Call; Critters on Call brings the mobile petting zoo to schools and communities." },
     { e: "🎫", t: "Gold", title: "Gold is membership + gift + ticket", body: "A Gold card is about membership value — farm gifts, tickets, and member pricing. Ask at the homestead or see services." },
