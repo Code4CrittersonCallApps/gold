@@ -351,3 +351,17 @@ body.sheet-open { overflow: hidden; }
 .contact-sheet-grab { width: 2.4rem; height: 0.28rem; border-radius: 99px; background: var(--border); margin: 0.25rem auto 0.7rem; }
 .contact-sheet-panel h2 { font-size: 1.2rem; margin: 0 0 0.25rem; }
 .contact-sheet-sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.55rem; line-height: 1.4; }
+
+/* Parent gate (v8) */
+.grownup-btn { margin-left: auto; flex: none; border: 1px solid var(--gold-ring); background: transparent; color: var(--gold); font: inherit; font-size: 0.78rem; font-weight: 600; border-radius: 99px; padding: 0.35rem 0.7rem; cursor: pointer; }
+.grownup-btn.is-open { background: var(--gold-soft); }
+.gate { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,9,7,0.82); }
+.gate[hidden] { display: none !important; }
+.gate-panel { width: min(24rem, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.4rem 1.2rem 1.1rem; text-align: center; }
+.gate-panel h2 { font-size: 1.35rem; margin: 0.4rem 0 0.3rem; }
+.gate-panel .btn { margin-top: 0.6rem; }
+.gate-logo { border-radius: 50%; }
+.gate-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.4; margin: 0 0 0.6rem; }
+.gate-q { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--gold); margin: 0.4rem 0 0.6rem; }
+#gate-answer { text-align: center; font-size: 1.3rem; }
+.gate-err { color: #e88a7a; font-size: 0.85rem; margin: 0.45rem 0 0; }

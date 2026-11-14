@@ -1,15 +1,17 @@
 /* Gold Games config. Edit this list to swap games; the page renders it.
-   Three live games only. Critter Match lives under Lessons. Ducks to Bed is free Critters Play. */
-window.GOLD_PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
+   Three live games, hosted inside Gold at /gold/games/ so they work offline and open in-app.
+   Critter Match lives under Lessons (games/critter-match.html). Ducks to Bed stays in the free Critters Play arcade.
+   Kids' rewards are fixed Farm Stars (no chance). The gift wheel is for grown-ups behind the parent gate. */
+window.GOLD_PLAY = "games/";
 window.GOLD_GAMES = [
   {
     id: "pyrenees",
-    title: "Pyrenees Guard",
+    title: "Homestead Defender",
     problem: "Earn game",
     solves: "For the kid who wants to earn something",
-    note: "Beat 400 in one run to unlock Stead Spin. Prizes are real and claimed at the farm.",
-    href: "pyrenees-guard.html",
-    thumb: "assets/sophie.png",
+    note: "Start with Betty. Unlock Gus at 250 and Sophie at 500. Beat 400 in one run for a Farm Star.",
+    href: "homestead-defender.html",
+    thumb: "games/assets/betty.png",
     tone: "earn",
     status: "live"
   },
@@ -18,7 +20,7 @@ window.GOLD_GAMES = [
     title: "Barncat Defender",
     problem: "Calm-down game",
     solves: "For the kid who needs to calm down",
-    note: "Slow, easy and gentle, with soft music. No rush.",
+    note: "Slow, easy and gentle, with soft music. No rush. Beat 300 for a Farm Star.",
     href: "barn-cat.html?calm=1",
     emoji: "🐈‍⬛",
     tone: "calm",
@@ -29,7 +31,7 @@ window.GOLD_GAMES = [
     title: "Evade Elon",
     problem: "Focus game",
     solves: "For the kid who needs to lock in and focus",
-    note: "The hard one. Feed the crew and dodge Elon. Beat 600 to unlock Stead Spin.",
+    note: "The hard one. Feed the crew and dodge Elon. Beat 600 for a Farm Star.",
     href: "evade-elon.html",
     emoji: "🦆",
     tone: "focus",

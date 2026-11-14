@@ -16,10 +16,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/styles.css?v=7" />
+<link rel="stylesheet" href="css/fonts.css?v=1" />
+<link rel="stylesheet" href="css/styles.css?v=8" />
 </head>
 <body>
 <div class="app">
@@ -32,6 +30,7 @@
           <span class="brand-sub">Sheehan Homestead · Callahan, FL</span>
         </span>
       </a>
+      <button type="button" class="grownup-btn" id="grownup-btn" aria-label="Grown-ups area">🔒 Grown-ups</button>
     </div>
   </header>
 
@@ -41,7 +40,7 @@
         <div class="kicker">Personal gift</div>
         <h2 id="gift-title">Gifted to Miss Lisa</h2>
         <p id="gift-note">A gift from Sheehan Homestead. This Gold access is yours: play, learn, spin, and share with a friend.</p>
-        <a class="btn btn-primary btn-block" id="gift-cta" href="#wheels" data-nav="wheels" hidden style="margin-top:0.6rem">Spin your wheel</a>
+        <a class="btn btn-primary btn-block" id="gift-cta" href="#wheels" data-nav="wheels" data-gate hidden style="margin-top:0.6rem">Spin your wheel</a>
       </div>
 
       <!-- HOME: four clean tiles, each with a cliff note. Click to drill down. -->
@@ -72,7 +71,7 @@
         <a class="door" href="#perks" data-nav="perks">
           <span class="door-emoji" aria-hidden="true">🎫</span>
           <span class="door-body">
-            <span class="door-tag">What's included</span><span class="door-title">Perks</span>
+            <span class="door-tag">Grown-ups · What's included</span><span class="door-title">Perks</span>
             <span class="door-desc">Free $25 ticket, free $25 gift, about 40% off mobile/camps/field trips/tutoring, plus one gift wheel.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
@@ -86,12 +85,12 @@
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
         <div class="btn-row">
-          <button class="btn btn-outline btn-block" type="button" id="share-home">Share Gold with a friend</button>
+          <button class="btn btn-outline btn-block" type="button" id="share-home" data-gate>Share Gold with a friend</button>
           <button class="btn btn-primary btn-block" type="button" data-contact="Book a service">See services &amp; book</button>
         </div>
         <p class="footer-tiny">Sheehan Homestead · Critters on Call · In Critters We Trust<br />
-          <a href="tel:9142631311">914-263-1311</a> ·
-          <a href="https://www.sheehanhomestead.com" target="_blank" rel="noopener">sheehanhomestead.com</a> ·
+          <a href="tel:9142631311" data-gate>914-263-1311</a> ·
+          <a href="https://www.sheehanhomestead.com" target="_blank" rel="noopener" data-gate>sheehanhomestead.com</a> ·
           <a href="privacy/">Privacy</a>
         </p>
       </section>
@@ -105,11 +104,11 @@
         </div>
         <div id="games-list"></div>
         <details class="fine">
-          <summary>How earning works</summary>
-          <p>Beat a game's score in one run and Stead Spin opens on that game. Prizes are real and claimed in person at the farm, like a petting zoo visit or a farm gift. Show the screen.</p>
-          <p><a href="#wheels" data-nav="wheels">Your gift wheel →</a></p>
+          <summary>How Farm Stars work</summary>
+          <p>Beat a game's goal in one run and you always earn a Farm Star. No luck involved. Your stars are saved on this device.</p>
         </details>
-        <p class="footer-tiny"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener">More games in the free Critters Play arcade</a> (Ducks to Bed and more)</p>
+        <p class="footer-tiny" id="farm-stars"></p>
+        <p class="footer-tiny"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener" data-gate>Grown-ups: more games in the free Critters Play arcade</a></p>
       </section>
 
       <!-- LESSONS -->
@@ -135,13 +134,13 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
-        <a class="door" href="https://code4crittersoncallapps.github.io/critters-play/critter-match.html" target="_blank" rel="noopener">
+        <a class="door" href="games/critter-match.html">
           <span class="door-emoji" aria-hidden="true">🎯</span>
           <span class="door-body">
             <span class="door-tag">Matching</span><span class="door-title">Matching lesson: Critter Match</span>
             <span class="door-desc">Match our animals to learn their names and faces.</span>
           </span>
-          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
       </section>
 
@@ -216,7 +215,7 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
-        <a class="door" href="sms:9142631311">
+        <a class="door" href="sms:9142631311" data-gate>
           <span class="door-emoji" aria-hidden="true">💬</span>
           <span class="door-body">
             <span class="door-tag">Refer</span><span class="door-title">Know a school or church?</span>
@@ -251,9 +250,9 @@
         <div class="section-head">
           <a class="back-up" href="#perks" data-nav="perks">← Perks</a>
           <h2>Your gift wheel</h2>
-          <p>One gift wheel. Gold members get one spin every month. Prizes are claimed in person at the farm.</p>
+          <p>For grown-ups. One spin a month, claimed in person at the farm.</p>
         </div>
-        <a class="door" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/" target="_blank" rel="noopener" id="gift-door">
+        <a class="door" href="https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/" target="_blank" rel="noopener" id="gift-door" data-gate>
           <span class="door-emoji" aria-hidden="true">🎁</span>
           <span class="door-body">
             <span class="door-tag" id="gift-status">1 spin this month</span><span class="door-title">Gift wheel · Stead Spin</span>
@@ -266,10 +265,17 @@
           <p>Give someone their own spin on the gift wheel. They get a link with their name on it.</p>
           <label class="field-label" for="send-name">Their first name</label>
           <input class="field" id="send-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Jake" />
-          <button class="btn btn-primary btn-block" type="button" id="send-btn">Send a gift wheel</button>
+          <button class="btn btn-primary btn-block" type="button" id="send-btn" data-gate>Send a gift wheel</button>
           <p class="send-out" id="send-out" hidden></p>
         </div>
-        <p class="footer-tiny">One spin per month on this device · Free Spin doesn't count · honor system</p>
+        <details class="fine" id="wheel-rules">
+          <summary>Official rules (short)</summary>
+          <p>Open to adults 18+. Spins are limited per device each calendar month and reset on the 1st (Eastern time). Free Spin doesn't count.</p>
+          <p>Each slice shows its prize. Odds vary by prize. Prizes are claimed in person at Sheehan Homestead or a Critters on Call event, have no cash value and are valid through the end of the month won.</p>
+          <p>To claim, show the win screen to our staff or message us a screenshot. No review or purchase is ever required to claim.</p>
+          <p>Sponsor: Sheehan Homestead LLC, Callahan, FL.</p>
+        </details>
+        <p class="footer-tiny"><strong>No purchase necessary. Google is not a sponsor.</strong></p>
       </section>
     </div>
   </main>
@@ -315,6 +321,26 @@
     </div>
   </nav>
 </div>
+<div class="gate" id="gate" hidden>
+  <div class="gate-panel" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <img src="assets/pyrenees-logo.png" alt="" width="56" height="56" class="gate-logo" />
+    <div id="gate-welcome">
+      <h2 id="gate-title">Who's using Gold?</h2>
+      <p class="gate-sub">Kids can play the games and lessons. Perks, the gift wheel, booking and contact links are for grown-ups.</p>
+      <button class="btn btn-primary btn-block" type="button" id="gate-kid">I'm a kid · let's play</button>
+      <button class="btn btn-outline btn-block" type="button" id="gate-adult">I'm a grown-up</button>
+    </div>
+    <form id="gate-check" hidden autocomplete="off">
+      <h2>Grown-ups only</h2>
+      <p class="gate-sub">Please answer to continue.</p>
+      <label class="gate-q" for="gate-answer" id="gate-q">What is 13 × 7?</label>
+      <input class="field" id="gate-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" />
+      <p class="gate-err" id="gate-err" role="alert" hidden>Not quite. Try this one.</p>
+      <button class="btn btn-primary btn-block" type="submit" id="gate-ok">Continue</button>
+      <button class="btn btn-ghost btn-block" type="button" id="gate-cancel">Back to the kids' side</button>
+    </form>
+  </div>
+</div>
 <div class="share-toast" id="share-toast" role="status">Link copied</div>
 
 <script>
@@ -322,7 +348,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=7"></script>
+<script src="js/gold-config.js?v=8"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -353,6 +379,7 @@ if ("serviceWorker" in navigator) {
       cta.removeAttribute("data-nav");
       cta.href = "https://code4crittersoncallapps.github.io/critters-on-call/giving-wheel/";
       cta.target = "_blank"; cta.rel = "noopener";
+      cta.setAttribute("data-gate", "");
       cta.textContent = "Spin your gift wheel";
       pretty = forName;
     }
@@ -402,7 +429,7 @@ if ("serviceWorker" in navigator) {
     var list = document.getElementById("games-list");
     var games = window.GOLD_GAMES || [];
     var base = window.GOLD_PLAY || PLAY;
-    var chev = '<svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+    var chev = '<svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     games.forEach(function (g) {
       var live = g.status === "live" && g.href;
@@ -421,8 +448,6 @@ if ("serviceWorker" in navigator) {
       if (live) {
         el = document.createElement("a");
         el.href = /^https?:/.test(g.href) ? g.href : base + g.href;
-        el.target = "_blank";
-        el.rel = "noopener";
         el.innerHTML = body + chev;
       } else {
         el = document.createElement("div");
@@ -435,7 +460,19 @@ if ("serviceWorker" in navigator) {
     });
   })();
 
-  /* Monthly gift-wheel lock (device localStorage, Eastern time month). ?reset=1 clears it. */
+  /* Farm Stars (fixed kids' rewards from the in-app games) */
+  (function renderStars() {
+    var el = document.getElementById("farm-stars");
+    if (!el) return;
+    var names = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Defender", "evade-elon": "Evade Elon", "critter-match": "Critter Match" };
+    var stars = {};
+    try { stars = JSON.parse(localStorage.getItem("gold_farm_stars_v1") || "{}") || {}; } catch (e) {}
+    var parts = Object.keys(names).filter(function (k) { return stars[k] && stars[k].count; })
+      .map(function (k) { return names[k] + " ⭐×" + stars[k].count; });
+    el.textContent = parts.length ? "Your Farm Stars: " + parts.join(" · ") : "No Farm Stars yet. Beat a game's goal to earn one.";
+  })();
+
+  /* Monthly gift-wheel lock (device localStorage, Eastern time month). Resets on the 1st. No URL bypass. */
   var GIFT_KEY = "gold_gift_spin_month_v1";
   function monthKey(d) {
     try {
@@ -451,7 +488,6 @@ if ("serviceWorker" in navigator) {
   }
   function usedThisMonth(key) { try { return localStorage.getItem(key) === monthKey(); } catch (e) { return false; } }
   function markUsed(key) { try { localStorage.setItem(key, monthKey()); } catch (e) {} }
-  if (params.get("reset") === "1") { try { localStorage.removeItem(GIFT_KEY); } catch (e) {} }
   function syncWheelStatus() {
     var g = usedThisMonth(GIFT_KEY);
     var gs = document.getElementById("gift-status");
@@ -486,6 +522,102 @@ if ("serviceWorker" in navigator) {
     try { await navigator.clipboard.writeText(url); toast("Link copied · paste it in a text"); }
     catch (e2) { prompt("Copy this link:", url); }
   });
+
+
+  /* ---------- Parent gate ----------
+     Kids' side: games, lessons, facts, giving info. Grown-ups' side (after a math check):
+     perks, the gift wheel, send a spin, booking/contact (call, text, WhatsApp, Facebook, email), sharing and outside links.
+     Grown-up mode lasts 15 minutes in this tab only (sessionStorage). Nothing leaves the device. */
+  var GATE_SEEN = "gold_gate_seen_v1";
+  var PARENT_UNTIL = "gold_parent_until_v1";
+  var PARENT_MS = 15 * 60 * 1000;
+  var GATED_PANELS = { perks: true, wheels: true };
+  var gateEl = document.getElementById("gate");
+  var gateWelcome = document.getElementById("gate-welcome");
+  var gateCheck = document.getElementById("gate-check");
+  var gateQ = document.getElementById("gate-q");
+  var gateAns = document.getElementById("gate-answer");
+  var gateErr = document.getElementById("gate-err");
+  var grownBtn = document.getElementById("grownup-btn");
+  var gateAnswer = 0, gateNext = null;
+  function isParent() {
+    try { return Date.now() < parseInt(sessionStorage.getItem(PARENT_UNTIL) || "0", 10); } catch (e) { return false; }
+  }
+  function setParent(on) {
+    try { if (on) sessionStorage.setItem(PARENT_UNTIL, String(Date.now() + PARENT_MS)); else sessionStorage.removeItem(PARENT_UNTIL); } catch (e) {}
+    syncGrownBtn();
+  }
+  function syncGrownBtn() {
+    var on = isParent();
+    grownBtn.textContent = on ? "🔓 Grown-ups · lock" : "🔒 Grown-ups";
+    grownBtn.classList.toggle("is-open", on);
+  }
+  function newQuestion() {
+    var a = 11 + Math.floor(Math.random() * 9), b = 3 + Math.floor(Math.random() * 7);
+    gateAnswer = a * b;
+    gateQ.textContent = "What is " + a + " × " + b + "?";
+    gateAns.value = "";
+  }
+  function closeGate() { gateEl.hidden = true; document.body.classList.remove("sheet-open"); gateNext = null; }
+  function openCheck(next) {
+    gateNext = next || null;
+    gateWelcome.hidden = true;
+    gateCheck.hidden = false;
+    gateErr.hidden = true;
+    newQuestion();
+    gateEl.hidden = false;
+    document.body.classList.add("sheet-open");
+    setTimeout(function () { try { gateAns.focus(); } catch (e) {} }, 30);
+  }
+  function requireParent(next) {
+    if (isParent()) { if (next) next(); return; }
+    openCheck(next);
+  }
+  gateCheck.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (parseInt(gateAns.value, 10) === gateAnswer) {
+      try { localStorage.setItem(GATE_SEEN, "1"); } catch (e2) {}
+      setParent(true);
+      var next = gateNext;
+      closeGate();
+      if (next) next();
+      else toast("Grown-up mode on for 15 minutes");
+    } else {
+      gateErr.hidden = false;
+      newQuestion();
+    }
+  });
+  document.getElementById("gate-cancel").addEventListener("click", function () {
+    try { localStorage.setItem(GATE_SEEN, "1"); } catch (e) {}
+    closeGate();
+    if (GATED_PANELS[(location.hash || "").replace(/^#/, "")]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); }
+  });
+  document.getElementById("gate-kid").addEventListener("click", function () {
+    try { localStorage.setItem(GATE_SEEN, "1"); } catch (e) {}
+    closeGate();
+  });
+  document.getElementById("gate-adult").addEventListener("click", function () { openCheck(null); });
+  grownBtn.addEventListener("click", function () {
+    if (isParent()) { setParent(false); toast("Locked · kids' side"); var h = (location.hash || "").replace(/^#/, ""); if (GATED_PANELS[h]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); } }
+    else openCheck(null);
+  });
+  /* Capture-phase guard: any gated control asks for the grown-up check first, then runs as if tapped again. */
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest && e.target.closest("[data-gate],[data-contact],[data-nav='perks'],[data-nav='wheels']");
+    if (!el || isParent()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    requireParent(function () { el.click(); });
+  }, true);
+  syncGrownBtn();
+  var firstOpen = false;
+  try { firstOpen = !localStorage.getItem(GATE_SEEN); } catch (e) {}
+  if (firstOpen) {
+    gateWelcome.hidden = false;
+    gateCheck.hidden = true;
+    gateEl.hidden = false;
+    document.body.classList.add("sheet-open");
+  }
 
   /* Contact sheet for booking / perk CTAs (no GitHub booking forms) */
   var contactSheet = document.getElementById("contact-sheet");
@@ -524,6 +656,11 @@ if ("serviceWorker" in navigator) {
   var NAV_PARENT = { hold: "lessons", facts: "lessons", wheels: "perks" };
   function showPanel(id) {
     if (panels.indexOf(id) < 0) id = "home";
+    if (GATED_PANELS[id] && !isParent()) {
+      var want = id;
+      id = "home";
+      if (gateCheck.hidden || gateEl.hidden) setTimeout(function () { requireParent(function () { history.replaceState(null, "", location.pathname + location.search + "#" + want); showPanel(want); }); }, 0);
+    }
     panels.forEach(function (p) {
       var el = document.getElementById("panel-" + p);
       if (el) el.classList.toggle("is-on", p === id);
@@ -687,7 +824,7 @@ if ("serviceWorker" in navigator) {
     { e: "🐔", t: "Chickens", title: "About ~10 zoo chickens", body: "About ~10 petting-zoo chickens travel with Critters on Call and Ann-Marie's STEM framing." },
     { e: "🐔", t: "Chickens", title: "Silkies are fluffy", body: "Silkies are famous for fluffy feathers that feel like soft fur — kids love gentle pets." },
     { e: "🐕", t: "Pyrenees", title: "Lead guardian", body: "A Lead Guardian Great Pyrenees watches the red barn under the live oak — soft with kids, serious about the herd." },
-    { e: "🐕", t: "Pyrenees", title: "Guardian trio", body: "A trio of Great Pyrenees guards the homestead. In Pyrenees Guard, kids unlock more guardian dogs as scores climb." },
+    { e: "🐕", t: "Pyrenees", title: "Guardian trio", body: "A trio of Great Pyrenees guards the homestead. In Homestead Defender, kids start with Betty and unlock Gus and Sophie as scores climb." },
     { e: "🐕", t: "Pyrenees", title: "Livestock guardians", body: "Great Pyrenees were bred to guard flocks. Soft with kids, serious about the herd — that's the homestead vibe." },
     { e: "🐷", t: "Pig", title: "Look, don't touch", body: "Our pig is a farm-only cutie pie. Guests can toss him an egg or a bit of food with a helper's OK, but only Michael gets to pet him." },
     { e: "🪿", t: "Geese", title: "Honk means hello (or back up)", body: "Geese are the farm's loud alarm system. They're handled by our helpers only, so watch, wave, and give them space." },
