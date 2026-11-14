@@ -304,6 +304,7 @@ p { margin: 0; }
 .door-tag.tone-calm { color: #8fc49a; }
 .door-tag.tone-focus { color: #e79a74; }
 .door-tag.tone-soon { color: var(--muted); }
+.door-tag.tone-give { color: #b9a0e6; }
 .door-solves { display: block; font-size: 0.85rem; font-weight: 600; color: var(--fg); opacity: 0.9; margin-top: 0.1rem; }
 .door-body { display: flex; flex-direction: column; }
 .door.is-soon { opacity: 0.6; border-style: dashed; cursor: default; }
@@ -365,3 +366,11 @@ body.sheet-open { overflow: hidden; }
 .gate-q { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--gold); margin: 0.4rem 0 0.6rem; }
 #gate-answer { text-align: center; font-size: 1.3rem; }
 .gate-err { color: #e88a7a; font-size: 0.85rem; margin: 0.45rem 0 0; }
+
+/* Giving Jar (v9) */
+.jar-card { margin: 0.75rem 0; padding: 0.75rem 0.9rem; border-radius: var(--radius); background: rgba(148,112,196,0.1); border: 1px solid rgba(148,112,196,0.35); }
+.jar-head { font-size: 0.92rem; display: flex; gap: 0.35rem; align-items: baseline; flex-wrap: wrap; }
+.jar-num { color: var(--muted); font-size: 0.82rem; }
+.jar-card .jar-bar { height: 0.5rem; border-radius: 99px; background: rgba(255,255,255,0.08); margin: 0.45rem 0 0.35rem; overflow: hidden; }
+.jar-card .jar-bar i { display: block; height: 100%; background: linear-gradient(90deg, #9b7bd1, #e8c547); border-radius: 99px; }
+.jar-card .jar-note { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }

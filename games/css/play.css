@@ -1011,3 +1011,15 @@ p { margin: 0; }
 .win-reward[hidden] { display: none; }
 .reward-star { font-size: 1.15rem; }
 .guard-card.locked { opacity: 0.55; }
+
+/* Gold v2 games */
+.jar { margin: 0.6rem 0 0; padding: 0.6rem 0.75rem; border-radius: 0.8rem; background: rgba(148, 112, 196, 0.12); border: 1px solid rgba(148, 112, 196, 0.35); font-size: 0.85rem; }
+.jar-row { display: flex; gap: 0.45rem; align-items: center; }
+.jar-emoji { font-size: 1.2rem; }
+.jar-bar { height: 0.5rem; border-radius: 99px; background: rgba(255,255,255,0.08); margin: 0.45rem 0 0.3rem; overflow: hidden; }
+.jar-bar i { display: block; height: 100%; background: linear-gradient(90deg, #9b7bd1, #e8c547); border-radius: 99px; transition: width 0.6s ease; }
+.jar-note { margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+.calm-bar { height: 0.6rem; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 0.25rem 0 0.5rem; }
+.calm-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7fb3c8, #b9a7e0); border-radius: 99px; transition: width 1.2s ease; }
+.focus-goal { text-align: center; font-weight: 700; font-size: 1.05rem; margin: 0.3rem 0 0.4rem; color: var(--accent, #e8d48c); min-height: 1.5rem; }
+.toggle-row { display: flex; gap: 0.5rem; justify-content: center; margin: 0 0 0.5rem; }

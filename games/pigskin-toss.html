@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1e2b26" />
+<meta name="description" content="Toss the football through a tire, a poultry net, then between two geese." />
+<title>Pigskin Toss · Gold</title>
+<link rel="icon" type="image/png" href="assets/pyrenees-logo.png" />
+<link rel="stylesheet" href="../css/fonts.css?v=1" />
+<link rel="stylesheet" href="css/play.css?v=g2" />
+</head>
+<body>
+<div class="app">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../#games">
+        <img class="brand-logo" src="assets/pyrenees-logo.png" alt="" width="36" height="36" />
+        <span class="min-w-0">
+          <span class="brand-title">Pigskin Toss</span>
+          <span class="brand-sub">Gold · Sheehan Homestead</span>
+        </span>
+      </a>
+      <a class="back-link" href="../#games">← Gold</a>
+    </div>
+  </header>
+  <main class="main">
+    <div class="game-shell">
+      <p class="game-lede text-sm muted">Tire, then poultry net, then right between two geese. Swipe to throw. Every hit goes in the Giving Jar.</p>
+      <div class="game-hud">
+        <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value tabular" id="score">0</span></div>
+        <div class="hud-stat"><span class="hud-label">Target</span><span class="hud-value tabular" id="target">Tire</span></div>
+        <div class="hud-stat"><span class="hud-label">Throws</span><span class="hud-value tabular" id="throws">0/12</span></div>
+        <div class="hud-stat"><span class="hud-label">Best</span><span class="hud-value tabular" id="best">0</span></div>
+      </div>
+      <div class="game-stage" id="stage">
+        <canvas id="canvas" width="340" height="440" aria-label="Pigskin Toss game"></canvas>
+        <div class="game-overlay" id="overlay">
+          <p class="overlay-emoji" aria-hidden="true">🏈</p>
+          <h2 id="overlay-title">Pigskin Toss</h2>
+          <p id="overlay-msg">Hit the tire twice, then the poultry net twice, then thread it between the geese. 12 throws. 600 points for a Farm Star.</p>
+          <p class="win-line" id="win-line" hidden></p>
+          <p class="win-reward" id="win-reward" role="status" hidden></p>
+          <button type="button" class="btn btn-primary" id="start-btn">Grab the pigskin</button>
+        </div>
+      </div>
+      <div class="jar" id="give-jar"></div>
+      <p class="game-hint" id="hint">Swipe up from the football. Two hits moves you to the next target.</p>
+    </div>
+  </main>
+</div>
+<script src="js/gold-play.js?v=1"></script>
+<script src="js/give-jar.js?v=1"></script>
+<script src="js/toss-engine.js?v=1"></script>
+<script src="js/pigskin-toss.js?v=1"></script>
+</body>
+</html>

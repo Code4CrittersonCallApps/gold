@@ -1,4 +1,5 @@
-/* Homestead Defender (Gold copy of Pyrenees Guard): Betty, Gus and Sophie defend the red barn.
+/* Homestead Defender: Night Watch. A big-hearted Great Pyrenees keeps the goats, chickens and ducks
+   safe from dusk to dark. Predators are never hurt: barks, body blocks and fluffy charges send them home.
    Unlock order: Betty at the start, Gus at a best of 250, Sophie at a best of 500. */
 (function () {
   var KEY = "coc-play-pyrenees-guard-best";
@@ -9,26 +10,25 @@
   var W = 340, H = 440;
 
   var PREDS = {
-    fox: { emoji: "🦊", label: "Fox", speed: 42, hp: 1, pts: 100 },
-    raccoon: { emoji: "🦝", label: "Raccoon", speed: 34, hp: 1, pts: 80 },
-    hawk: { emoji: "🦅", label: "Hawk", speed: 58, hp: 1, pts: 140 },
-    coyote: { emoji: "🐺", label: "Coyote", speed: 48, hp: 2, pts: 200 }
+    fox: { emoji: "🦊", label: "Fox", speed: 42, nerve: 1, pts: 100 },
+    raccoon: { emoji: "🦝", label: "Raccoon", speed: 34, nerve: 1, pts: 80 },
+    hawk: { emoji: "🦅", label: "Hawk", speed: 58, nerve: 1, pts: 140 },
+    coyote: { emoji: "🐺", label: "Coyote", speed: 48, nerve: 2, pts: 200 }
   };
   var PRED_KEYS = ["fox", "raccoon", "hawk", "coyote"];
   var HERD = [
     { emoji: "🐐", label: "Kneepads", ox: -32, oy: -12 },
     { emoji: "🐐", label: "Sassy", ox: 0, oy: -16 },
     { emoji: "🐐", label: "mRNA", ox: 32, oy: -10 },
-    { emoji: "🐰", label: "Jelly", ox: -28, oy: 14 },
-    { emoji: "🐓", label: "Spicy", ox: 4, oy: 18 },
-    { emoji: "🦆", label: "Elon", ox: 32, oy: 12 },
-    { emoji: "🐑", label: "Lamb", ox: -8, oy: 4 },
-    { emoji: "🐔", label: "Hen", ox: 18, oy: 0 }
+    { emoji: "🐔", label: "Spicy", ox: -28, oy: 14 },
+    { emoji: "🦆", label: "Elon", ox: 4, oy: 18 },
+    { emoji: "🐔", label: "Hen", ox: 32, oy: 12 },
+    { emoji: "🦆", label: "Pekin", ox: -8, oy: 4 }
   ];
   var GUARDS = [
-    { id: "betty", name: "Betty", role: "Wider bark", img: "assets/betty.png", unlockAt: 0, speed: 145, bark: 100, blurb: "Classic cream Pyrenees. Bigger bark, wider reach." },
-    { id: "gus", name: "Gus", role: "Faster on his feet", img: "assets/gus.png", unlockAt: 250, speed: 190, bark: 76, blurb: "Black-and-tan pyr mix. Faster on his feet." },
-    { id: "sophie", name: "Sophie", role: "Balanced watch", img: "assets/sophie.png", unlockAt: 500, speed: 160, bark: 84, blurb: "The real farmer's dog. Balanced watch." }
+    { id: "betty", name: "Betty", role: "Biggest bark", img: "assets/betty.png", unlockAt: 0, speed: 145, bark: 100, blurb: "Snowy white with cream ears. The smaller Pyr with the biggest bark reach." },
+    { id: "gus", name: "Gus", role: "Faster on his feet", img: "assets/gus.png", unlockAt: 250, speed: 190, bark: 76, blurb: "The big masked guy: black mask, tan brows, white blaze. Quickest paws." },
+    { id: "sophie", name: "Sophie", role: "Balanced watch", img: "assets/sophie.png", unlockAt: 500, speed: 160, bark: 84, blurb: "Our logo dog. Snow white, all smiles, steady on watch." }
   ];
 
   var canvas = document.getElementById("canvas");
@@ -129,14 +129,14 @@
         loadDog();
         renderPicker();
         if (blurbEl) blurbEl.textContent = "Playing as " + g.name + " — " + g.blurb;
-        startBtn.textContent = running ? startBtn.textContent : "Start watch — " + g.name;
+        startBtn.textContent = running ? startBtn.textContent : "Start night watch with " + g.name;
         updateCapNote();
       });
       pickerEl.appendChild(btn);
     });
     var g = currentGuard();
     if (blurbEl) blurbEl.textContent = "Playing as " + g.name + " — " + g.blurb;
-    if (!running) startBtn.textContent = "Start watch — " + g.name;
+    if (!running) startBtn.textContent = "Start night watch with " + g.name;
   }
 
   function drawOak(e, t, n) {
@@ -240,6 +240,16 @@
     if (msgEl) msgEl.textContent = m || "";
   }
 
+  /* ---------- Night Watch: wholesome, no-harm shooing ----------
+     Predators never get hurt. Bark, body-block or fluff-charge them and they
+     run back to the woods with a silly squeak. */
+  var SHOO_LINES = ["Eep!", "Nope!", "Yikes!", "Too fluffy!", "Bye-bye!", "Not today!", "Fine, fine!", "Run away!"];
+  var PRAISE = ["Good dog!", "Good dog!", "Such a good dog!", "Best floof!", "Good girl!", "Good boy!"];
+  function praiseFor(g) {
+    if (g.id === "gus") return Math.random() < 0.5 ? "Good boy, Gus!" : "Good dog!";
+    return Math.random() < 0.5 ? "Good girl, " + g.name + "!" : "Good dog!";
+  }
+
   function spawnPred() {
     var kind = PRED_KEYS[Math.floor(Math.random() * PRED_KEYS.length)];
     var n = PREDS[kind];
@@ -249,48 +259,73 @@
       i = -20;
     } else if (Math.random() < 0.5) {
       r = -20;
-      i = 50 + H * 0.4 * Math.random();
+      i = 60 + H * 0.38 * Math.random();
     } else {
-      r = 360;
-      i = 50 + H * 0.4 * Math.random();
+      r = W + 20;
+      i = 60 + H * 0.38 * Math.random();
     }
     state.preds.push({
       id: state.idSeq++,
       kind: kind,
       x: r, y: i,
       speed: n.speed * (1 + (state.wave - 1) * 0.08),
-      hp: n.hp,
+      nerve: n.nerve,
       scared: false,
-      scareT: 0
+      scareT: 0, hop: 0, line: ""
     });
+  }
+
+  function shoo(p, pts, how) {
+    p.scared = true;
+    p.scareT = 1.4;
+    p.hop = 0;
+    p.line = SHOO_LINES[Math.floor(Math.random() * SHOO_LINES.length)];
+    state.score += pts;
+    state.shooed += 1;
+    state.puffs.push({ x: p.x, y: p.y, t: 0.6 });
+    scoreEl.textContent = String(state.score);
+    CrittersPlay.setBest(KEY, state.score);
+    bestEl.textContent = String(CrittersPlay.getBest(KEY));
   }
 
   function bark() {
     if (!state || state.over || !running) return;
     var g = currentGuard();
     state.barkPulse = 0.4;
-    var n = g.bark, hit = 0;
+    state.idle = 0;
+    var reach = g.bark, hit = 0;
     for (var i = 0; i < state.preds.length; i++) {
       var p = state.preds[i];
       if (p.scared) continue;
-      if (Math.hypot(p.x - state.dogX, p.y - state.dogY) < n) {
-        p.hp -= 1;
-        if (p.hp <= 0) {
-          p.scared = true;
-          p.scareT = 0.9;
-          state.score += PREDS[p.kind].pts + state.wave * 10;
-          hit++;
-        }
+      if (Math.hypot(p.x - state.dogX, p.y - state.dogY) < reach) {
+        p.nerve -= 1;
+        p.wobble = 0.35;
+        if (p.nerve <= 0) { shoo(p, PREDS[p.kind].pts + state.wave * 10, "bark"); hit++; }
       }
     }
-    if (hit) {
-      scoreEl.textContent = String(state.score);
-      CrittersPlay.setBest(KEY, state.score);
-      bestEl.textContent = String(CrittersPlay.getBest(KEY));
-      setMsg(hit > 1 ? "Pack scattered!" : "Chased off!");
-    } else {
-      setMsg("Woof! (get closer)");
+    if (hit > 1) { setMsg("Big woof! " + hit + " critters ran home."); praise(); }
+    else if (hit) setMsg(["Shooed!", "Off you go!", "Back to the woods!"][Math.floor(Math.random() * 3)]);
+    else setMsg("Woof! (get a little closer)");
+  }
+
+  /* Fluffy charge: a short happy dash. Anything it bumps runs off. */
+  function charge() {
+    if (!state || state.over || !running || state.chargeCd > 0) return;
+    var dx = state.face, dy = 0;
+    if (state.pointer) {
+      var px = state.pointer.x - state.dogX, py = state.pointer.y - state.dogY, d = Math.hypot(px, py);
+      if (d > 8) { dx = px / d; dy = py / d; }
     }
+    state.charge = 0.35;
+    state.chargeDir = { x: dx, y: dy };
+    state.chargeCd = 2.5;
+    state.idle = 0;
+    setMsg("Fluffy charge!");
+  }
+
+  function praise() {
+    var g = currentGuard();
+    state.praise = { text: praiseFor(g), t: 1.8 };
   }
 
   function resetState() {
@@ -299,12 +334,14 @@
       dogX: W / 2, dogY: H * 0.55, face: 1,
       preds: [], score: 0, wave: 1, lives: 5,
       spawnAcc: 0, spawnEvery: 2800, waveAcc: 0,
-      over: false, barkPulse: 0, keys: {}, pointer: null, idSeq: 1
+      over: false, barkPulse: 0, keys: {}, pointer: null, idSeq: 1,
+      time: 0, idle: 0, walk: 0, charge: 0, chargeCd: 0, chargeDir: { x: 1, y: 0 },
+      puffs: [], praise: null, nuzzle: null, shooed: 0
     };
     scoreEl.textContent = "0";
     livesEl.textContent = "5";
     if (waveEl) waveEl.textContent = "1";
-    setMsg(g.name + " is on watch — protect the herd!");
+    setMsg("The sun is setting. " + g.name + " is on night watch!");
   }
 
   function endGame() {
@@ -320,11 +357,11 @@
       spinAt: SPIN_AT
     });
     bestEl.textContent = String(result.best);
-    overlayTitle.textContent = "Shift over";
+    overlayTitle.textContent = "Sunrise! Good dog.";
     var newly = GUARDS.filter(function (x) { return x.unlockAt > 0 && runBest < x.unlockAt && result.best >= x.unlockAt; })
       .map(function (x) { return x.name; });
-    overlayMsg.textContent = "Score " + state.score + " · Best " + result.best + "." + (newly.length ? " " + newly.join(" and ") + " unlocked!" : "");
-    startBtn.textContent = "Guard again as " + g.name;
+    overlayMsg.textContent = "Watch over. " + state.shooed + " critter" + (state.shooed === 1 ? "" : "s") + " shooed home. Score " + state.score + " · Best " + result.best + "." + (newly.length ? " " + newly.join(" and ") + " unlocked!" : "");
+    startBtn.textContent = "Night watch again with " + g.name;
     overlay.classList.remove("hidden");
     if (pickerEl) pickerEl.style.display = "";
     if (blurbEl) blurbEl.style.display = "";
@@ -346,6 +383,7 @@
     var o = state;
     if (!running || !o || o.over) return;
     var g = currentGuard();
+    o.time += dt;
     var n = 0, r = 0;
     var keys = o.keys;
     if (keys.arrowleft || keys.a) n -= 1;
@@ -357,17 +395,29 @@
       var d = Math.hypot(dx, dy);
       if (d > 8) { n = dx / d; r = dy / d; }
     }
-    if (n || r) {
+    var moving = false;
+    if (o.charge > 0) {
+      o.charge -= dt;
+      o.dogX = Math.max(32, Math.min(W - 32, o.dogX + o.chargeDir.x * g.speed * 3.2 * dt));
+      o.dogY = Math.max(52, Math.min(H - 110, o.dogY + o.chargeDir.y * g.speed * 3.2 * dt));
+      if (o.chargeDir.x > 0.1) o.face = 1;
+      if (o.chargeDir.x < -0.1) o.face = -1;
+      moving = true;
+    } else if (n || r) {
       var len = Math.hypot(n, r) || 1;
       o.dogX = Math.max(32, Math.min(W - 32, o.dogX + (n / len) * g.speed * dt));
       o.dogY = Math.max(52, Math.min(H - 110, o.dogY + (r / len) * g.speed * dt));
       if (n > 0.1) o.face = 1;
       if (n < -0.1) o.face = -1;
+      moving = true;
     }
+    o.idle = moving ? 0 : o.idle + dt;
+    o.walk += moving ? dt * 10 : 0;
+    if (o.chargeCd > 0) o.chargeCd -= dt;
 
     var barnX = W * 0.58, barnY = H - 95;
     o.spawnAcc += dt * 1000;
-    if (o.spawnAcc >= o.spawnEvery) {
+    if (o.spawnAcc >= o.spawnEvery && !o.nuzzle) {
       o.spawnAcc = 0;
       spawnPred();
     }
@@ -377,40 +427,49 @@
       o.wave += 1;
       o.spawnEvery = Math.max(1200, o.spawnEvery - 120);
       if (waveEl) waveEl.textContent = String(o.wave);
-      setMsg("Wave " + o.wave);
+      /* Wave break: the goats come over to say thanks */
+      o.nuzzle = { t: 3.2 };
+      praise();
+      setMsg("Night watch " + (o.wave - 1) + " done. The goats came to say thanks!");
     }
+    if (o.nuzzle) { o.nuzzle.t -= dt; if (o.nuzzle.t <= 0) { o.nuzzle = null; setMsg("Night watch " + o.wave + ". Stars are out!"); } }
+    if (o.praise) { o.praise.t -= dt; if (o.praise.t <= 0) o.praise = null; }
     if (o.barkPulse > 0) o.barkPulse -= dt;
+    o.puffs.forEach(function (pf) { pf.t -= dt; });
+    o.puffs = o.puffs.filter(function (pf) { return pf.t > 0; });
 
     for (var i = 0; i < o.preds.length; i++) {
       var t = o.preds[i];
+      if (t.wobble > 0) t.wobble -= dt;
       if (t.scared) {
         t.scareT -= dt;
+        t.hop += dt * 14;
         var ang = Math.atan2(t.y - o.dogY, t.x - o.dogX);
-        t.x += Math.cos(ang) * 140 * dt;
-        t.y += Math.sin(ang) * 140 * dt;
+        if (t.kind === "hawk") ang = -Math.PI / 2 + (t.x < W / 2 ? -0.5 : 0.5);
+        t.x += Math.cos(ang) * 170 * dt;
+        t.y += Math.sin(ang) * 170 * dt;
         continue;
       }
       var nx = barnX - t.x, ny = barnY - t.y;
       var dist = Math.hypot(nx, ny) || 1;
-      t.x += (nx / dist) * t.speed * dt;
-      t.y += (ny / dist) * t.speed * dt;
-      if (Math.hypot(t.x - o.dogX, t.y - o.dogY) < 42) {
-        t.hp -= dt * 1.6;
-        if (t.hp <= 0) {
-          t.scared = true;
-          t.scareT = 0.8;
-          o.score += PREDS[t.kind].pts;
-          scoreEl.textContent = String(o.score);
-          CrittersPlay.setBest(KEY, o.score);
-          bestEl.textContent = String(CrittersPlay.getBest(KEY));
-        }
+      var sp = o.nuzzle ? t.speed * 0.3 : t.speed;
+      t.x += (nx / dist) * sp * dt;
+      t.y += (ny / dist) * sp * dt;
+      var near = Math.hypot(t.x - o.dogX, t.y - o.dogY);
+      if (o.charge > 0 && near < 48) { shoo(t, PREDS[t.kind].pts + 20, "charge"); continue; }
+      if (near < 42) {
+        /* Body block: a big fluffy wall. The critter loses its nerve. */
+        t.nerve -= dt * 1.6;
+        t.wobble = 0.2;
+        if (t.nerve <= 0) { shoo(t, PREDS[t.kind].pts, "block"); continue; }
       }
       if (dist < 55) {
         o.lives -= 1;
         livesEl.textContent = String(o.lives);
         t.scared = true;
-        t.scareT = 0.5;
-        setMsg(PREDS[t.kind].label + " reached the barn!");
+        t.scareT = 1.2;
+        t.line = "Hee hee!";
+        setMsg("A " + PREDS[t.kind].label.toLowerCase() + " snuck close and spooked the hens! Everyone's okay.");
         if (o.lives <= 0) {
           CrittersPlay.setBest(KEY, o.score);
           endGame();
@@ -419,100 +478,223 @@
       }
     }
     o.preds = o.preds.filter(function (e) {
-      return !(e.scared && e.scareT <= 0) && e.x > -60 && e.x < 400 && e.y > -60 && e.y < 500;
+      return !(e.scared && e.scareT <= 0) && e.x > -80 && e.x < W + 80 && e.y > -80 && e.y < H + 80;
     });
+  }
+
+  /* ---------- Art ---------- */
+  function mix(a, b, k) {
+    var pa = [parseInt(a.slice(1, 3), 16), parseInt(a.slice(3, 5), 16), parseInt(a.slice(5, 7), 16)];
+    var pb = [parseInt(b.slice(1, 3), 16), parseInt(b.slice(3, 5), 16), parseInt(b.slice(5, 7), 16)];
+    return "rgb(" + pa.map(function (v, i) { return Math.round(v + (pb[i] - v) * k); }).join(",") + ")";
+  }
+  /* 0 = dusk, 1 = deep night. Dusk fades over the first ~2 watches. */
+  function nightK(o) { return Math.min(1, ((o.wave - 1) * 24 + o.waveAcc) / 48); }
+
+  /* Coats matched to the real dogs (see exports/gold-games-v2/pyr-refs.png):
+     Betty: white Pyr with cream/biscuit ear tips, the smaller one (~75-80 lb).
+     Gus: the big masked tricolor (~100 lb): black head, ears and saddle, tan brows and cheeks,
+          white blaze down the face, white chest, legs and tail tip.
+     Sophie: the logo dog: pure snow white, black nose, happy pink tongue. */
+  var COATS = {
+    betty: { scale: 0.9, fur: "#fbf8f1", shade: "#e9e1d0", ear: "#e2c08f", earTip: "#d2a46a", tongue: false },
+    gus: { scale: 1.12, fur: "#f6f3ec", shade: "#dcd3c2", ear: "#1d1a18", black: "#1d1a18", tan: "#b9844b", tongue: true },
+    sophie: { scale: 1.0, fur: "#ffffff", shade: "#ece9e2", ear: "#f0e4cf", earTip: "#e6d3b3", tongue: true }
+  };
+
+  /* A big fluffy Great Pyrenees, drawn in code. Head tilts when idle, tail wags. */
+  function drawPyr(e, o, g) {
+    var c = COATS[g.id] || COATS.betty;
+    var t = o.time || 0;
+    var tilt = o.idle > 1.2 ? Math.sin((o.idle - 1.2) * 2.2) * 0.32 : 0;
+    var bob = Math.sin(o.walk || 0) * 1.6;
+    var happy = !!(o.praise || o.nuzzle);
+    var wag = Math.sin(t * (happy ? 16 : 7)) * (happy ? 0.7 : 0.35);
+    e.save();
+    e.translate(o.dogX, o.dogY);
+    e.scale(c.scale * 1.3, c.scale * 1.3);
+    if (o.face < 0) e.scale(-1, 1);
+    if (o.charge > 0) e.rotate(0.12);
+    e.beginPath(); e.ellipse(0, 30, 30, 7, 0, 0, Math.PI * 2); e.fillStyle = "rgba(0,0,0,0.28)"; e.fill();
+    /* tail plume (Gus: black with a white tip) */
+    e.save(); e.translate(-24, 2); e.rotate(-0.9 + wag);
+    for (var k = 0; k < 4; k++) {
+      e.beginPath(); e.arc(0, -k * 6, 7 - k, 0, Math.PI * 2);
+      e.fillStyle = c.black ? (k === 3 ? c.fur : c.black) : (k % 2 ? c.shade : c.fur); e.fill();
+    }
+    e.restore();
+    /* legs */
+    e.fillStyle = c.shade;
+    [-15, -6, 8, 16].forEach(function (lx, i) { e.fillRect(lx - 3, 14 + (i % 2 ? bob : -bob), 7, 14); });
+    if (c.tan) { e.fillStyle = c.tan; [-15, -6, 8, 16].forEach(function (lx, i) { e.fillRect(lx - 3, 14 + (i % 2 ? bob : -bob), 7, 4); }); }
+    /* fluffy body */
+    [[-14, 4, 13], [0, 0, 15], [12, 4, 13], [-6, 10, 11], [8, 11, 11], [-18, -2, 9], [16, -3, 10]].forEach(function (p) {
+      e.beginPath(); e.arc(p[0], p[1] + bob * 0.4, p[2], 0, Math.PI * 2); e.fillStyle = c.fur; e.fill();
+    });
+    if (c.black) {
+      /* Gus's black saddle over the back */
+      e.beginPath(); e.ellipse(-3, -5 + bob * 0.4, 19, 9, -0.08, 0, Math.PI * 2); e.fillStyle = c.black; e.fill();
+      e.beginPath(); e.ellipse(-18, -1 + bob * 0.4, 7, 6, 0, 0, Math.PI * 2); e.fill();
+    }
+    /* head */
+    e.save(); e.translate(20, -12 + bob * 0.5); e.rotate(tilt);
+    e.beginPath(); e.arc(-6, 6, 9, 0, Math.PI * 2); e.fillStyle = c.fur; e.fill(); /* ruff / white chest */
+    e.beginPath(); e.arc(0, 0, 13, 0, Math.PI * 2); e.fillStyle = c.black || c.fur; e.fill();
+    if (c.black) {
+      /* white blaze down the middle of the face */
+      e.beginPath(); e.moveTo(2, -13); e.quadraticCurveTo(6, -4, 6, 4); e.lineTo(1, 4); e.quadraticCurveTo(1, -4, -1, -12); e.closePath();
+      e.fillStyle = c.fur; e.fill();
+      /* tan cheeks */
+      e.beginPath(); e.ellipse(6, 5, 5, 3.5, 0, 0, Math.PI * 2); e.fillStyle = c.tan; e.fill();
+    }
+    /* floppy ears */
+    e.fillStyle = c.ear;
+    e.beginPath(); e.ellipse(-8, -2, 4.5, 8, 0.35, 0, Math.PI * 2); e.fill();
+    if (c.earTip) { e.fillStyle = c.earTip; e.beginPath(); e.ellipse(-9.5, 3, 3, 3.5, 0.35, 0, Math.PI * 2); e.fill(); }
+    /* snout (white muzzle on all three) */
+    e.beginPath(); e.ellipse(10, 3, 7, 5.5, 0, 0, Math.PI * 2); e.fillStyle = c.fur; e.fill();
+    e.beginPath(); e.arc(16, 1.5, 2.8, 0, Math.PI * 2); e.fillStyle = "#1b1714"; e.fill();
+    /* eyes */
+    e.strokeStyle = "#1b1714"; e.fillStyle = "#2a1c14"; e.lineWidth = 1.6;
+    if (happy) { e.beginPath(); e.arc(4, -3, 2.4, Math.PI, 0); e.strokeStyle = c.black ? "#f6f3ec" : "#1b1714"; e.stroke(); }
+    else {
+      e.beginPath(); e.arc(4, -3, 1.9, 0, Math.PI * 2); e.fillStyle = c.black ? "#3a2616" : "#2a1c14"; e.fill();
+      e.fillStyle = "#fff"; e.fillRect(4.3, -4.2, 0.9, 0.9);
+    }
+    if (c.tan) { e.fillStyle = c.tan; e.beginPath(); e.arc(4.5, -7.2, 1.8, 0, Math.PI * 2); e.fill(); } /* Gus's tan eyebrow dot */
+    e.beginPath(); e.arc(11, 6, 3.2, 0.2, Math.PI - 0.6); e.strokeStyle = "#1b1714"; e.lineWidth = 1.2; e.stroke();
+    if (o.barkPulse > 0 || happy || c.tongue) { e.beginPath(); e.ellipse(11, 9.5, 2, 3, 0, 0, Math.PI * 2); e.fillStyle = "#e88a9a"; e.fill(); }
+    e.restore();
+    e.restore();
+    if (o.idle > 1.6 && !o.praise) {
+      e.font = "bold 13px sans-serif"; e.textAlign = "center"; e.fillStyle = "rgba(253,230,138,0.85)";
+      e.fillText("?", o.dogX + (o.face > 0 ? 26 : -26), o.dogY - 34 * c.scale);
+    }
+  }
+
+  function drawSky(e, o) {
+    var k = nightK(o);
+    var sky = e.createLinearGradient(0, 0, 0, H * 0.6);
+    sky.addColorStop(0, mix("#3b3a6b", "#0b1530", k));
+    sky.addColorStop(0.55, mix("#c9758a", "#16264a", k));
+    sky.addColorStop(1, mix("#f2b26b", "#1e3350", k));
+    e.fillStyle = sky; e.fillRect(0, 0, W, H);
+    /* stars fade in */
+    e.fillStyle = "rgba(255,255,255," + (0.15 + k * 0.7) + ")";
+    for (var i = 0; i < 34; i++) {
+      var tw = 0.6 + 0.4 * Math.sin((o.time || 0) * 2 + i);
+      e.globalAlpha = Math.max(0, k * tw);
+      e.fillRect((i * 53) % W, 30 + (i * 31) % 150, i % 5 ? 1.5 : 2.5, i % 5 ? 1.5 : 2.5);
+    }
+    e.globalAlpha = 1;
+    /* sun sets, moon rises */
+    e.beginPath(); e.arc(W * 0.2, 150 + k * 120, 22, 0, Math.PI * 2); e.fillStyle = "rgba(255,200,120," + (1 - k) + ")"; e.fill();
+    var my = 140 - k * 80;
+    e.beginPath(); e.arc(W * 0.8, my, 16, 0, Math.PI * 2); e.fillStyle = "rgba(250,244,220," + (0.2 + k * 0.8) + ")"; e.fill();
+    var mg = e.createRadialGradient(W * 0.8, my, 10, W * 0.8, my, 40);
+    mg.addColorStop(0, "rgba(250,244,220," + (0.1 + k * 0.25) + ")"); mg.addColorStop(1, "rgba(250,244,220,0)");
+    e.fillStyle = mg; e.fillRect(W * 0.8 - 40, my - 40, 80, 80);
+    /* tree line */
+    e.fillStyle = mix("#2c3a2a", "#0e1a14", k);
+    for (var t = 0; t < 12; t++) { e.beginPath(); e.arc(t * 32, H * 0.55, 26 + (t % 3) * 6, Math.PI, 0); e.fill(); }
+    /* pasture */
+    e.fillStyle = mix("#4e6b3a", "#1c2e1e", k); e.fillRect(0, H * 0.55, W, H * 0.45);
+    e.fillStyle = "rgba(255,255,255,0.05)";
+    for (var j = 0; j < 40; j++) e.fillRect((j * 37) % W, H * 0.58 + ((j * 17) % (H * 0.35)), 2, 5);
+    /* fireflies at night */
+    if (k > 0.3) {
+      for (var f = 0; f < 9; f++) {
+        var fx = (f * 61 + Math.sin((o.time || 0) * 0.7 + f) * 18) % W, fy = H * 0.5 + (f * 37) % 160 + Math.cos((o.time || 0) + f) * 8;
+        e.globalAlpha = (k - 0.3) * (0.5 + 0.5 * Math.sin((o.time || 0) * 3 + f * 2));
+        e.beginPath(); e.arc(fx, fy, 1.8, 0, Math.PI * 2); e.fillStyle = "#f6f08a"; e.fill();
+      }
+      e.globalAlpha = 1;
+    }
+    return k;
   }
 
   function draw() {
     var o = state;
     if (!o) return;
     var e = ctx;
-    var n = e.createLinearGradient(0, 0, 0, H);
-    n.addColorStop(0, "#1a2740");
-    n.addColorStop(0.35, "#2a3d28");
-    n.addColorStop(0.7, "#2f4a30");
-    n.addColorStop(1, "#1a2e1a");
-    e.fillStyle = n;
-    e.fillRect(0, 0, W, H);
-    e.fillStyle = "rgba(255,255,255,0.14)";
-    for (var i = 0; i < 20; i++) e.fillRect((i * 47) % W, (i * 29) % 90, 2, 2);
-    e.fillStyle = "#243d24";
-    e.fillRect(0, H * 0.55, W, H * 0.45);
-    e.fillStyle = "rgba(74,124,89,0.2)";
-    for (var j = 0; j < 40; j++) {
-      e.fillRect((j * 37) % W, H * 0.58 + ((j * 17) % (H * 0.35)), 3, 6);
-    }
-    drawOak(e, 72, H - 95);
+    var k = drawSky(e, o);
+    drawOak(e, 60, H - 95);
     var bx = W * 0.58, by = H - 95;
     drawBarn(e, bx, by, 128, 100);
-    e.font = "bold 9px sans-serif";
-    e.fillStyle = "#fde68a";
-    e.textAlign = "center";
-    e.textBaseline = "bottom";
-    e.fillText("★ BARN SAFE ZONE ★", bx, by - 50 - 8);
+    /* warm lantern glow over the barn at night */
+    var glow = e.createRadialGradient(bx, by - 20, 4, bx, by - 20, 90);
+    glow.addColorStop(0, "rgba(255,196,110," + (0.12 + k * 0.28) + ")"); glow.addColorStop(1, "rgba(255,196,110,0)");
+    e.fillStyle = glow; e.fillRect(bx - 100, by - 120, 200, 200);
+    e.font = "bold 9px sans-serif"; e.fillStyle = "#fde68a"; e.textAlign = "center"; e.textBaseline = "bottom";
+    e.fillText("🏮 NIGHT WATCH", bx, by - 58);
     e.textBaseline = "middle";
-    for (var h = 0; h < HERD.length; h++) {
-      var an = HERD[h];
-      e.font = "18px serif";
-      e.fillText(an.emoji, bx + an.ox * 0.85, by + an.oy * 0.7 + 28);
-      e.font = "bold 7px sans-serif";
-      e.fillStyle = "#fde68a";
-      e.fillText(an.label, bx + an.ox * 0.85, by + an.oy * 0.7 + 40);
-    }
 
     var g = currentGuard();
+    /* the herd: goats, chickens and ducks. Goats trot over to nuzzle the dog after each watch. */
+    for (var h = 0; h < HERD.length; h++) {
+      var an = HERD[h];
+      var hx = bx + an.ox * 1.15, hy = by + 52 + an.oy * 0.45;
+      if (o.nuzzle && an.emoji === "🐐") {
+        var p = Math.min(1, (3.2 - o.nuzzle.t) / 0.9) * (o.nuzzle.t < 0.8 ? o.nuzzle.t / 0.8 : 1);
+        var tx = o.dogX + (h - 1) * 18, ty = o.dogY + 22 + (h % 2) * 6;
+        hx = hx + (tx - hx) * p; hy = hy + (ty - hy) * p + Math.sin((o.time || 0) * 12 + h) * 1.5 * p;
+        if (p > 0.9) { e.font = "11px serif"; e.fillText("💛", hx + 6, hy - 14 - ((o.time * 20 + h * 7) % 10)); }
+      }
+      e.font = "18px serif"; e.fillText(an.emoji, hx, hy);
+    }
+
     if (o.barkPulse > 0) {
       e.beginPath();
       e.arc(o.dogX, o.dogY, g.bark * (1 - o.barkPulse * 0.25), 0, Math.PI * 2);
-      e.strokeStyle = "rgba(201,162,39," + o.barkPulse + ")";
-      e.lineWidth = 3;
-      e.stroke();
+      e.strokeStyle = "rgba(253,230,138," + o.barkPulse + ")";
+      e.lineWidth = 3; e.setLineDash([6, 6]); e.stroke(); e.setLineDash([]);
     }
 
-    for (var p = 0; p < o.preds.length; p++) {
-      var pr = o.preds[p];
-      e.globalAlpha = pr.scared ? 0.4 : 1;
-      e.font = "26px serif";
-      e.textAlign = "center";
-      e.textBaseline = "middle";
-      e.fillText(PREDS[pr.kind].emoji, pr.x, pr.y);
-      e.globalAlpha = 1;
+    /* predators: sneaky but cartoonish. Shooed ones hop away squeaking. */
+    for (var q = 0; q < o.preds.length; q++) {
+      var pr = o.preds[q];
+      e.save();
+      var yy = pr.y - (pr.scared ? Math.abs(Math.sin(pr.hop)) * 8 : 0);
+      e.translate(pr.x + (pr.wobble > 0 ? Math.sin((o.time || 0) * 60) * 2 : 0), yy);
+      if (pr.scared) { e.globalAlpha = Math.max(0, Math.min(1, pr.scareT)); var away = pr.x < o.dogX ? -1 : 1; e.scale(away, 1); }
+      e.font = "26px serif"; e.textAlign = "center"; e.textBaseline = "middle";
+      e.fillText(PREDS[pr.kind].emoji, 0, 0);
+      e.restore();
+      if (pr.scared && pr.line) {
+        e.globalAlpha = Math.max(0, Math.min(1, pr.scareT));
+        e.font = "bold 10px sans-serif"; e.fillStyle = "#fff8e6"; e.textAlign = "center";
+        e.fillText(pr.line, pr.x, yy - 22);
+        e.fillText("💨", pr.x + (pr.x < o.dogX ? 18 : -18), yy + 4);
+        e.globalAlpha = 1;
+      } else if (!pr.scared && pr.wobble > 0) {
+        e.font = "bold 10px sans-serif"; e.fillStyle = "#fde68a"; e.textAlign = "center"; e.fillText("!?", pr.x, pr.y - 20);
+      }
     }
+    o.puffs.forEach(function (pf) {
+      e.globalAlpha = pf.t / 0.6;
+      e.beginPath(); e.arc(pf.x, pf.y, 10 + (0.6 - pf.t) * 30, 0, Math.PI * 2);
+      e.fillStyle = "rgba(255,255,255,0.35)"; e.fill(); e.globalAlpha = 1;
+    });
 
-    e.save();
-    e.translate(o.dogX, o.dogY);
-    if (o.face < 0) e.scale(-1, 1);
-    e.beginPath();
-    e.ellipse(0, 32, 72 * 0.38, 7, 0, 0, Math.PI * 2);
-    e.fillStyle = "rgba(0,0,0,0.3)";
-    e.fill();
-    if (dogImg && dogImg.complete) {
-      e.beginPath();
-      e.arc(0, 0, 36, 0, Math.PI * 2);
-      e.closePath();
-      e.clip();
-      e.drawImage(dogImg, -36, -36, 72, 72);
-    } else {
-      e.beginPath();
-      e.arc(0, 0, 34, 0, Math.PI * 2);
-      e.fillStyle = "#f5f2eb";
-      e.fill();
-      e.strokeStyle = "#c9a227";
-      e.lineWidth = 2;
-      e.stroke();
+    /* charge streaks */
+    if (o.charge > 0) {
+      e.strokeStyle = "rgba(255,255,255,0.6)"; e.lineWidth = 2;
+      for (var s = 0; s < 3; s++) { e.beginPath(); e.moveTo(o.dogX - o.face * (34 + s * 6), o.dogY - 8 + s * 8); e.lineTo(o.dogX - o.face * (52 + s * 6), o.dogY - 8 + s * 8); e.stroke(); }
     }
-    e.restore();
-
-    e.beginPath();
-    e.arc(o.dogX, o.dogY, 38, 0, Math.PI * 2);
-    e.strokeStyle = "rgba(201,162,39,0.65)";
-    e.lineWidth = 2.5;
-    e.stroke();
+    drawPyr(e, o, g);
     if (o.barkPulse > 0.15) {
-      e.fillStyle = "rgba(201,162,39," + o.barkPulse + ")";
-      e.font = "bold 11px sans-serif";
-      e.textAlign = "center";
-      e.fillText("woof!", o.dogX, o.dogY - 44);
+      e.fillStyle = "rgba(253,230,138," + o.barkPulse * 2 + ")";
+      e.font = "bold 12px sans-serif"; e.textAlign = "center";
+      e.fillText("WOOF!", o.dogX, o.dogY - 46);
+    }
+    if (o.praise) {
+      var a = Math.min(1, o.praise.t / 0.4);
+      e.globalAlpha = a;
+      e.font = "bold 22px Fraunces, Georgia, serif"; e.textAlign = "center";
+      e.lineWidth = 4; e.strokeStyle = "rgba(20,18,15,0.8)"; e.strokeText(o.praise.text, W / 2, H * 0.3);
+      e.fillStyle = "#fde68a"; e.fillText(o.praise.text, W / 2, H * 0.3);
+      e.font = "16px serif"; e.fillText("💛 🐾 💛", W / 2, H * 0.3 + 24);
+      e.globalAlpha = 1;
     }
 
     e.fillStyle = "rgba(15,14,12,0.55)";
@@ -523,9 +705,12 @@
     e.textBaseline = "alphabetic";
     e.fillText("Score " + o.score, 10, 18);
     e.textAlign = "center";
-    e.fillText("Wave " + o.wave, W / 2, 18);
+    e.fillText((k < 0.5 ? "🌅 Dusk" : "🌙 Night") + " watch " + o.wave, W / 2, 18);
     e.textAlign = "right";
-    e.fillText("❤ " + o.lives, W - 10, 18);
+    e.fillText("💛 " + o.lives, W - 10, 18);
+    if (o.chargeCd > 0 && running) {
+      e.fillStyle = "rgba(253,230,138,0.5)"; e.fillRect(10, 24, (1 - o.chargeCd / 2.5) * 60, 3);
+    }
   }
 
   function loop(ts) {
@@ -560,7 +745,7 @@
     if (controlsEl) controlsEl.style.display = "grid";
     if (hintEl) {
       hintEl.style.visibility = "visible";
-      hintEl.textContent = "Drag " + g.name + " · WASD · Space / Bark";
+      hintEl.textContent = "Drag " + g.name + " · Space or tap the dog to bark · C to charge";
     }
     updateCapNote();
   }
@@ -569,6 +754,8 @@
 
   var barkBtn = document.getElementById("bark-btn");
   if (barkBtn) barkBtn.addEventListener("click", bark);
+  var chargeBtn = document.getElementById("charge-btn");
+  if (chargeBtn) chargeBtn.addEventListener("click", charge);
   ["nudge-l", "nudge-r", "nudge-u", "nudge-d", "nudge-c"].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
@@ -584,11 +771,12 @@
 
   window.addEventListener("keydown", function (e) {
     var t = e.key.toLowerCase();
-    if (["arrowleft", "arrowright", "arrowup", "arrowdown", " ", "w", "a", "s", "d", "b"].indexOf(t) >= 0 || e.key === " ") {
+    if (["arrowleft", "arrowright", "arrowup", "arrowdown", " ", "w", "a", "s", "d", "b", "c"].indexOf(t) >= 0 || e.key === " ") {
       e.preventDefault();
     }
     if (state) state.keys[t === " " ? " " : t] = true;
     if (e.key === " " || t === "b") bark();
+    if (t === "c" || e.key === "Shift") charge();
     if ((e.key === "Enter") && !running) start();
   });
   window.addEventListener("keyup", function (e) {

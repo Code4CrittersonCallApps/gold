@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=8" />
+<link rel="stylesheet" href="css/styles.css?v=9" />
 </head>
 <body>
 <div class="app">
@@ -55,8 +55,8 @@
         <a class="door" href="#games" data-nav="games">
           <span class="door-emoji" aria-hidden="true">🎮</span>
           <span class="door-body">
-            <span class="door-tag">3 games</span><span class="door-title">Games</span>
-            <span class="door-desc">Earn, calm down, or focus. One game for each.</span>
+            <span class="door-tag">6 games</span><span class="door-title">Games</span>
+            <span class="door-desc">Earn, calm down, focus, and three play-to-give farm games.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -100,13 +100,14 @@
         <div class="section-head">
           <a class="back-up" href="#home" data-nav="home">← Home</a>
           <h2>Gold games</h2>
-          <p>Pick the game for the moment: earn something, calm down, or focus.</p>
+          <p>Pick the game for the moment: earn something, calm down, focus, or play to give.</p>
         </div>
         <div id="games-list"></div>
         <details class="fine">
           <summary>How Farm Stars work</summary>
           <p>Beat a game's goal in one run and you always earn a Farm Star. No luck involved. Your stars are saved on this device.</p>
         </details>
+        <div class="jar-card" id="jar-games"></div>
         <p class="footer-tiny" id="farm-stars"></p>
         <p class="footer-tiny"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener" data-gate>Grown-ups: more games in the free Critters Play arcade</a></p>
       </section>
@@ -215,6 +216,8 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
+        <div class="jar-card" id="jar-giving"></div>
+        <button class="btn btn-outline btn-block" type="button" id="share-jar" data-gate>Grown-ups: share our Giving Jar progress</button>
         <a class="door" href="sms:9142631311" data-gate>
           <span class="door-emoji" aria-hidden="true">💬</span>
           <span class="door-body">
@@ -348,7 +351,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=8"></script>
+<script src="js/gold-config.js?v=9"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -464,13 +467,34 @@ if ("serviceWorker" in navigator) {
   (function renderStars() {
     var el = document.getElementById("farm-stars");
     if (!el) return;
-    var names = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Defender", "evade-elon": "Evade Elon", "critter-match": "Critter Match" };
+    var names = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Calm", "evade-elon": "Evade Elon", "charity-stripe": "Charity Stripe", "pigskin-toss": "Pigskin Toss", "wiffle-derby": "Wiffle Derby", "critter-match": "Critter Match" };
     var stars = {};
     try { stars = JSON.parse(localStorage.getItem("gold_farm_stars_v1") || "{}") || {}; } catch (e) {}
     var parts = Object.keys(names).filter(function (k) { return stars[k] && stars[k].count; })
       .map(function (k) { return names[k] + " ⭐×" + stars[k].count; });
     el.textContent = parts.length ? "Your Farm Stars: " + parts.join(" · ") : "No Farm Stars yet. Beat a game's goal to earn one.";
   })();
+
+  /* Play to give: Giving Jar (local tally from the farm games; no money, no chance) */
+  var JAR_GOAL = 1000;
+  function jarTotal() {
+    var o = {}; try { o = JSON.parse(localStorage.getItem("gold_giving_jar_v1") || "{}") || {}; } catch (e) {}
+    return Object.keys(o).reduce(function (a, k) { return a + (o[k] || 0); }, 0);
+  }
+  (function renderJar() {
+    var t = jarTotal(), pct = Math.min(100, Math.round(t / JAR_GOAL * 100));
+    var html = '<div class="jar-head"><span aria-hidden="true">🫙</span> <strong>Giving Jar</strong> <span class="jar-num">' + t + " / " + JAR_GOAL + ' give-points</span></div>' +
+      '<div class="jar-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="jar-note">Play Charity Stripe, Pigskin Toss and Wiffle Derby to fill the jar and cheer on our Violet ticket visits. Counted on this device for now.</p>';
+    ["jar-games", "jar-giving"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = html; });
+  })();
+  document.getElementById("share-jar").addEventListener("click", async function () {
+    var t = jarTotal();
+    var text = "We've put " + t + " give-points in the Sheehan Homestead Giving Jar by playing farm games in Gold. Help us fill it!";
+    var url = genericShareUrl();
+    try { if (navigator.share) { await navigator.share({ title: "Giving Jar", text: text, url: url }); toast("Shared"); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(text + " " + url); toast("Copied · paste it in a text"); } catch (e2) { prompt("Copy this:", text + " " + url); }
+  });
 
   /* Monthly gift-wheel lock (device localStorage, Eastern time month). Resets on the 1st. No URL bypass. */
   var GIFT_KEY = "gold_gift_spin_month_v1";

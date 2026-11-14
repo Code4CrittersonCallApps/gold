@@ -6,7 +6,7 @@
      Eight cold matches are 800; 1000 needs a real streak. */
   var SPIN_AT = 1000;
   var ROSTER = [
-    { id: "sophie", emoji: "🐕", name: "Sophie", breed: "Great Pyrenees", description: "Livestock guardian dog. White fluffy protector — the real farmer's dog & brand face.", image: "assets/sophie.png" },
+    { id: "sophie", emoji: "🐕", name: "Sophie", breed: "Great Pyrenees", description: "Livestock guardian dog. Big, gentle, fluffy white guardian of the herd.", image: "assets/sophie.png" },
     { id: "gus", emoji: "🐕", name: "Gus", breed: "Pyrenees mix", description: "Black-and-tan guardian. Night scout — faster on his feet than he looks.", image: "assets/gus.png" },
     { id: "betty", emoji: "🐕", name: "Betty", breed: "Great Pyrenees", description: "Classic cream Pyrenees. Barn queen with a bark that fills the pasture.", image: "assets/betty.png" },
     { id: "tuxedo-cat", emoji: "🐈‍⬛", name: "Barn cat", breed: "Tuxedo", description: "Black-and-white tuxedo barn cat. Mouser by night, celebrity by day." },

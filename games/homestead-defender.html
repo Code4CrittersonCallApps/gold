@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#243028" />
-<meta name="description" content="Homestead Defender: Betty, Gus and Sophie defend the red barn." />
+<meta name="description" content="Homestead Defender: a fluffy Great Pyrenees keeps the herd safe on night watch." />
 <title>Homestead Defender · Gold</title>
 <link rel="icon" type="image/png" href="assets/pyrenees-logo.png" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g1" />
+<link rel="stylesheet" href="css/play.css?v=g2" />
 </head>
 <body>
 <div class="app">
@@ -26,7 +26,7 @@
   </header>
   <main class="main">
     <div class="game-shell">
-      <p class="game-lede text-sm muted">Betty, Gus &amp; Sophie protect Kneepads, Sassy, mRNA, Jelly Roll, Spicy &amp; Elon Muscovy from foxes, raccoons, hawks &amp; coyotes.</p>
+      <p class="game-lede text-sm muted">Night watch on the homestead. Your big fluffy Great Pyrenees keeps the goats, chickens and ducks safe from dusk to dark. Bark, body-block and fluff-charge sneaky critters back to the woods. Nobody gets hurt!</p>
       <div class="game-hud">
         <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value tabular" id="score">0</span></div>
         <div class="hud-stat"><span class="hud-label">Wave</span><span class="hud-value tabular" id="wave">1</span></div>
@@ -41,13 +41,13 @@
       <div class="game-stage" id="stage">
         <canvas id="canvas" width="340" height="440" aria-label="Homestead Defender game"></canvas>
         <div class="game-overlay" id="overlay">
-          <h2 id="overlay-title">Homestead Defender</h2>
-          <p id="overlay-msg">Start with Betty. Score 250 to unlock Gus and 500 to unlock Sophie. Drag to move. Bark to chase predators off the barn.</p>
+          <h2 id="overlay-title">Night Watch</h2>
+          <p id="overlay-msg">Drag your Pyr around the pasture. Bark (tap the dog) or fluff-charge to shoo foxes, raccoons, hawks and coyotes home. Start with Betty; score 250 for Gus and 500 for Sophie.</p>
           <p class="win-line" id="win-line" hidden></p>
           <p class="win-reward" id="win-reward" role="status" hidden></p>
           <div class="guard-picker" id="picker"></div>
           <p class="guard-blurb text-xs muted" id="blurb"></p>
-          <button type="button" class="btn btn-primary btn-block" id="start-btn">Start watch — Sophie</button>
+          <button type="button" class="btn btn-primary btn-block" id="start-btn">Start night watch</button>
         </div>
       </div>
       <div class="guard-controls" id="controls" aria-label="Movement controls">
@@ -56,13 +56,13 @@
         <button type="button" class="btn btn-ghost" id="nudge-r">→</button>
         <button type="button" class="btn btn-ghost" id="nudge-u">↑</button>
         <button type="button" class="btn btn-ghost" id="nudge-d">↓</button>
-        <button type="button" class="btn btn-ghost" id="nudge-c">Center</button>
+        <button type="button" class="btn btn-ghost" id="charge-btn">Charge!</button>
       </div>
       <p class="game-hint" id="hint" style="visibility:hidden">Drag to move · WASD · Space / Bark</p>
     </div>
   </main>
 </div>
 <script src="js/gold-play.js?v=1"></script>
-<script src="js/homestead-defender.js?v=1"></script>
+<script src="js/homestead-defender.js?v=2"></script>
 </body>
 </html>

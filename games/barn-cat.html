@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#243028" />
-<meta name="description" content="Barn Cat Defender — tuxedo cat vs mice and snakes. Critters on Call Play." />
-<title>Barn Cat Defender · Gold</title>
+<meta name="theme-color" content="#2a2838" />
+<meta name="description" content="A calm-down game: breathe with the purring barn cat." />
+<title>Barncat Calm · Gold</title>
 <link rel="icon" type="image/png" href="assets/pyrenees-logo.png" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g1" />
+<link rel="stylesheet" href="css/play.css?v=g2" />
 </head>
 <body>
 <div class="app">
@@ -17,7 +17,7 @@
       <a class="brand" href="../#games">
         <img class="brand-logo" src="assets/pyrenees-logo.png" alt="" width="36" height="36" />
         <span class="min-w-0">
-          <span class="brand-title">Barn Cat Defender</span>
+          <span class="brand-title">Barncat Calm</span>
           <span class="brand-sub">Gold · Sheehan Homestead</span>
         </span>
       </a>
@@ -26,35 +26,27 @@
   </header>
   <main class="main">
     <div class="game-shell">
-      <p class="game-lede text-sm muted">Tuxedo barn cat — whack mice &amp; snakes as they pop from the hay.</p>
-      <p class="calm-row" id="calm-row"><span class="calm-chip" id="calm-chip" hidden>Calm mode · slow &amp; easy</span><button type="button" class="btn btn-outline calm-music" id="music-btn" aria-pressed="false" hidden>♪ Music off</button></p>
-      <div class="game-hud">
-        <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value tabular" id="score">0</span></div>
-        <div class="hud-stat"><span class="hud-label">Wave</span><span class="hud-value tabular" id="wave">1</span></div>
-        <div class="hud-stat"><span class="hud-label">Combo</span><span class="hud-value tabular" id="combo">0</span></div>
-        <div class="hud-stat"><span class="hud-label">Lives</span><span class="hud-value tabular" id="lives">5</span></div>
-        <div class="hud-stat"><span class="hud-label">Best</span><span class="hud-value tabular" id="best">0</span></div>
-      </div>
-      <div class="play-prompts" aria-label="Learn">
-        <p class="learn-prompt" id="learn-prompt">Muscovy ducks hiss more than they quack.</p>
-              </div>
+      <p class="game-lede text-sm muted">Breathe with Socks the barn cat. Hold while the circle grows, let go while it shrinks. No timer, no losing.</p>
+      <div class="calm-bar" aria-label="Calm meter"><i id="calm-fill"></i></div>
+      <p class="text-xs muted" id="calm-label" style="text-align:center;margin:0 0 0.4rem">Calm meter</p>
       <div class="game-stage" id="stage">
-        <canvas id="canvas" width="340" height="420" aria-label="Barn Cat Defender game"></canvas>
+        <canvas id="canvas" width="340" height="440" aria-label="Barncat Calm game"></canvas>
         <div class="game-overlay" id="overlay">
-          <div class="overlay-badge" aria-hidden="true">🐈‍⬛</div>
-          <h2 id="overlay-title">Barn Cat Defender</h2>
-          <p id="overlay-msg">Tuxedo barn cat vs mice and snakes. Tap pests as they pop from the hay holes. Snakes are worth more.</p>
+          <p class="overlay-emoji" aria-hidden="true">🐈‍⬛</p>
+          <h2 id="overlay-title">Barncat Calm</h2>
+          <p id="overlay-msg">Breathe in for 4 while you hold. Breathe out for 6 while you let go. Socks purrs when you match the circle.</p>
           <p class="win-line" id="win-line" hidden></p>
           <p class="win-reward" id="win-reward" role="status" hidden></p>
-          <button type="button" class="btn btn-primary" id="start-btn">Start watch</button>
+          <button type="button" class="btn btn-primary" id="start-btn">Start breathing</button>
         </div>
       </div>
-      <p class="game-hint" id="hint">Tap a hole the instant a mouse or snake pops up</p>
+      <div class="toggle-row"><button type="button" class="btn btn-outline" id="music-btn" aria-pressed="false">♪ Music off</button></div>
+      <p class="game-hint" id="hint">Hold anywhere to breathe in (4) · let go to breathe out (6) · tap fireflies</p>
     </div>
   </main>
 </div>
 <script src="js/gold-play.js?v=1"></script>
 <script src="js/calm-audio.js?v=calm1"></script>
-<script src="js/barn-cat.js?v=calm1"></script>
+<script src="js/barn-calm.js?v=1"></script>
 </body>
 </html>
