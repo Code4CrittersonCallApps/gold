@@ -10,7 +10,7 @@ window.GOLD_HIDDEN = ["pigskin-toss", "wiffle-derby"];
 window.GOLD_GAMES = [
   {
     id: "pyrenees",
-    title: "Homestead Defender",
+    title: "Pyrenees Guard",
     problem: "Earn game",
     solves: "For the kid who wants to earn something",
     note: "Night watch with a big fluffy Pyr. Start with Betty, unlock Gus at 250 and Sophie at 500. Beat 400 for a Farm Star.",

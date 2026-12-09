@@ -13,7 +13,7 @@ var SHELL_URLS = [
   "fonts/dmsans-italic-latin.woff2",
   "fonts/fraunces-normal-latin.woff2",
   "fonts/fraunces-italic-latin.woff2",
-  "js/gold-config.js?v=10",
+  "js/gold-config.js?v=11",
   "manifest.webmanifest",
   "assets/pyrenees-logo.png",
   "assets/gold-card.jpg",
