@@ -8,9 +8,9 @@
 <title>Critter Match · Gold</title>
 <link rel="icon" type="image/png" href="assets/pyrenees-logo.png" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g2" />
+<link rel="stylesheet" href="css/play.css?v=g3" />
 </head>
-<body>
+<body data-no-player-card>
 <div class="app">
   <header class="site-header">
     <div class="site-header-inner">
@@ -48,10 +48,7 @@
       </div>
       <div class="game-stage cm-ready-stage" id="stage">
         <div class="game-overlay" id="overlay" style="position:relative;min-height:16rem;border-radius:1rem;border:1px solid var(--border)">
-          <div class="cm-ready-avatars">
-            <img src="assets/sophie.png" alt="Sophie" width="56" height="56" />
-            <span aria-hidden="true">🐐🐱🦆🪿🐔🐷🐰</span>
-          </div>
+          <div class="cm-ready-avatars cm-team" id="cm-team" aria-label="Today's players"></div>
           <h2 id="overlay-title">Critter Match</h2>
           <p id="overlay-msg">Match each critter to the right name and fact. Finish the board to win.</p>
           <p class="win-line" id="win-line" hidden></p>
@@ -67,7 +64,8 @@
     </div>
   </main>
 </div>
-<script src="js/gold-play.js?v=1"></script>
-<script src="js/critter-match.js?v=2"></script>
+<script src="js/gold-play.js?v=4"></script>
+<script src="js/players.js?v=4"></script>
+<script src="js/critter-match.js?v=3"></script>
 </body>
 </html>

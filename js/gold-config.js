@@ -3,6 +3,10 @@
    Critter Match lives under Lessons (games/critter-match.html). Ducks to Bed stays in the free Critters Play arcade.
    Kids' rewards are fixed Farm Stars (no chance). The gift wheel is for grown-ups behind the parent gate. */
 window.GOLD_PLAY = "games/";
+/* Dec 9, 2026 (Michael): Gold shows a five-game short list: Pyrenees Guard, Barncat, Evade Elon,
+   Critter Match and the basketball game. Pigskin Toss and Wiffle Ball Derby are hidden from the grid
+   (their files stay). Set GOLD_HIDDEN = [] to show everything again. */
+window.GOLD_HIDDEN = ["pigskin-toss", "wiffle-derby"];
 window.GOLD_GAMES = [
   {
     id: "pyrenees",
@@ -68,6 +72,17 @@ window.GOLD_GAMES = [
     href: "wiffle-derby.html",
     emoji: "⚾",
     tone: "give",
+    status: "live"
+  },
+  {
+    id: "critter-match",
+    title: "Critter Match",
+    problem: "Matching lesson",
+    solves: "Match our animals to learn their names and faces",
+    note: "Tap a critter, then tap the matching name and fact.",
+    href: "critter-match.html",
+    emoji: "🎯",
+    tone: "learn",
     status: "live"
   }
 ];

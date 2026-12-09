@@ -6,21 +6,21 @@
      Eight cold matches are 800; 1000 needs a real streak. */
   var SPIN_AT = 1000;
   var ROSTER = [
-    { id: "sophie", emoji: "🐕", name: "Sophie", breed: "Great Pyrenees", description: "Livestock guardian dog. Big, gentle, fluffy white guardian of the herd.", image: "assets/sophie.png" },
-    { id: "gus", emoji: "🐕", name: "Gus", breed: "Pyrenees mix", description: "Black-and-tan guardian. Night scout — faster on his feet than he looks.", image: "assets/gus.png" },
-    { id: "betty", emoji: "🐕", name: "Betty", breed: "Great Pyrenees", description: "Classic cream Pyrenees. Barn queen with a bark that fills the pasture.", image: "assets/betty.png" },
+    { id: "sophie", emoji: "🐕", name: "Sophie", breed: "Great Pyrenees", description: "Livestock guardian dog. Big, gentle, fluffy white guardian of the herd.", image: "../assets/players/sophie.jpg" },
+    { id: "gus", emoji: "🐕", name: "Gus", breed: "Pyrenees mix", description: "Black-and-tan guardian. Night scout — faster on his feet than he looks.", image: "../assets/players/gus.jpg" },
+    { id: "betty", emoji: "🐕", name: "Betty", breed: "Great Pyrenees", description: "Classic cream Pyrenees. Barn queen with a bark that fills the pasture.", image: "../assets/players/betty.jpg" },
     { id: "tuxedo-cat", emoji: "🐈‍⬛", name: "Barn cat", breed: "Tuxedo", description: "Black-and-white tuxedo barn cat. Mouser by night, celebrity by day." },
     { id: "pekin", emoji: "🦆", name: "Pekin duck", breed: "Pekin", description: "Classic white farm duck. Soft quack, waddle walk, loves a splash." },
     { id: "toulouse", emoji: "🪿", name: "Toulouse goose", breed: "Toulouse", description: "Big gray French goose. Heavyweight of the pond — honks with authority." },
     { id: "rir", emoji: "🐔", name: "Laying hen", breed: "Rhode Island Red", description: "Rhode Island Red — America's classic brown-egg layer. Steady & hardy." },
-    { id: "dwarf-goat", emoji: "🐐", name: "Dwarf goat", breed: "Nigerian Dwarf", description: "Nigerian Dwarf goat — small size, big personality. Yoga mat climber." },
+    { id: "dwarf-goat", emoji: "🐐", name: "Dwarf goat", breed: "Nigerian Dwarf", description: "Nigerian Dwarf goat — small size, big personality. Yoga mat climber.", image: "../assets/players/goat.jpg" },
     { id: "kneepads", emoji: "🐐", name: "Kneepads", breed: "Nigerian Dwarf", description: "Named dwarf goat. Climbs anything — mats, laps, hearts." },
     { id: "sassy", emoji: "🐐", name: "Sassy", breed: "Nigerian Dwarf", description: "Named dwarf goat with attitude. Lives up to the name." },
     { id: "mrna", emoji: "🐐", name: "mRNA", breed: "Nigerian Dwarf", description: "Named dwarf goat with a science name. Smart & memorable." },
     { id: "piggy", emoji: "🐷", name: "Piggy", breed: "Mini pig", description: "Smart little pig. Rooting nose, big brain, bigger fan club." },
     { id: "jelly-roll", emoji: "🐰", name: "Jelly Roll", breed: "Lionhead bunny", description: "Lionhead bunny — fluffy mane, soft hops, cuddle superstar." },
-    { id: "bunny", emoji: "🐇", name: "Bunny", breed: "Farm rabbit", description: "Gentle farm bunny. Quiet, sweet, perfect for little hands." },
-    { id: "spicy", emoji: "🐓", name: "Spicy", breed: "Serama rooster", description: "Tiny Serama rooster. Small body, full of spice." },
+    { id: "bunny", emoji: "🐇", name: "Bunny", breed: "Farm rabbit", description: "Gentle farm bunny. Quiet, sweet, perfect for little hands.", image: "../assets/players/bunny-white.jpg" },
+    { id: "spicy", emoji: "🐓", name: "Spicy", breed: "Serama rooster", description: "Tiny Serama rooster. Small body, full of spice.", image: "../assets/players/rooster.jpg" },
     { id: "elon", emoji: "🦆", name: "Elon Muscovy", breed: "Muscovy duck", description: "Muscovy duck. Waddles like he owns the pasture." }
   ];
 
@@ -37,6 +37,20 @@
   var factsEl = document.getElementById("facts");
   var doneEl = document.getElementById("done");
   var hintEl = document.getElementById("hint");
+
+  /* ready screen: today's players in their jerseys */
+  function renderTeam() {
+    var box = document.getElementById("cm-team");
+    if (!box || !window.GoldPlayers) return;
+    box.innerHTML = "";
+    ["gus", "betty", "goat", "bunny"].forEach(function (id) {
+      var p = GoldPlayers.get(id), wrap = document.createElement("div"), n = document.createElement("span");
+      var cv = GoldPlayers.bust(id, 200, renderTeam); cv.className = "cm-team-bust";
+      wrap.className = "cm-team-item"; n.textContent = p.name; wrap.appendChild(cv); wrap.appendChild(n); box.appendChild(wrap);
+    });
+  }
+  renderTeam();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(renderTeam, 60); });
 
   var phase = "ready";
   var round = [];
@@ -63,7 +77,7 @@
   function avatarHTML(c, size) {
     var cls = size === "lg" ? "cm-avatar lg" : "cm-avatar";
     if (c.image) {
-      return '<img class="' + cls + '" src="' + c.image + '" alt="' + c.name + '" width="56" height="56" />';
+      return '<img class="' + cls + '" src="' + c.image + '" alt="' + c.name + '" width="56" height="56" loading="lazy" />';
     }
     return '<span class="' + cls + ' emoji" aria-hidden="true">' + c.emoji + "</span>";
   }

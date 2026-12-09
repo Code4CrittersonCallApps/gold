@@ -95,7 +95,7 @@
     return head("Gold", "What every member gets. This rung is live now.", back("home", "Ladder")) +
       tile({ href: GOLD + "#games", emoji: "🎮", tag: "3 games + 1 coming", title: "Games", note: "Earn (Pyrenees Guard), calm down (Barncat Defender), focus (Evade Elon)." }) +
       tile({ href: GOLD + "#lessons", emoji: "📖", tag: "Learn", title: "Lessons", note: "How to hold animals safely, animal facts, Critter Match, Farm School." }) +
-      tile({ href: GOLD + "#perks", emoji: "🎟️", tag: "What's included", title: "Perks", note: "Free $25 farm ticket, free $25 gift, about 40% off mobile visits." }) +
+      tile({ href: GOLD + "#perks", emoji: "🎟️", tag: "What's included", title: "Perks", note: "$25 each: STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift. About 40% off summer camp, mobile petting zoos and tutoring. Early perks too." }) +
       tile({ href: GOLD + "#wheels", emoji: "🎡", tag: "1 spin each a month", title: "Two wheels", note: "Referral wheel and the Stead Spin gift wheel. Send a spin to a friend." }) +
       pay("gold", { upfront: "$50", monthly: "TBD", quarterly: "TBD", note: "Gold is $50 and the $50 goes toward a booking. Monthly and quarterly are placeholders." });
   };

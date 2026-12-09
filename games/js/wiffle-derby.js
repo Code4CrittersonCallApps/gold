@@ -78,16 +78,15 @@
     e.font = "bold 8px 'DM Sans', sans-serif"; e.fillStyle = "#5b4630"; e.fillText("PALLET FENCE", FENCE_X, FENCE_TOP - 6);
     /* pitcher: a helper with a bucket of wiffle balls */
     e.font = "26px serif"; e.fillText("🧑‍🌾", 296, GROUND - 22); e.font = "14px serif"; e.fillText("🪣", 318, GROUND - 6);
-    /* batter */
+    /* batter: the chosen animal player, in jersey */
     e.save(); e.translate(PLATE - 26, GROUND);
-    e.fillStyle = "#3d5a80"; e.fillRect(-7, -40, 14, 24); /* overalls */
-    e.fillStyle = "#2b2b2b"; e.fillRect(-6, -16, 5, 16); e.fillRect(1, -16, 5, 16);
-    e.fillStyle = "#e9c4a0"; e.beginPath(); e.arc(0, -48, 8, 0, 6.3); e.fill();
-    e.fillStyle = "#c0392b"; e.beginPath(); e.arc(0, -51, 8, Math.PI, 0); e.fill(); e.fillRect(0, -53, 12, 3); /* cap */
+    e.fillStyle = "#2b2b2b"; e.fillRect(-6, -14, 5, 14); e.fillRect(1, -14, 5, 14);
+    if (window.GoldPlayers) GoldPlayers.drawPlayer(e, -29, -100, 58);
     var sw = g.swing > 0 ? (1 - g.swing / 0.25) : 0;
     e.translate(6, -34); e.rotate(-1.9 + sw * 2.6);
     e.fillStyle = "#f2d64b"; e.fillRect(0, -3, 38, 6); /* yellow wiffle bat */
     e.restore();
+    if (window.GoldPlayers) GoldPlayers.drawSponsor(e, 8, 12, 132, 34);
     var b = g.ball;
     if (b) {
       e.fillStyle = "#fff"; e.beginPath(); e.arc(b.x, b.y, 5, 0, 6.3); e.fill();

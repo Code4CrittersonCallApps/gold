@@ -2,7 +2,7 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v5";
+var VERSION = "gold-v7";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
@@ -13,7 +13,7 @@ var SHELL_URLS = [
   "fonts/dmsans-italic-latin.woff2",
   "fonts/fraunces-normal-latin.woff2",
   "fonts/fraunces-italic-latin.woff2",
-  "js/gold-config.js?v=9",
+  "js/gold-config.js?v=10",
   "manifest.webmanifest",
   "assets/pyrenees-logo.png",
   "assets/gold-card.jpg",
@@ -30,22 +30,32 @@ var SHELL_URLS = [
   "games/charity-stripe.html",
   "games/pigskin-toss.html",
   "games/wiffle-derby.html",
-  "games/css/play.css?v=g2",
-  "games/js/gold-play.js?v=1",
+  "games/css/play.css?v=g3",
+  "games/js/gold-play.js?v=4",
+  "games/js/players.js?v=4",
   "games/js/homestead-defender.js?v=2",
   "games/js/barn-calm.js?v=1",
   "games/js/calm-audio.js?v=calm1",
   "games/js/evade-focus.js?v=1",
   "games/js/give-jar.js?v=1",
-  "games/js/toss-engine.js?v=1",
+  "games/js/toss-engine.js?v=2",
   "games/js/charity-stripe.js?v=1",
   "games/js/pigskin-toss.js?v=1",
-  "games/js/wiffle-derby.js?v=1",
-  "games/js/critter-match.js?v=2",
+  "games/js/wiffle-derby.js?v=2",
+  "games/js/critter-match.js?v=3",
   "games/assets/betty.png",
   "games/assets/gus.png",
   "games/assets/sophie.png",
-  "games/assets/pyrenees-logo.png"
+  "games/assets/pyrenees-logo.png",
+  "assets/players/gus.jpg",
+  "assets/players/betty.jpg",
+  "assets/players/sophie.jpg",
+  "assets/players/goat.jpg",
+  "assets/players/bunny-white.jpg",
+  "assets/players/rooster.jpg",
+  "assets/sponsors/wild-oak-explorers.jpg",
+  "assets/sponsors/callahan-pro-heating-air.png",
+  "assets/sponsors/krackers-boiled-peanuts.jpg"
 ];
 var SCOPE = self.registration.scope; /* https://.../gold/ */
 

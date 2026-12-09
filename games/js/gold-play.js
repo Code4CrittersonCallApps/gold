@@ -53,6 +53,10 @@
   }
   function writeCaps(o) { try { localStorage.setItem(CAPS_KEY, JSON.stringify(o)); } catch (e) {} }
 
+  /* Sponsor-prize card. OFF for now: Michael said no prizes from anyone but us (Dec 9, 2026).
+     Sponsors are branding only. Set PRIZE_ENABLED = true and PRIZE_SPONSOR only if he changes that. */
+  var PRIZE_ENABLED = false;
+  var PRIZE_SPONSOR = "";
   function hideReward() {
     var r = document.getElementById("win-reward");
     if (r) { r.hidden = true; r.textContent = ""; }
@@ -81,9 +85,12 @@
     }
     if (earned && reward) {
       var s = addStar(opts.game || opts.key || "play");
-      reward.innerHTML = '<span class="reward-star" aria-hidden="true">⭐</span> <strong>Farm Star earned!</strong> ' +
-        (s.count > 1 ? "That's " + s.count + " stars in this game. " : "") +
-        "It's saved in Gold. Show a grown-up!";
+      reward.innerHTML = 'Show a grown-up!' +
+        '<p class="parent-claim">Grown-ups: claim this Sheehan Homestead reward. ' +
+        '<a href="https://sheehanhomestead.com/booking-help" target="_blank" rel="noopener">sheehanhomestead.com/booking-help</a> · call or text <a href="tel:9142631311">914-263-1311</a></p>' +
+        (PRIZE_ENABLED && PRIZE_SPONSOR ?
+          '<div class="prize-card"><div class="pz-title">You won a free slice!</div>' +
+          '<div class="pz-by">Courtesy of <b>' + PRIZE_SPONSOR + "</b></div></div>" : "");
       reward.hidden = false;
     } else hideReward();
     return { beat: score > prior && score > 0, earned: earned, best: best, spinAt: goal };
