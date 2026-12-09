@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#1e2b26" />
-<meta name="description" content="Swampstead basketball free throws. Play to give." />
+<meta name="description" content="Swampstead basketball free throws." />
 <title>Charity Stripe · Gold</title>
 <link rel="icon" type="image/png" href="assets/pyrenees-logo.png" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g5" />
+<link rel="stylesheet" href="css/play.css?v=g6" />
 </head>
 <body>
 <div class="app">
@@ -26,7 +26,7 @@
   </header>
   <main class="main">
     <div class="game-shell">
-      <p class="game-lede text-sm muted">Swampstead basketball. Step up to the charity stripe and swipe up to shoot. Every bucket goes in the Giving Jar.</p>
+      <p class="game-lede text-sm muted">Swampstead basketball. Step up to the charity stripe and swipe up to shoot.</p>
       <div class="game-hud">
         <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value tabular" id="score">0</span></div>
         <div class="hud-stat"><span class="hud-label">Makes</span><span class="hud-value tabular" id="makes">0/10</span></div>
@@ -40,19 +40,48 @@
           <h2 id="overlay-title">Charity Stripe</h2>
           <p id="overlay-msg">10 free throws. Swipe up from the ball: aim straight, find the right power. Make 6 for a Farm Star.</p>
           <p class="win-line" id="win-line" hidden></p>
-          <p class="win-reward" id="win-reward" role="status" hidden></p>
+          <div class="win-reward" id="win-reward" role="status" hidden></div>
           <button type="button" class="btn btn-primary" id="start-btn">Step to the line</button>
         </div>
       </div>
-      <div class="jar" id="give-jar"></div>
       <p class="game-hint" id="hint">Swipe up from the ball. Straight = on target. Longer swipe = more power.</p>
     </div>
   </main>
 </div>
 <script src="js/gold-play.js?v=4"></script>
 <script src="js/players.js?v=6"></script>
-<script src="js/give-jar.js?v=4"></script>
 <script src="js/toss-engine.js?v=4"></script>
-<script src="js/charity-stripe.js?v=2"></script>
+<script src="js/charity-stripe.js?v=4"></script>
+
+<!-- Name the Animal: birth-year parent gate + grown-ups' entry panel (Dec 9, 2026) -->
+<div class="na-sheet" id="na-gate" hidden>
+  <form class="na-card na-gate-card" id="na-gate-form" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="na-gate-title">
+    <h2 id="na-gate-title">Grown-ups only</h2>
+    <label class="na-gate-q" for="na-gate-answer">Grown-ups: enter the year you were born.</label>
+    <input class="na-input" id="na-gate-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" />
+    <p class="na-err" id="na-gate-err" role="alert" hidden>Please ask a grown-up to help with this part.</p>
+    <button class="na-btn na-btn-primary" type="submit">Continue</button>
+    <button class="na-btn na-btn-plain" type="button" id="na-gate-cancel">Back to the kids' side</button>
+  </form>
+</div>
+<div class="na-sheet" id="na-panel" hidden>
+  <div class="na-card" role="dialog" aria-modal="true" aria-labelledby="na-title">
+    <button class="na-x" type="button" id="na-close" aria-label="Close">×</button>
+    <p class="na-kicker">Name the Animal</p>
+    <h2 id="na-title">Name our newest baby animal.</h2>
+    <label class="na-label" for="na-idea">Kid's name idea</label>
+    <input class="na-input" id="na-idea" type="text" maxlength="40" autocomplete="off" />
+    <label class="na-label" for="na-kid">Kid's first name <span>(optional)</span></label>
+    <input class="na-input" id="na-kid" type="text" maxlength="30" autocomplete="off" />
+    <label class="na-label" for="na-email">Parent's email</label>
+    <input class="na-input" id="na-email" type="email" inputmode="email" maxlength="80" autocomplete="off" />
+    <a class="na-btn na-btn-primary" id="na-send" href="mailto:sheehanhomestead@gmail.com?subject=Name%20the%20Animal%20entry">Send our entry</a>
+    <button class="na-btn na-btn-secondary" type="button" id="na-share">Share with friends</button>
+    <p class="na-status" id="na-status" role="status"></p>
+    <p class="na-fine">Each month we post the top names on our Facebook page for a vote. The winning family meets the animal on their next visit. No purchase needed. Grown-ups 18+ submit.</p>
+    <p class="na-book"><a href="https://www.sheehanhomestead.com/booking-help" target="_blank" rel="noopener">Book a visit</a></p>
+  </div>
+</div>
+<script src="js/name-animal.js?v=1"></script>
 </body>
 </html>

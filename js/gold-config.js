@@ -44,9 +44,9 @@ window.GOLD_GAMES = [
   {
     id: "charity-stripe",
     title: "Charity Stripe",
-    problem: "Play to give",
+    problem: "Basketball game",
     solves: "Swampstead basketball free throws",
-    note: "Swipe up to shoot. Every bucket fills the Giving Jar. Make 6 of 10 for a Farm Star.",
+    note: "Swipe up to shoot. Make 6 of 10 for a Farm Star.",
     href: "charity-stripe.html",
     emoji: "🏀",
     tone: "give",

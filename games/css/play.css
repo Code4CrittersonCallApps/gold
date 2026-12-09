@@ -1137,3 +1137,38 @@ p { margin: 0; }
 .gj-text { min-width: 0; }
 .gj-title { font-family: var(--display); font-size: 1.05rem; color: #f3dc8a; display: block; margin-bottom: 0.15rem; }
 .gj-line { margin: 0; font-size: 0.86rem; line-height: 1.4; color: var(--fg); }
+
+/* Name the Animal entry (Charity Stripe end screen + grown-ups' panel). Brand: #1f4d2b, #c9a227, #f6f0e1 */
+.win-reward:has(.na-kid-btn) { padding: 0; background: none; border: 0; }
+.na-kid-btn {
+  display: block; width: 100%; max-width: 17rem; margin: 0 auto; padding: 0.7rem 0.9rem; border-radius: 0.8rem;
+  font: inherit; font-weight: 700; font-size: 0.95rem; line-height: 1.3; text-align: center; cursor: pointer;
+  color: #f6f0e1; background: #1f4d2b; border: 2px solid #c9a227; box-shadow: 0 0 18px rgba(201,162,39,0.25);
+}
+.na-kid-btn:active { transform: scale(0.98); }
+body.na-open { overflow: hidden; }
+.na-sheet { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(7, 15, 10, 0.85); overflow-y: auto; }
+.na-sheet[hidden] { display: none !important; }
+.na-card {
+  position: relative; width: min(22rem, 100%); margin: auto; padding: 1.2rem 1.1rem 1rem; border-radius: 1.1rem; text-align: left;
+  background: #f6f0e1; color: #1f4d2b; border: 3px solid #c9a227; box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+}
+.na-gate-card { text-align: center; }
+.na-card h2 { font-family: var(--display, Georgia, serif); font-size: 1.35rem; line-height: 1.15; margin: 0.1rem 0 0.8rem; color: #1f4d2b; }
+.na-kicker { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d0f; margin: 0 0 0.2rem; }
+.na-x { position: absolute; top: 0.35rem; right: 0.55rem; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: #1f4d2b; cursor: pointer; padding: 0.2rem; }
+.na-label { display: block; font-size: 0.78rem; font-weight: 700; color: #1f4d2b; margin: 0.55rem 0 0.2rem; }
+.na-label span { font-weight: 500; opacity: 0.7; }
+.na-gate-q { display: block; font-size: 1rem; font-weight: 700; color: #1f4d2b; margin: 0.2rem 0 0.6rem; }
+.na-input { display: block; width: 100%; min-height: 2.6rem; padding: 0 0.75rem; border-radius: 0.6rem; border: 1.5px solid #c9a227; background: #fffdf6; color: #1f4d2b; font: inherit; font-size: 1rem; }
+.na-gate-card .na-input { text-align: center; font-size: 1.3rem; letter-spacing: 0.2em; }
+.na-err { color: #a33a2a; font-size: 0.82rem; margin: 0.45rem 0 0; }
+.na-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.7rem; margin-top: 0.7rem; padding: 0.55rem 1rem; border-radius: 0.7rem; font: inherit; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+.na-btn-primary { background: #1f4d2b; color: #f6f0e1; border: 2px solid #c9a227; }
+.na-btn-secondary { background: #c9a227; color: #1f4d2b; border: 2px solid #1f4d2b; }
+.na-btn-plain { background: transparent; color: #1f4d2b; border: 1px solid rgba(31,77,43,0.35); }
+.na-status { font-size: 0.8rem; color: #1f4d2b; margin: 0.5rem 0 0; text-align: center; min-height: 0; }
+.na-status:empty { display: none; }
+.na-fine { font-size: 0.72rem; line-height: 1.4; color: rgba(31,77,43,0.85); margin: 0.8rem 0 0; padding-top: 0.6rem; border-top: 1px solid rgba(201,162,39,0.6); }
+.na-book { text-align: center; margin: 0.55rem 0 0; font-size: 0.8rem; }
+.na-book a { color: #1f4d2b; font-weight: 700; text-decoration: underline; }

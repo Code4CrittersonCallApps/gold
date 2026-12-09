@@ -1,4 +1,4 @@
-/* Charity Stripe: Swampstead basketball free throws. Play to give. */
+/* Charity Stripe: Swampstead basketball free throws. */
 (function () {
   var KEY = "coc-play-charity-stripe-best", GOAL = 600, SHOTS = 10;
   var RIM = { x: 170, y: 128 };
@@ -24,7 +24,7 @@
     },
     onResult: function (r) {
       g.shots += 1;
-      if (r.hit) { g.makes += 1; g.streak += 1; g.score += r.pts + (g.streak > 1 ? 20 * (g.streak - 1) : 0); GiveJar.add("charity-stripe", 10); }
+      if (r.hit) { g.makes += 1; g.streak += 1; g.score += r.pts + (g.streak > 1 ? 20 * (g.streak - 1) : 0); }
       else g.streak = 0;
       hud();
       if (g.shots >= SHOTS) end();
@@ -54,7 +54,8 @@
     var r = CrittersPlay.applyResult({ key: KEY, game: "charity-stripe", score: g.score, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.makes + " for " + SHOTS + " at the stripe";
-    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Every basket helps fill our Giving Jar.";
+    document.getElementById("overlay-msg").textContent = "Swipe up from the ball to shoot again.";
+    if (window.NameAnimal) NameAnimal.onEnd(r.earned);
     startBtn.textContent = "Shoot another 10";
     overlay.classList.remove("hidden");
   }

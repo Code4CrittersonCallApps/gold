@@ -107,7 +107,6 @@
           <summary>How Farm Stars work</summary>
           <p>Beat a game's goal in one run and you always earn a Farm Star. No luck involved. Your stars are saved on this device.</p>
         </details>
-        <div class="jar-card" id="jar-games"></div>
         <p class="footer-tiny" id="farm-stars"></p>
         <p class="footer-tiny"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener" data-gate>Grown-ups: more games in the free Critters Play arcade</a></p>
       </section>
@@ -213,8 +212,6 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
-        <div class="jar-card" id="jar-giving"></div>
-        <button class="btn btn-outline btn-block" type="button" id="share-jar" data-gate>Grown-ups: share our Giving Jar progress</button>
         <a class="door" href="sms:9142631311" data-gate>
           <span class="door-emoji" aria-hidden="true">💬</span>
           <span class="door-body">
@@ -348,8 +345,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); });
 }
 </script>
-<script src="games/js/give-jar.js?v=4"></script>
-<script src="js/gold-config.js?v=11"></script>
+<script src="js/gold-config.js?v=12"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -474,24 +470,6 @@ if ("serviceWorker" in navigator) {
       .map(function (k) { return names[k] + " ⭐×" + stars[k].count; });
     el.textContent = parts.length ? "Your Farm Stars: " + parts.join(" · ") : "No Farm Stars yet. Beat a game's goal to earn one.";
   })();
-
-  /* Play to give: Giving Jar (local tally from the farm games; no money, no chance) */
-  var JAR_GOAL = 1000;
-  function jarTotal() {
-    var o = {}; try { o = JSON.parse(localStorage.getItem("gold_giving_jar_v1") || "{}") || {}; } catch (e) {}
-    return Object.keys(o).reduce(function (a, k) { return a + (o[k] || 0); }, 0);
-  }
-  (function renderJar() {
-    if (window.GiveJar) { GiveJar.render(); return; }
-    /* fallback if give-jar.js did not load */
-  })();
-  document.getElementById("share-jar").addEventListener("click", async function () {
-    var t = jarTotal();
-    var text = "Every basket helps fill our Sheehan Homestead Giving Jar for kids who don't get to see farm animals.";
-    var url = genericShareUrl();
-    try { if (navigator.share) { await navigator.share({ title: "Giving Jar", text: text, url: url }); toast("Shared"); return; } } catch (e) { if (e && e.name === "AbortError") return; }
-    try { await navigator.clipboard.writeText(text + " " + url); toast("Copied · paste it in a text"); } catch (e2) { prompt("Copy this:", text + " " + url); }
-  });
 
   /* Monthly gift-wheel lock (device localStorage, Eastern time month). Resets on the 1st. No URL bypass. */
   var GIFT_KEY = "gold_gift_spin_month_v1";
