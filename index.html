@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=9" />
+<link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
 <body>
 <div class="app">
@@ -332,10 +332,10 @@
     </div>
     <form id="gate-check" hidden autocomplete="off">
       <h2>Grown-ups only</h2>
-      <p class="gate-sub">Please answer to continue.</p>
-      <label class="gate-q" for="gate-answer" id="gate-q">What is 13 × 7?</label>
+      <p class="gate-sub">This part of Gold is for grown-ups.</p>
+      <label class="gate-q" for="gate-answer" id="gate-q">Grown-ups: enter the year you were born.</label>
       <input class="field" id="gate-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" />
-      <p class="gate-err" id="gate-err" role="alert" hidden>Not quite. Try this one.</p>
+      <p class="gate-err" id="gate-err" role="alert" hidden>Please ask a grown-up to help with this part.</p>
       <button class="btn btn-primary btn-block" type="submit" id="gate-ok">Continue</button>
       <button class="btn btn-ghost btn-block" type="button" id="gate-cancel">Back to the kids' side</button>
     </form>
@@ -348,6 +348,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); });
 }
 </script>
+<script src="games/js/give-jar.js?v=4"></script>
 <script src="js/gold-config.js?v=11"></script>
 <script>
 (function () {
@@ -481,15 +482,12 @@ if ("serviceWorker" in navigator) {
     return Object.keys(o).reduce(function (a, k) { return a + (o[k] || 0); }, 0);
   }
   (function renderJar() {
-    var t = jarTotal(), pct = Math.min(100, Math.round(t / JAR_GOAL * 100));
-    var html = '<div class="jar-head"><span aria-hidden="true">🫙</span> <strong>Giving Jar</strong> <span class="jar-num">' + t + " / " + JAR_GOAL + ' give-points</span></div>' +
-      '<div class="jar-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="jar-note">Play Charity Stripe to fill the jar and cheer on our Violet ticket visits. Counted on this device for now.</p>';
-    ["jar-games", "jar-giving"].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = html; });
+    if (window.GiveJar) { GiveJar.render(); return; }
+    /* fallback if give-jar.js did not load */
   })();
   document.getElementById("share-jar").addEventListener("click", async function () {
     var t = jarTotal();
-    var text = "We've put " + t + " give-points in the Sheehan Homestead Giving Jar by playing farm games in Gold. Help us fill it!";
+    var text = "Every basket helps fill our Sheehan Homestead Giving Jar for kids who don't get to see farm animals.";
     var url = genericShareUrl();
     try { if (navigator.share) { await navigator.share({ title: "Giving Jar", text: text, url: url }); toast("Shared"); return; } } catch (e) { if (e && e.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(text + " " + url); toast("Copied · paste it in a text"); } catch (e2) { prompt("Copy this:", text + " " + url); }
@@ -548,7 +546,7 @@ if ("serviceWorker" in navigator) {
 
 
   /* ---------- Parent gate ----------
-     Kids' side: games, lessons, facts, giving info. Grown-ups' side (after a math check):
+     Kids' side: games, lessons, facts, giving info. Grown-ups' side (after a birth-year check, age 18+):
      perks, the gift wheel, send a spin, booking/contact (call, text, WhatsApp, Facebook, email), sharing and outside links.
      Grown-up mode lasts 15 minutes in this tab only (sessionStorage). Nothing leaves the device. */
   var GATE_SEEN = "gold_gate_seen_v1";
@@ -576,10 +574,17 @@ if ("serviceWorker" in navigator) {
     grownBtn.classList.toggle("is-open", on);
   }
   function newQuestion() {
-    var a = 11 + Math.floor(Math.random() * 9), b = 3 + Math.floor(Math.random() * 7);
-    gateAnswer = a * b;
-    gateQ.textContent = "What is " + a + " × " + b + "?";
+    gateQ.textContent = "Grown-ups: enter the year you were born.";
     gateAns.value = "";
+  }
+  /* Pass only when the entered birth year makes the person 18 or older in the current year.
+     Nothing about the year is stored; only the existing 15-minute session flag is set. */
+  function passesBirthYear(raw) {
+    var y = parseInt(String(raw || "").trim(), 10);
+    var now = new Date().getFullYear();
+    if (!/^\d{4}$/.test(String(raw || "").trim())) return false;
+    if (y < 1900 || y > now) return false;
+    return (now - y) >= 18;
   }
   function closeGate() { gateEl.hidden = true; document.body.classList.remove("sheet-open"); gateNext = null; }
   function openCheck(next) {
@@ -598,7 +603,7 @@ if ("serviceWorker" in navigator) {
   }
   gateCheck.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (parseInt(gateAns.value, 10) === gateAnswer) {
+    if (passesBirthYear(gateAns.value)) {
       try { localStorage.setItem(GATE_SEEN, "1"); } catch (e2) {}
       setParent(true);
       var next = gateNext;

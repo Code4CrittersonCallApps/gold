@@ -374,3 +374,11 @@ body.sheet-open { overflow: hidden; }
 .jar-card .jar-bar { height: 0.5rem; border-radius: 99px; background: rgba(255,255,255,0.08); margin: 0.45rem 0 0.35rem; overflow: hidden; }
 .jar-card .jar-bar i { display: block; height: 100%; background: linear-gradient(90deg, #9b7bd1, #e8c547); border-radius: 99px; }
 .jar-card .jar-note { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+
+/* Giving Jar v2 on the Gold hub */
+.gj { display: flex; align-items: center; gap: 0.8rem; }
+.gj-visual { flex: 0 0 auto; width: 4.2rem; }
+.gj-svg { width: 100%; height: auto; display: block; }
+.gj-text { min-width: 0; }
+.gj-title { font-family: var(--display); font-size: 1.05rem; color: var(--gold); display: block; margin-bottom: 0.15rem; }
+.gj-line { margin: 0; font-size: 0.86rem; line-height: 1.4; }

@@ -106,7 +106,7 @@
     var r = CrittersPlay.applyResult({ key: KEY, game: "wiffle-derby", score: g.score, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.hr + " home run" + (g.hr === 1 ? "" : "s") + "!";
-    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". You added " + g.hr * 10 + " give-points to the Giving Jar.";
+    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Every score helps fill our Giving Jar.";
     startBtn.textContent = "Another round";
     overlay.classList.remove("hidden");
   }

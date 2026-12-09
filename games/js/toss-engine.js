@@ -51,7 +51,7 @@
     function draw() {
       var e = ctx;
       opt.drawScene(e, st, W, H);
-      if (global.GoldPlayers) { GoldPlayers.drawSponsor(e, 8, 12, 132, 34); GoldPlayers.drawPlayer(e, S.x - 104, S.y - 46, 64); }
+      if (global.GoldPlayers) { GoldPlayers.drawSponsor(e, 8, 12, 132, 34); GoldPlayers.drawPlayer(e, S.x - 132, S.y - 118, 100); }
       var b = st.ball;
       if (st.drag) {
         e.strokeStyle = "rgba(253,230,138,0.7)"; e.lineWidth = 3; e.setLineDash([5, 5]);

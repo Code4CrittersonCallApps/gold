@@ -65,7 +65,7 @@
     var r = CrittersPlay.applyResult({ key: KEY, game: "pigskin-toss", score: g.score, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.hits + " hits · reached the " + LEVELS[g.level].name.toLowerCase();
-    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". You added " + g.hits * 10 + " give-points to the Giving Jar.";
+    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Every score helps fill our Giving Jar.";
     startBtn.textContent = "Toss again";
     overlay.classList.remove("hidden");
   }

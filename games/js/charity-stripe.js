@@ -54,7 +54,7 @@
     var r = CrittersPlay.applyResult({ key: KEY, game: "charity-stripe", score: g.score, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.makes + " for " + SHOTS + " at the stripe";
-    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". You added " + g.makes * 10 + " give-points to the Giving Jar.";
+    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Every basket helps fill our Giving Jar.";
     startBtn.textContent = "Shoot another 10";
     overlay.classList.remove("hidden");
   }

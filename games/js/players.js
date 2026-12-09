@@ -104,21 +104,43 @@
     c.strokeStyle = GOLD; c.lineWidth = 9; c.stroke();
     c.strokeStyle = CREAM; c.lineWidth = 2; c.stroke();
     c.restore();
-    /* chest type */
-    var j = p.jersey, y = 196, maxW = 94;
-    c.fillStyle = CREAM; c.textBaseline = "alphabetic";
-    if (j.top) {
-      c.font = "700 9.5px " + SANS; c.fillStyle = GOLD; spaced(c, j.top, 100, y, 1.6); y += 20;
-    } else { y += 4; }
-    c.fillStyle = CREAM;
-    j.lines.forEach(function (ln, i) {
-      var sz = fit(c, ln, maxW, j.lines.length > 1 && j.top ? 19 : 22, 700, DISP);
-      c.font = "700 " + sz + "px " + DISP; c.textAlign = "center"; c.fillText(ln, 100, y + 2); y += sz + 3;
-    });
+    /* chest: brand logo patch (real sponsor logo, or our house wordmark) + number.
+       The logo is the main credit; it is drawn large so it stays legible on the court. */
+    var j = p.jersey, lg = p.logo ? LOGOS[p.logo] : null;
+    var px = 51, py = 178, pw = 98, ph = 70;
+    c.save();
+    c.shadowColor = "rgba(0,0,0,0.35)"; c.shadowBlur = 5; c.shadowOffsetY = 2;
+    c.fillStyle = "#fdfaf2"; rr(c, px, py, pw, ph, 8); c.fill();
+    c.restore();
+    c.strokeStyle = GOLD; c.lineWidth = 2.5; rr(c, px, py, pw, ph, 8); c.stroke();
+    var topH = 0;
+    if (lg) {
+      c.fillStyle = GREEN; c.font = "700 8px " + SANS; c.textBaseline = "alphabetic";
+      spaced(c, "SPONSORED BY", 100, py + 11, 1.2);
+      topH = 13;
+    }
+    var img = lg ? loadImg(LOGO_DIR + lg.src, function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
+    if (lg && img && img.complete && img.naturalWidth) {
+      var aw = pw - 10, ah = ph - topH - 7;
+      var k = Math.min(aw / img.naturalWidth, ah / img.naturalHeight);
+      var iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+      c.drawImage(img, 100 - iw / 2, py + topH + 3 + (ah - ih) / 2, iw, ih);
+    } else if (!lg) {
+      /* house wordmark: CRITTERS / ON CALL or STEM / ON CALL, bold cream-on-green look inverted: green on cream */
+      var lines = j.lines, cy0 = py + 6;
+      lines.forEach(function (ln, i) {
+        var sz = fit(c, ln, pw - 12, i === lines.length - 1 ? 17 : 24, 800, DISP);
+        c.font = "800 " + sz + "px " + DISP; c.textAlign = "center"; c.textBaseline = "alphabetic";
+        c.fillStyle = i === lines.length - 1 ? "#8a6d0f" : GREEN;
+        cy0 += sz + (i ? 2 : 0);
+        c.fillText(ln, 100, cy0 - 1);
+      });
+      c.strokeStyle = GOLD; c.lineWidth = 1; c.beginPath(); c.moveTo(px + 18, py + 5); c.lineTo(px + pw - 18, py + 5); c.stroke();
+    }
     /* number */
-    c.font = "700 44px " + DISP; c.textAlign = "center";
-    c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = GOLD; c.strokeText(String(p.num), 100, 272);
-    c.fillStyle = CREAM; c.fillText(String(p.num), 100, 272);
+    c.font = "700 34px " + DISP; c.textAlign = "center"; c.textBaseline = "alphabetic";
+    c.lineJoin = "round"; c.lineWidth = 4; c.strokeStyle = GOLD; c.strokeText(String(p.num), 100, 278);
+    c.fillStyle = CREAM; c.fillText(String(p.num), 100, 278);
     /* head: photo in a gold-ringed circle */
     var cx = 100, cy = 88, r = 76;
     c.save();

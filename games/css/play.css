@@ -1128,3 +1128,12 @@ p { margin: 0; }
 /* Parent-facing claim line on the win screen (rewards go to the grown-up) */
 .parent-claim { margin: 0.55rem 0 0; padding-top: 0.5rem; border-top: 1px solid rgba(201,162,39,0.35); font-size: 0.82rem; line-height: 1.4; }
 .parent-claim a { color: #f3dc8a; text-decoration: underline; }
+
+/* Giving Jar v2: visual jar + one kid-facing line */
+.gj { display: flex; align-items: center; gap: 0.8rem; }
+.gj-visual { flex: 0 0 auto; width: 4.2rem; }
+.gj-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35)); }
+.gj-liquid { transition: y 0.7s ease, height 0.7s ease; }
+.gj-text { min-width: 0; }
+.gj-title { font-family: var(--display); font-size: 1.05rem; color: #f3dc8a; display: block; margin-bottom: 0.15rem; }
+.gj-line { margin: 0; font-size: 0.86rem; line-height: 1.4; color: var(--fg); }
