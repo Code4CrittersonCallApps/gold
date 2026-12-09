@@ -56,6 +56,18 @@
     document.getElementById("overlay-title").textContent = g.makes + " for " + SHOTS + " at the stripe";
     document.getElementById("overlay-msg").textContent = "Swipe up from the ball to shoot again.";
     if (window.NameAnimal) NameAnimal.onEnd(r.earned);
+    /* Sophie unlock: earn the Farm Star (600+) and Sophie, the dog in the Sheehan Homestead logo, joins the jersey picker. */
+    var su = document.getElementById("sophie-unlock");
+    if (su) {
+      su.hidden = true;
+      if (r.earned && window.GoldPlayers && GoldPlayers.unlockSophie) {
+        var first = GoldPlayers.unlockSophie();
+        su.innerHTML = '<img src="../assets/players/sophie.jpg" alt="Sophie" /><span><b>' + (first ? "Sophie unlocked!" : "Sophie is in your jersey picker!") +
+          '</b> Pick Sophie from the row of critters.</span>';
+        su.hidden = false;
+        if (first) { su.classList.remove("pop"); void su.offsetWidth; su.classList.add("pop"); }
+      }
+    }
     startBtn.textContent = "Shoot another 10";
     overlay.classList.remove("hidden");
   }

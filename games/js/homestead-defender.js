@@ -102,7 +102,7 @@
     img.onerror = function () {
       var fb = new Image();
       fb.onload = function () { dogImg = fb; };
-      fb.src = "assets/pyrenees-logo.png";
+      fb.src = "../assets/brand/sheehan-homestead-emblem.png";
     };
     img.src = g.img;
   }

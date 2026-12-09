@@ -2,7 +2,7 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v10";
+var VERSION = "gold-v11";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
@@ -30,16 +30,16 @@ var SHELL_URLS = [
   "games/charity-stripe.html",
   "games/pigskin-toss.html",
   "games/wiffle-derby.html",
-  "games/css/play.css?v=g6",
+  "games/css/play.css?v=g7",
   "games/js/gold-play.js?v=4",
-  "games/js/players.js?v=6",
-  "games/js/homestead-defender.js?v=2",
+  "games/js/players.js?v=7",
+  "games/js/homestead-defender.js?v=3",
   "games/js/barn-calm.js?v=1",
   "games/js/calm-audio.js?v=calm1",
   "games/js/evade-focus.js?v=1",
   "games/js/give-jar.js?v=4",
   "games/js/toss-engine.js?v=4",
-  "games/js/charity-stripe.js?v=4",
+  "games/js/charity-stripe.js?v=5",
   "games/js/name-animal.js?v=1",
   "games/js/pigskin-toss.js?v=1",
   "games/js/wiffle-derby.js?v=2",
@@ -56,7 +56,9 @@ var SHELL_URLS = [
   "assets/players/rooster.jpg",
   "assets/sponsors/wild-oak-explorers.jpg",
   "assets/sponsors/callahan-pro-heating-air.png",
-  "assets/sponsors/krackers-boiled-peanuts.jpg"
+  "assets/sponsors/krackers-boiled-peanuts.jpg",
+  "assets/brand/sheehan-homestead-emblem.png",
+  "assets/brand/stem-on-call-badge.png"
 ];
 var SCOPE = self.registration.scope; /* https://.../gold/ */
 
