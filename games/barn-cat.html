@@ -8,9 +8,9 @@
 <title>Barncat Calm · Gold</title>
 <link rel="icon" type="image/png" href="../assets/brand/sheehan-homestead-emblem.png?v=2" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g8" />
+<link rel="stylesheet" href="css/play.css?v=g9" />
 </head>
-<body>
+<body data-no-player-card>
 <div class="app">
   <header class="site-header">
     <div class="site-header-inner">
@@ -26,39 +26,49 @@
   </header>
   <main class="main">
     <div class="game-shell">
-      <p class="game-lede text-sm muted">Want to breathe with Socks the barn cat? Hold while the circle grows, and let go as it shrinks. There&rsquo;s no timer and no way to lose.</p>
-      <div class="calm-bar" aria-label="Calm meter"><i id="calm-fill"></i></div>
-      <p class="text-xs muted" id="calm-label" style="text-align:center;margin:0 0 0.4rem">Calm meter</p>
+      <p class="game-lede text-sm muted">Help Socks shoo the sleepy snakes. Tap a snake and Socks gives it a gentle paw-bop. No timer, no losing.</p>
+      <p class="soft-counter" id="counter" aria-live="polite">Snakes shooed: 0</p>
       <div class="game-stage" id="stage">
-        <canvas id="canvas" width="340" height="440" aria-label="Barncat Calm game"></canvas>
+        <canvas id="canvas" width="340" height="440" aria-label="Barncat Calm: Socks and the sleepy snakes"></canvas>
         <div class="game-overlay" id="overlay">
-          <p class="overlay-emoji" aria-hidden="true">🐈‍⬛</p>
+          <p class="overlay-emoji" aria-hidden="true">&#128008;&#8205;&#11035;</p>
           <h2 id="overlay-title">Barncat Calm</h2>
-          <p id="overlay-msg">Let&rsquo;s take a slow breath together. Hold anywhere as you breathe in for 4, then let go as you breathe out for 6. Socks purrs when you&rsquo;re in step with the circle.</p>
-          <p class="win-line" id="win-line" hidden></p>
-          <p class="win-reward" id="win-reward" role="status" hidden></p>
-          <button type="button" class="btn btn-primary" id="start-btn">Breathe with Socks</button>
+          <p id="overlay-msg">Help Socks shoo the sleepy snakes. They pop up slowly from the hay, one or two at a time. Tap one and Socks gives it a soft bop. No timer, no losing, just relaxing music.</p>
+        <div class="research-note">
+          <p><b>What the research says:</b> a review of 104 studies with 9,617 people found that music helped reduce stress, and a study of casual video games found players&rsquo; mood and heart-rate measures were consistent with relaxation.</p>
+          <details>
+            <summary>Tap to see sources</summary>
+            <ul>
+              <li>de Witte, M., Spruit, A., van Hooren, S., Moonen, X., &amp; Stams, G.-J. (2020). Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses. <i>Health Psychology Review</i>, 14(2), 294&ndash;324. &ldquo;Music interventions had an overall significant effect on stress reduction in both physiological (d = .380) and psychological (d = .545) outcomes&rdquo; (104 randomized controlled trials, 9,617 participants). <a href="https://pubmed.ncbi.nlm.nih.gov/31167611/" target="_blank" rel="noopener">PubMed</a> &middot; <a href="https://doi.org/10.1080/17437199.2019.1627897" target="_blank" rel="noopener">DOI</a></li>
+              <li>Russoniello, C. V., O&rsquo;Brien, K., &amp; Parks, J. M. (2009). The effectiveness of casual video games in improving mood and decreasing stress. <i>Journal of CyberTherapy and Rehabilitation</i>, 2(1), 53&ndash;66. Brain-wave changes were &ldquo;consistent with increased mood,&rdquo; and heart-rate variability changes were &ldquo;consistent with autonomic nervous system relaxation or decreased physical stress.&rdquo; <a href="https://interactivemediainstitute.com/wp-content/uploads/2019/04/JCR-21.pdf" target="_blank" rel="noopener">Paper (PDF)</a></li>
+            </ul>
+            <p class="research-fine">Barncat Calm is a just-for-fun game. It isn&rsquo;t a treatment for anything.</p>
+          </details>
+        </div>
+          <button type="button" class="btn btn-primary" id="start-btn">Play with Socks</button>
         </div>
       </div>
-      <div class="toggle-row"><button type="button" class="btn btn-outline" id="music-btn" aria-pressed="false">♪ Music off</button></div>
-      <p class="game-hint" id="hint">You can hold anywhere to breathe in (4), then let go to breathe out (6). The fireflies like a gentle tap, too.</p>
-      <div class="research-note">
-        <p><b>What the research says:</b> a review of 104 studies with 9,617 people found that music helped reduce stress, and a study of casual video games found players&rsquo; mood and heart-rate measures were consistent with relaxation.</p>
-        <details>
-          <summary>Tap to see sources</summary>
-          <ul>
-            <li>de Witte, M., Spruit, A., van Hooren, S., Moonen, X., &amp; Stams, G.-J. (2020). Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses. <i>Health Psychology Review</i>, 14(2), 294&ndash;324. &ldquo;Music interventions had an overall significant effect on stress reduction in both physiological (d = .380) and psychological (d = .545) outcomes&rdquo; (104 randomized controlled trials, 9,617 participants). <a href="https://pubmed.ncbi.nlm.nih.gov/31167611/" target="_blank" rel="noopener">PubMed</a> &middot; <a href="https://doi.org/10.1080/17437199.2019.1627897" target="_blank" rel="noopener">DOI</a></li>
-            <li>Russoniello, C. V., O&rsquo;Brien, K., &amp; Parks, J. M. (2009). The effectiveness of casual video games in improving mood and decreasing stress. <i>Journal of CyberTherapy and Rehabilitation</i>, 2(1), 53&ndash;66. Brain-wave changes were &ldquo;consistent with increased mood,&rdquo; and heart-rate variability changes were &ldquo;consistent with autonomic nervous system relaxation or decreased physical stress.&rdquo; <a href="https://interactivemediainstitute.com/wp-content/uploads/2019/04/JCR-21.pdf" target="_blank" rel="noopener">Paper (PDF)</a></li>
-          </ul>
-          <p class="research-fine">Barncat Calm is a just-for-fun breathing game. It isn&rsquo;t a treatment for anything.</p>
-        </details>
-      </div>
+      <div class="toggle-row"><button type="button" class="btn btn-outline" id="music-btn" aria-pressed="true">&#9834; Music on</button></div>
+      <p class="game-hint" id="hint">Tap a snake when you see it. Socks will do the rest.</p>
     </div>
   </main>
 </div>
 <script src="js/gold-play.js?v=5"></script>
-<script src="js/players.js?v=8"></script>
+<script src="js/friends-config.js?v=2"></script>
+<script src="js/players.js?v=13"></script>
 <script src="js/calm-audio.js?v=calm1"></script>
-<script src="js/barn-calm.js?v=2"></script>
+<script src="js/barn-calm.js?v=3"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  var SWV = "gold-v13", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
+    goldReloaded = true;
+    try { if (sessionStorage.getItem("gold-sw-reloaded") === SWV) return; sessionStorage.setItem("gold-sw-reloaded", SWV); } catch (e) {}
+    location.reload();
+  });
+  window.addEventListener("load", function () { navigator.serviceWorker.register("../sw.js", { scope: "../" }).then(function (r) { r.update(); }).catch(function () {}); });
+}
+</script>
 </body>
 </html>

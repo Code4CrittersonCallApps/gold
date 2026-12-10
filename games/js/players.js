@@ -11,16 +11,41 @@
   var STORE = "gold-player-v1";
   var PHOTO_DIR = "../assets/players/", LOGO_DIR = "../assets/sponsors/", BRAND_DIR = "../assets/brand/";
 
-  /* Sponsors. url = the sponsor's own website (verified Dec 9, 2026). src null = clean text wordmark. */
-  var LOGOS = {
-    "callahan-pro": { src: "callahan-pro-heating-air.png", name: "Callahan Pro Heating & Air", ratio: 1.5, url: "https://callahanprohvac.com/" },
-    "wild-oak": { src: "wild-oak-explorers.jpg", name: "Wild Oak Explorers", ratio: 1.0, url: "https://www.wildoakexplorers.com/" },
-    "krackers": { src: "krackers-boiled-peanuts.jpg", name: "Krackers Boiled Peanuts", ratio: 1.0, url: "https://krackers-boiled-peanuts.square.site/" },
-    /* Native Irish: no official logo or website could be confirmed, so this is a clean text wordmark with no link.
-       Drop their logo in assets/sponsors/ and set src + url when Michael confirms the business. */
-    "native-irish": { src: null, name: "Native Irish", ratio: 2.2, url: null, wordmark: ["NATIVE", "IRISH"] }
-  };
-  var SPONSOR_ORDER = ["callahan-pro", "wild-oak", "krackers", "native-irish"];
+  /* ---------- Local GOATs (config: games/js/friends-config.js) ---------- */
+  function pageGameEarly() { var m = location.pathname.match(/\/([a-z-]+)\.html/); return m ? m[1] : ""; }
+  var FF = global.FRIENDS_OF_THE_FARM || { partners: {}, critterPartners: {}, featuredByGame: {}, featuredDefault: null, rotateOthers: false, localGoat: [] };
+  var HEADING = FF.heading || "Local GOATs";
+  var LOGOS = FF.partners;
+  function partnerSrc(lg) { return lg && lg.src ? (lg.dir === "brand" ? BRAND_DIR : LOGO_DIR) + lg.src : null; }
+  /* partner id -> critter id, and critter id -> partner id (one each) */
+  var PARTNER_OF_CRITTER = {}, CRITTER_OF_PARTNER = {};
+  Object.keys(FF.critterPartners || {}).forEach(function (cid) { var pid = FF.critterPartners[cid]; PARTNER_OF_CRITTER[cid] = pid; CRITTER_OF_PARTNER[pid] = cid; });
+  var PAGE_GAME = pageGameEarly();
+  var SPORTS = ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"];
+  var IS_SPORT = SPORTS.indexOf(PAGE_GAME) >= 0;
+  function featuredId() {
+    var f = (FF.featuredByGame || {})[PAGE_GAME] || FF.featuredDefault;
+    return f && LOGOS[f] ? f : null;
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* Row order: featured partner first, then the other outside partners (optionally shuffled).
+     Our own Critters on Call only shows when it is the featured partner. */
+  function rowPartners() {
+    var feat = featuredId();
+    var rest = Object.keys(LOGOS).filter(function (k) { return k !== feat && !LOGOS[k].ours; });
+    if (FF.rotateOthers) rest = shuffle(rest);
+    return (feat ? [feat] : []).concat(rest);
+  }
+  function friendLine(cid) {
+    var pid = PARTNER_OF_CRITTER[cid]; if (!pid || !LOGOS[pid]) return "";
+    var c = BY_ID[cid], who = c.name === "Goat" ? "The Goat" : c.name;
+    return who + "\u2019s friend: " + LOGOS[pid].name;
+  }
+  function tileCaption(pid) {
+    var cid = CRITTER_OF_PARTNER[pid];
+    if (!cid || !BY_ID[cid]) return "";
+    return HEADING + " \u00b7 " + BY_ID[cid].name + " \u00d7 " + LOGOS[pid].name;
+  }
 
   /* Michael's own brands (Dec 9, 2026): real logo files only.
      Sheehan Homestead emblem (Sophie and friends in the gold ring), cropped from the Gold membership card art.
@@ -36,18 +61,18 @@
     { id: "betty", name: "Betty", role: "Great Pyrenees", photo: "betty.jpg", num: 3, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
     { id: "sophie", name: "Sophie", role: "Great Pyrenees", photo: "sophie.jpg", num: 1, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
     { id: "goat", name: "Goat", role: "Farm goat", photo: "goat.jpg", num: 8,
-      jersey: { top: "SPONSORED BY", lines: ["CALLAHAN PRO", "HEATING & AIR"] }, logo: "callahan-pro" },
+      jersey: { lines: ["CALLAHAN PRO", "HEATING & AIR"] }, logo: "callahan-pro" },
     /* Second goat (Nigerian Dwarf, from the herd photo). Name is a placeholder until Michael names her. */
     { id: "clover", name: "Clover", role: "Nigerian Dwarf goat", photo: "goat-black.jpg", num: 6,
-      jersey: { top: "SPONSORED BY", lines: ["NATIVE", "IRISH"] }, logo: "native-irish" },
+      jersey: { lines: ["NATIVE", "IRISH"] }, logo: "native-irish" },
     { id: "bunny", name: "Bunny", role: "Farm bunny", photo: "bunny-white.jpg", num: 4,
-      jersey: { top: "SPONSORED BY", lines: ["WILD OAK", "EXPLORERS"] }, logo: "wild-oak" },
-    { id: "spicy", name: "Spicy", role: "Frizzle Serama rooster", photo: null, glyph: "S", num: 5, jersey: { lines: ["STEM", "ON CALL"] }, house: "stem", art: "serama" },
+      jersey: { lines: ["WILD OAK", "EXPLORERS"] }, logo: "wild-oak" },
+    { id: "spicy", name: "Spicy", role: "Frizzle Serama rooster", photo: null, glyph: "S", num: 5, jersey: { lines: [] }, house: "sheehan", art: "serama" },
     /* PLACEHOLDER photo: no photo of Elon (a Muscovy duck) exists on the box. Drop one in assets/players/elon.jpg and set photo. */
-    { id: "elon", name: "Elon", role: "Muscovy duck", photo: null, glyph: "\uD83E\uDD86", num: 9, jersey: { lines: ["STEM", "ON CALL"] }, house: "stem", art: "muscovy" },
+    { id: "elon", name: "Elon", role: "Muscovy duck", photo: null, glyph: "\uD83E\uDD86", num: 9, jersey: { lines: [] }, house: "sheehan", art: "muscovy" },
     /* Peanut is a drawn cartoon peanut (Michael, Dec 9, 2026: "make the peanut look like a peanut"). */
     { id: "peanut", name: "Peanut", role: "Boiled peanut", photo: null, glyph: "P", num: 2, art: "peanut",
-      jersey: { top: "SPONSORED BY", lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" }
+      jersey: { lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" }
   ];
   var BY_ID = {}; ROSTER.forEach(function (p) { BY_ID[p.id] = p; });
 
@@ -55,7 +80,6 @@
      She joins the jersey picker after the kid earns the Farm Star (600+ in one round). Stored on this device only. */
   var SOPHIE_KEY = "gold_sophie_unlocked_v1";
   var SOPHIE_GATE = ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"].indexOf(pageGameEarly()) >= 0;
-  function pageGameEarly() { var m = location.pathname.match(/\/([a-z-]+)\.html/); return m ? m[1] : ""; }
   function sophieUnlocked() {
     if (!SOPHIE_GATE) return true;
     try { return localStorage.getItem(SOPHIE_KEY) === "1"; } catch (e) { return false; }
@@ -63,7 +87,7 @@
   function isLocked(id) { return id === "sophie" && !sophieUnlocked(); }
 
 
-  var DEFAULTS = { "charity-stripe": "goat", "pigskin-toss": "bunny", "wiffle-derby": "gus", "barn-cat": "betty",
+  var DEFAULTS = { "charity-stripe": "bunny", /* Wild Oak's critter (Charity Stripe's featured partner) */ "pigskin-toss": "bunny", "wiffle-derby": "gus", "barn-cat": "betty",
     "evade-elon": "spicy", "homestead-defender": "betty" };
 
   var imgCache = {};
@@ -364,7 +388,7 @@
     c.restore();
     /* chest: brand logo patch (real sponsor logo, or our house wordmark) + number.
        The logo is the main credit; it is drawn large so it stays legible on the court. */
-    var j = p.jersey, lg = p.logo ? LOGOS[p.logo] : null;
+    var j = p.jersey, lg = partnerOf(p.id);
     var px = 51, py = 178, pw = 98, ph = 70;
     c.save();
     c.shadowColor = "rgba(0,0,0,0.35)"; c.shadowBlur = 5; c.shadowOffsetY = 2;
@@ -374,10 +398,10 @@
     var topH = 0;
     if (lg) {
       c.fillStyle = GREEN; c.font = "700 8px " + SANS; c.textBaseline = "alphabetic";
-      spaced(c, "SPONSORED BY", 100, py + 11, 1.2);
+      spaced(c, HEADING.toUpperCase(), 100, py + 11, 0.4);
       topH = 13;
     }
-    var img = lg && lg.src ? loadImg(LOGO_DIR + lg.src, function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
+    var img = lg && lg.src ? loadImg(partnerSrc(lg), function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
     if (lg && !lg.src) {
       wordmark(c, lg, px + 6, py + topH + 3, pw - 12, ph - topH - 8, GREEN);
     } else if (lg && img && img.complete && img.naturalWidth) {
@@ -439,13 +463,16 @@
   }
 
   /* ---------- sponsor placements ---------- */
-  function sponsorOf(id) { var p = BY_ID[id || currentId]; return p && p.logo ? LOGOS[p.logo] : null; }
-  /* Court board, top-left. Always shows Michael's Sheehan Homestead emblem first (home team).
-     When the chosen player wears a sponsor jersey, the sponsor logo sits under it with "Sponsored by". */
+  function partnerOf(id) { var pid = PARTNER_OF_CRITTER[id || currentId]; return pid && LOGOS[pid] ? LOGOS[pid] : null; }
+  function sponsorOf(id) { return partnerOf(id); }
+  /* Court board shows the game's featured partner (config), not the picked critter's partner. */
+  function featuredLogo() { var f = featuredId(); return f ? LOGOS[f] : null; }
+  /* Court board, top-left. Always shows Michael's Sheehan Homestead emblem first.
+     Under it: the game's featured Local GOATs partner (config friends-config.js). */
   function drawSponsor(e, x, y, w, h) {
-    var lg = sponsorOf();
+    var lg = featuredLogo();
     var home = loadImg(HOUSE.sheehan.src);
-    var sp = lg && lg.src ? loadImg(LOGO_DIR + lg.src) : null;
+    var sp = lg && lg.src ? loadImg(partnerSrc(lg)) : null;
     e.save();
     var bh = lg ? 92 : 50;
     var g = e.createLinearGradient(x, y, x, y + bh); g.addColorStop(0, "#143820"); g.addColorStop(1, "#08180e");
@@ -456,23 +483,36 @@
     /* home team row */
     if (home && home.complete && home.naturalWidth) e.drawImage(home, x + 5, y + 4, 42, 42);
     e.fillStyle = "#f3dc8a"; e.font = "700 6.5px 'DM Sans', sans-serif"; e.textAlign = "left"; e.textBaseline = "alphabetic";
-    spaced2(e, "HOME TEAM", x + 53, y + 19, 1);
+    spaced2(e, "SHEEHAN HOMESTEAD", x + 53, y + 19, 0.6);
     e.fillStyle = "#f6f0e1"; e.font = "700 13px Fraunces, Georgia, serif";
     e.fillText("Sheehan", x + 53, y + 32);
     e.fillText("Homestead", x + 53, y + 45);
     if (lg) {
       e.strokeStyle = "rgba(201,162,39,0.55)"; e.lineWidth = 1; e.beginPath(); e.moveTo(x + 8, y + 51); e.lineTo(x + w - 8, y + 51); e.stroke();
       e.fillStyle = "#f3dc8a"; e.font = "700 6.5px 'DM Sans', sans-serif";
-      spaced2(e, "SPONSORED BY", x + 8, y + 74, 0.8);
+      if (lg.ours) {
+        /* our brand plate is wide: put the small label above it, centered, so the plate can span the board */
+        e.textAlign = "center"; e.fillText(HEADING.toUpperCase(), x + w / 2, y + 59);
+      } else {
+        spaced2(e, HEADING.toUpperCase(), x + 8, y + 68, 0.3);
+      }
+      var cid = CRITTER_OF_PARTNER[featuredId()];
+      if (cid && BY_ID[cid] && !lg.ours) { e.font = "600 6px 'DM Sans', sans-serif"; e.fillStyle = "rgba(243,220,138,0.85)"; spaced2(e, "with " + BY_ID[cid].name, x + 8, y + 80, 0.2); }
       if (lg && !lg.src) {
         e.fillStyle = CREAM; rr(e, x + w - 60, y + 55, 54, 34, 4); e.fill();
         wordmark(e, lg, x + w - 58, y + 58, 50, 28, GREEN);
       } else if (sp && sp.complete && sp.naturalWidth) {
-        var maxW = 66, maxH = 34;
+        var maxW = lg.ours ? w - 14 : 66, maxH = lg.ours ? 27 : 34;
         var k = Math.min(maxW / sp.naturalWidth, maxH / sp.naturalHeight);
         var iw = sp.naturalWidth * k, ih = sp.naturalHeight * k;
-        e.fillStyle = CREAM; rr(e, x + w - iw - 12, y + 55 + (maxH - ih) / 2, iw + 8, ih + 4, 4); e.fill();
-        e.drawImage(sp, x + w - iw - 8, y + 57 + (maxH - ih) / 2, iw, ih);
+        if (lg.ours) {
+          var px0 = x + (w - iw) / 2, py0 = y + 62 + (maxH - ih) / 2;
+          e.fillStyle = CREAM; rr(e, px0 - 3, py0 - 2, iw + 6, ih + 4, 4); e.fill();
+          e.drawImage(sp, px0, py0, iw, ih);
+        } else {
+          e.fillStyle = CREAM; rr(e, x + w - iw - 12, y + 55 + (maxH - ih) / 2, iw + 8, ih + 4, 4); e.fill();
+          e.drawImage(sp, x + w - iw - 8, y + 57 + (maxH - ih) / 2, iw, ih);
+        }
       }
     }
     e.restore();
@@ -507,10 +547,10 @@
     info.appendChild(el("h2", "pc-name", p.name));
     info.appendChild(el("p", "pc-role", p.role));
     if (lg) {
-      info.appendChild(el("div", "pc-patch", '<span>Sponsored by</span><b>' + lg.name + "</b>"));
+      info.appendChild(el("div", "pc-patch pc-friend", '<span>' + HEADING + '</span><b>' + friendLine(p.id) + "</b>"));
     } else {
       var hs = HOUSE[p.house || "sheehan"];
-      info.appendChild(el("div", "pc-patch team pc-patch-logo", '<img src="' + hs.src + '" alt="' + hs.name + ' logo" /><span class="pc-patch-text"><span>Home team</span><b>' + hs.name + "</b></span>"));
+      info.appendChild(el("div", "pc-patch team pc-patch-logo", '<img src="' + hs.src + '" alt="' + hs.name + ' logo" /><span class="pc-patch-text"><span>' + HEADING + '</span><b>' + hs.name + "</b></span>"));
     }
     card.appendChild(info);
     card.appendChild(el("div", "pcard-sheen"));
@@ -543,7 +583,7 @@
     card.addEventListener("pointermove", move); card.addEventListener("pointerleave", rest); card.addEventListener("pointerup", rest);
   }
   function plate(lg) {
-    return lg.src ? '<span class="sb-plate"><img class="sb-logo" src="' + LOGO_DIR + lg.src + '" alt="' + lg.name + ' logo" /></span>'
+    return lg.src ? '<span class="sb-plate"><img class="sb-logo" src="' + partnerSrc(lg) + '" alt="' + lg.name + ' logo" /></span>'
       : '<span class="sb-plate sb-plate-word"><b>' + (lg.wordmark || [lg.name]).join("<br>") + "</b></span>";
   }
   function tile(lg, cls, label) {
@@ -553,24 +593,26 @@
       : '<div class="' + cls + '">' + inner + "</div>";
   }
   var HOME_URL = "https://sheehanhomestead.com";
+  /* v13: the strip between the scoreboard and the court is gone, so the Local GOATs row
+     under the court is the only partner row on the page. */
   function renderBar() {
-    if (!barEl) return;
-    var lg = sponsorOf();
-    barEl.hidden = false;
-    barEl.innerHTML =
-      '<a class="sb-home" href="' + HOME_URL + '" target="_blank" rel="noopener" aria-label="Sheehan Homestead website (opens in a new tab)"><img class="sb-home-logo" src="' + HOUSE.sheehan.src + '" alt="Sheehan Homestead logo" />' +
-      '<span class="sb-home-text"><span class="sb-label">Home team</span><b>Sheehan Homestead</b></span></a>' +
-      (lg ? tile(lg, "sb-sponsor", "Sponsored by") : "");
+    if (barEl) { barEl.hidden = true; barEl.innerHTML = ""; }
     renderRow();
   }
-  /* Sponsor row under the court: one clean tile per sponsor, each linking to its own website. */
+  /* Local GOATs row under the court (sports games only): featured partner first, then the others. */
   var rowEl = null;
   function renderRow() {
     if (!rowEl) return;
-    var cur = sponsorOf();
-    rowEl.innerHTML = '<p class="sr-title">Thanks to our sponsors</p><div class="sr-grid">' +
-      SPONSOR_ORDER.map(function (k) { var lg = LOGOS[k]; return tile(lg, "sr-tile" + (cur === lg ? " is-on" : ""), "Sponsored by"); }).join("") +
-      '</div><a class="sr-home" href="' + HOME_URL + '" target="_blank" rel="noopener"><img src="' + HOUSE.sheehan.src + '" alt="" /> sheehanhomestead.com</a>';
+    var feat = featuredId(), order = rowPartners();
+    var html = '<p class="sr-title">' + HEADING + '</p><div class="sr-grid">' +
+      order.map(function (k) { var lg = LOGOS[k]; return tile(lg, "sr-tile" + (k === feat ? " is-featured" : ""), tileCaption(k)); }).join("") + "</div>";
+    var goats = (FF.localGoat || []).filter(function (g) { return g && g.name; });
+    if (goats.length) {
+      var g = goats[Math.floor(Math.random() * goats.length)];
+      var inner = '<span class="lg-kicker">Today\u2019s Local GOAT</span><b>' + String(g.name).replace(/[<>&]/g, "") + "</b>";
+      html += g.url ? '<a class="local-goat" href="' + g.url + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="local-goat">' + inner + "</div>";
+    }
+    rowEl.innerHTML = html;
   }
   function step(d) {
     var i = ROSTER.findIndex(function (q) { return q.id === currentId; });
@@ -593,8 +635,8 @@
     barEl = el("div", "sponsor-bar"); barEl.hidden = true;
     if (hud) hud.insertAdjacentElement("afterend", barEl); else cardEl.insertAdjacentElement("afterend", barEl);
     var stage = shell.querySelector(".game-stage");
-    if (stage && !document.body.hasAttribute("data-no-sponsor-row")) {
-      rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", "Our sponsors");
+    if (stage && IS_SPORT && !document.body.hasAttribute("data-no-sponsor-row")) {
+      rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", HEADING);
       var after = shell.querySelector(".game-hint") || stage;
       after.insertAdjacentElement("afterend", rowEl);
     }

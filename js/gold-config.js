@@ -22,8 +22,8 @@ window.GOLD_GAMES = [
     id: "barn-cat",
     title: "Barncat Calm",
     problem: "Calm-down game",
-    solves: "For the kid who's upset or wound up",
-    note: "Want to breathe with a purring barn cat? In for 4, out for 6. No timer, no losing. Fill the calm meter for a Farm Star.",
+    solves: "For the kid who wants something calm and easy",
+    note: "Help Socks shoo the sleepy snakes with a gentle paw-bop. No timer, no losing, just relaxing music.",
     href: "barn-cat.html",
     emoji: "🐈‍⬛",
     tone: "calm",
@@ -36,7 +36,7 @@ window.GOLD_GAMES = [
     solves: "For the kid who needs to lock in and focus",
     note: "Can you dodge Elon? Tap the corn and let Elon the Muscovy waddle by. About 2 minutes. 600 for a Farm Star.",
     href: "evade-elon.html",
-    emoji: "🦆",
+    thumb: "games/assets/elon-muscovy.png", /* drawn Muscovy Elon (v13) */
     tone: "focus",
     status: "live"
   },
@@ -89,7 +89,7 @@ window.GOLD_GAMES = [
     title: "Wiffle Ball Derby",
     problem: "Baseball game",
     solves: "Over the pallet fence into the garden",
-    note: "Tap to swing. Over the pallet fence is a homer. 400 for a Farm Star.",
+    note: "Tap to swing. Over the pallet fence is a homer. 600 for a Farm Star.",
     href: "wiffle-derby.html",
     emoji: "⚾",
     tone: "give",

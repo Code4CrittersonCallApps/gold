@@ -342,10 +342,17 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {}); });
+  var SWV = "gold-v13", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
+    goldReloaded = true;
+    try { if (sessionStorage.getItem("gold-sw-reloaded") === SWV) return; sessionStorage.setItem("gold-sw-reloaded", SWV); } catch (e) {}
+    location.reload();
+  });
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (r) { r.update(); }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=13"></script>
+<script src="js/gold-config.js?v=14"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";

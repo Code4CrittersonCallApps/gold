@@ -15,20 +15,26 @@
   bestEl.textContent = CrittersPlay.getBest(KEY);
 
   var PHASES = [
-    { until: 40, goal: "Can you tap the corn? 🌽", decoy: 0, life: 2.2, gap: 0.7 },
+    /* v13: Elon waddles in from the very start (every round's 3rd pop is Elon), so he's never missing. */
+    { until: 40, goal: "Tap the corn \uD83C\uDF3D \u00b7 let Elon waddle by", decoy: 0.25, life: 2.4, gap: 0.7 },
     { until: 80, goal: "Tap the corn 🌽 · let Elon waddle by", decoy: 0.3, life: 1.9, gap: 0.55 },
     { until: SESSION, goal: "Corn only. Can you dodge Elon?", decoy: 0.38, life: 1.5, gap: 0.45 }
   ];
   function phaseAt(t) { for (var i = 0; i < PHASES.length; i++) if (t < PHASES[i].until) return PHASES[i]; return PHASES[PHASES.length - 1]; }
 
   function reset() {
-    st = { t: 0, score: 0, streak: 0, best: 0, item: null, wait: 0.8, hits: 0, slips: 0, fx: [], phaseGoal: "" };
+    st = { t: 0, score: 0, streak: 0, best: 0, item: null, wait: 0.5, hits: 0, slips: 0, fx: [], phaseGoal: "", n: 0, lastElon: -9, cornRun: 0 };
     scoreEl.textContent = "0"; streakEl.textContent = "0"; bstreakEl.textContent = "0";
   }
   function spawn() {
     var ph = phaseAt(st.t);
+    st.n += 1;
     var elon = Math.random() < ph.decoy;
-    st.item = { kind: elon ? "elon" : "corn", x: 50 + Math.random() * (W - 100), y: 90 + Math.random() * (H - 180), life: ph.life, age: 0 };
+    if (st.n === 3) elon = true;                               /* always an Elon within the first ~5 seconds */
+    if (st.n - st.lastElon >= 6) elon = true;                  /* never a long stretch without him */
+    if (st.n - st.lastElon <= 1) elon = false;                 /* never two Elons back to back */
+    if (elon) st.lastElon = st.n;
+    st.item = { kind: elon ? "elon" : "corn", x: 50 + Math.random() * (W - 100), y: 90 + Math.random() * (H - 180), life: elon ? ph.life + 0.8 : ph.life, age: 0 };
   }
   function good(msg) {
     st.streak += 1; st.best = Math.max(st.best, st.streak);
@@ -73,6 +79,30 @@
     st.fx.forEach(function (f) { f.t -= dt; f.y -= dt * 14; });
     st.fx = st.fx.filter(function (f) { return f.t > 0; });
   }
+  function drawElonBadge(e, x, y, r, t) {
+    if (!(window.GoldPlayers && GoldPlayers.drawArt)) {
+      e.font = Math.round(r * 1.6) + "px serif"; e.textAlign = "center"; e.textBaseline = "middle"; e.fillText("\uD83E\uDD86", x, y); return;
+    }
+    e.save();
+    var bob = Math.sin((t || 0) * 4) * 1.5;
+    e.save(); e.beginPath(); e.arc(x, y, r, 0, Math.PI * 2); e.clip();
+    GoldPlayers.drawArt("muscovy", e, x, y + bob, r * 1.02); e.restore();
+    e.strokeStyle = "#f6f0e1"; e.lineWidth = 3; e.beginPath(); e.arc(x, y, r, 0, Math.PI * 2); e.stroke();
+    e.strokeStyle = "#c9a227"; e.lineWidth = 1.5; e.beginPath(); e.arc(x, y, r + 3, 0, Math.PI * 2); e.stroke();
+    e.restore();
+  }
+  /* Start screen mascot: a big Elon in the round badge, drawn in code. */
+  function paintMascots() {
+    document.querySelectorAll("canvas.elon-mascot").forEach(function (c) {
+      var dpr = Math.min(3, window.devicePixelRatio || 1), size = c.clientWidth || 112;
+      c.width = Math.round(size * dpr); c.height = Math.round(size * dpr);
+      var g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+      drawElonBadge(g, size / 2, size / 2, size / 2 - 5, 0);
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintMascots);
+  window.addEventListener("load", function () { paintMascots(); setTimeout(paintMascots, 600); });
   function draw() {
     var e = ctx;
     e.fillStyle = "#1f2b23"; e.fillRect(0, 0, W, H);
@@ -87,12 +117,9 @@
       e.strokeStyle = "rgba(232,212,140," + (0.25 + 0.5 * k) + ")"; e.lineWidth = 3;
       e.beginPath(); e.arc(it.x, it.y, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); e.stroke();
       var pop = Math.min(1, it.age * 6);
-      if (it.kind === "elon" && window.GoldPlayers && GoldPlayers.drawArt) {
+      if (it.kind === "elon") {
         /* Elon, drawn to match the real bird (dark Muscovy, red caruncles), in a round badge */
-        var er = 25 * (0.6 + 0.4 * pop);
-        e.save(); e.beginPath(); e.arc(it.x, it.y, er, 0, Math.PI * 2); e.clip();
-        GoldPlayers.drawArt("muscovy", e, it.x, it.y, er); e.restore();
-        e.strokeStyle = "rgba(246,240,225,0.85)"; e.lineWidth = 2; e.beginPath(); e.arc(it.x, it.y, er, 0, Math.PI * 2); e.stroke();
+        drawElonBadge(e, it.x, it.y, 40 * (0.6 + 0.4 * pop), st.t);
       } else {
         e.font = (40 * (0.6 + 0.4 * pop)) + "px serif"; e.textAlign = "center"; e.textBaseline = "middle";
         e.fillText(it.kind === "corn" ? "🌽" : "🦆", it.x, it.y);

@@ -1223,3 +1223,20 @@ a.sb-home:focus-visible, a.sb-sponsor:focus-visible, a.sr-tile:focus-visible, a.
 .research-note li { margin: 0 0 0.45rem; color: var(--muted); }
 .research-note a { color: #f3dc8a; text-decoration: underline; }
 .research-fine { margin-top: 0.3rem !important; font-size: 0.72rem; color: var(--muted); }
+
+/* ---- v13 ---- */
+canvas.elon-mascot { display: block; width: 7rem; height: 7rem; margin: 0 auto 0.2rem; }
+.soft-counter { margin: 0.2rem 0 0.5rem; text-align: center; font-family: var(--display); font-size: 1.05rem; color: #f3dc8a; letter-spacing: 0.02em; }
+.game-overlay .research-note { max-width: 18rem; margin: 0.5rem auto 0.7rem; text-align: left; font-size: 0.74rem; }
+.game-overlay .research-note p, .game-overlay .research-note li { max-width: none; }
+.sr-tile.is-featured { box-shadow: 0 0 0 3px #c9a227, 0 6px 18px rgba(0,0,0,0.35); }
+.sr-tile .sb-label { font-size: 0.62rem; line-height: 1.25; letter-spacing: 0.06em; }
+.local-goat { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; margin: 0.6rem auto 0; padding: 0.45rem 0.8rem; max-width: 16rem; border-radius: 0.8rem; border: 1px dashed rgba(201,162,39,0.6); color: #f6f0e1; text-decoration: none; }
+.local-goat .lg-kicker { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: #f3dc8a; }
+.field-picker { margin: 0.3rem 0 0.6rem; width: 100%; max-width: 18rem; }
+.fp-title { margin: 0 0 0.35rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #f3dc8a; text-align: center; }
+.fp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.fp-btn { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.45rem 0.4rem; border-radius: 0.7rem; border: 1.5px solid rgba(201,162,39,0.45); background: rgba(8,24,14,0.6); color: #f6f0e1; font: inherit; cursor: pointer; text-align: center; }
+.fp-btn b { font-size: 0.8rem; }
+.fp-btn span { font-size: 0.66rem; color: var(--muted); }
+.fp-btn.on { border-color: #c9a227; background: rgba(201,162,39,0.22); box-shadow: 0 0 0 2px rgba(201,162,39,0.35); }

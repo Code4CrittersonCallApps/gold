@@ -1,8 +1,10 @@
 /* Gold service worker. Scope: /gold/
+   Updates: skipWaiting() on install + clients.claim() on activate, so a new version takes over right away.
+   Pages reload once when the new version takes control (see the registration script in index.html and the game pages).
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v12";
+var VERSION = "gold-v13";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
@@ -13,7 +15,7 @@ var SHELL_URLS = [
   "fonts/dmsans-italic-latin.woff2",
   "fonts/fraunces-normal-latin.woff2",
   "fonts/fraunces-italic-latin.woff2",
-  "js/gold-config.js?v=13",
+  "js/gold-config.js?v=14",
   "manifest.webmanifest",
   "assets/pyrenees-logo.png",
   "assets/gold-card.jpg",
@@ -32,13 +34,14 @@ var SHELL_URLS = [
   "games/wiffle-derby.html",
   "games/penalty-kicks.html",
   "games/swamp-golf.html",
-  "games/css/play.css?v=g8",
+  "games/css/play.css?v=g9",
   "games/js/gold-play.js?v=5",
-  "games/js/players.js?v=8",
+  "games/js/friends-config.js?v=2",
+  "games/js/players.js?v=13",
   "games/js/homestead-defender.js?v=3",
-  "games/js/barn-calm.js?v=2",
+  "games/js/barn-calm.js?v=3",
   "games/js/calm-audio.js?v=calm1",
-  "games/js/evade-focus.js?v=2",
+  "games/js/evade-focus.js?v=3",
   "games/js/toss-engine.js?v=5",
   "games/js/swamp-scene.js?v=1",
   "games/js/penalty-kicks.js?v=1",
@@ -46,7 +49,7 @@ var SHELL_URLS = [
   "games/js/charity-stripe.js?v=6",
   "games/js/name-animal.js?v=2",
   "games/js/pigskin-toss.js?v=2",
-  "games/js/wiffle-derby.js?v=3",
+  "games/js/wiffle-derby.js?v=4",
   "games/js/critter-match.js?v=3",
   "games/assets/betty.png",
   "games/assets/gus.png",
@@ -59,6 +62,9 @@ var SHELL_URLS = [
   "assets/players/bunny-white.jpg",
   "assets/players/rooster.jpg",
   "assets/players/goat-black.jpg",
+  "games/assets/elon-muscovy.png",
+  "assets/sponsors/five-and-why.png",
+  "assets/brand/critters-on-call-plate.png",
   "assets/sponsors/wild-oak-explorers.jpg",
   "assets/sponsors/callahan-pro-heating-air.png",
   "assets/sponsors/krackers-boiled-peanuts.jpg",
