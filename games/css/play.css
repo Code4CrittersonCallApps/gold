@@ -1269,3 +1269,19 @@ canvas.elon-mascot { display: block; width: 7rem; height: 7rem; margin: 0 auto 0
 .sr-tier-posse .sr-tile .sb-plate { align-items: center; }
 /* Evade Elon: Feed the Farm */
 .hud-hearts { color: #ee8f9a; letter-spacing: 0.08em; }
+
+/* ---- v19 ---- */
+/* player bio + fact under the critter card */
+.pc-bio { margin: 0.55rem 0 0; padding: 0.55rem 0.75rem; border-radius: 0.75rem; background: rgba(6,20,11,0.55); border: 1px solid rgba(201,162,39,0.4); font-size: 0.8rem; line-height: 1.4; color: #f6f0e1; }
+.pc-bio p { margin: 0; }
+.pc-bio p + p { margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(201,162,39,0.3); }
+.pc-bio b { color: #f3dc8a; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; margin-right: 0.35rem; display: inline-block; }
+/* Pigskin Toss: one short line on why each level is harder */
+.level-note { margin: 0.2rem 0 0.55rem; padding: 0.45rem 0.7rem; border-radius: 0.7rem; background: rgba(201,162,39,0.12); border: 1px solid rgba(201,162,39,0.4); color: #f6f0e1; font-size: 0.8rem; line-height: 1.4; text-align: center; }
+/* Feed Wilbur */
+.food-line { margin: 0.2rem 0 0.55rem; text-align: center; font-size: 0.92rem; color: #f6f0e1; min-height: 1.4em; }
+.food-line .fl-e { font-size: 1.2rem; vertical-align: -0.12em; }
+.food-line .fl-from { display: block; font-size: 0.7rem; letter-spacing: 0.06em; color: #f3dc8a; margin-top: 0.1rem; }
+.nope-row { display: flex; justify-content: center; margin: 0.55rem 0 0.2rem; }
+.nope-btn { min-width: 12rem; }
+.food-learn { margin: 0.35rem auto 0; max-width: 22rem; padding: 0.45rem 0.7rem; border-radius: 0.7rem; background: rgba(6,20,11,0.55); border: 1px solid rgba(201,162,39,0.3); font-size: 0.8rem; line-height: 1.4; text-align: center; color: #f6f0e1; }

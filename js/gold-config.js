@@ -6,6 +6,14 @@ window.GOLD_PLAY = "games/";
 /* Dec 9, 2026 (Michael, v12): Pigskin Toss (football) and Wiffle Ball Derby are back on the grid, and Gold adds
    soccer (Penalty Kicks) and mini golf (Swamp Golf). Hide a game by adding its id here, e.g. ["wiffle-derby"]. */
 window.GOLD_HIDDEN = [];
+/* v19 (Michael, Dec 10, 2026): games grouped by sponsor category, so each game sells to the right kind of business.
+   The hub shows one section per category, in this order. Each game has category + lane (the sponsor types it fits).
+   The full sales notes per game are in friends-config.js (targetSponsors) and exports/gold-animals-2026-12/target-sponsors-by-game.txt. */
+window.GOLD_CATEGORIES = [
+  { id: "food", title: "Food & feed games", blurb: "Restaurant, food and feed store partners" },
+  { id: "sports", title: "Sports games", blurb: "Little-league style sponsor spots" },
+  { id: "animals", title: "Animal care & learning games", blurb: "Vets, pet stores, tutors and learning partners" }
+];
 window.GOLD_GAMES = [
   {
     id: "pyrenees",
@@ -16,7 +24,8 @@ window.GOLD_GAMES = [
     href: "homestead-defender.html",
     thumb: "games/assets/betty.png",
     tone: "earn",
-    status: "live"
+    status: "live",
+    category: "animals", lane: "Vets & animal care"
   },
   {
     id: "barn-cat",
@@ -27,7 +36,20 @@ window.GOLD_GAMES = [
     href: "barn-cat.html",
     emoji: "🐈‍⬛",
     tone: "calm",
-    status: "live"
+    status: "live",
+    category: "animals", lane: "Pet stores & wellness"
+  },
+  {
+    id: "feed-wilbur",
+    title: "Feed Wilbur",
+    problem: "Feed the pig",
+    solves: "Toss leftovers to Wilbur, our marketing pig",
+    note: "Swipe up to toss leftovers into his trough, and learn which foods aren\u2019t safe for pigs. 600 for a Farm Star.",
+    href: "feed-wilbur.html",
+    emoji: "\uD83D\uDC37",
+    tone: "focus",
+    status: "live",
+    category: "food", lane: "Restaurants & food"
   },
   {
     id: "evade-elon",
@@ -38,7 +60,8 @@ window.GOLD_GAMES = [
     href: "evade-elon.html",
     thumb: "games/assets/elon-muscovy.png", /* drawn Muscovy Elon (v13) */
     tone: "focus",
-    status: "live"
+    status: "live",
+    category: "food", lane: "Feed & farm stores"
   },
   {
     id: "charity-stripe",
@@ -49,7 +72,8 @@ window.GOLD_GAMES = [
     href: "charity-stripe.html",
     emoji: "🏀",
     tone: "give",
-    status: "live"
+    status: "live",
+    category: "sports", lane: "Youth sports & community"
   },
   {
     id: "penalty-kicks",
@@ -60,7 +84,8 @@ window.GOLD_GAMES = [
     href: "penalty-kicks.html",
     emoji: "⚽",
     tone: "give",
-    status: "live"
+    status: "live",
+    category: "sports", lane: "Youth soccer, health & banks"
   },
   {
     id: "swamp-golf",
@@ -71,18 +96,20 @@ window.GOLD_GAMES = [
     href: "swamp-golf.html",
     emoji: "⛳",
     tone: "give",
-    status: "live"
+    status: "live",
+    category: "sports", lane: "Golf, turf & landscaping"
   },
   {
     id: "pigskin-toss",
     title: "Pigskin Toss",
     problem: "Football game",
-    solves: "Tire, poultry net, then between two geese",
-    note: "Swipe to throw. Two hits moves you to the next target. 600 for a Farm Star.",
+    solves: "Tire, poultry netting, then bantam and Serama defenders",
+    note: "Swipe to throw. The gap gets smaller each level, down to the world\u2019s smallest chicken. 600 for a Farm Star.",
     href: "pigskin-toss.html",
     emoji: "🏈",
     tone: "give",
-    status: "live"
+    status: "live",
+    category: "sports", lane: "Tire, lube & auto"
   },
   {
     id: "wiffle-derby",
@@ -93,7 +120,8 @@ window.GOLD_GAMES = [
     href: "wiffle-derby.html",
     emoji: "⚾",
     tone: "give",
-    status: "live"
+    status: "live",
+    category: "sports", lane: "Hardware, lumber & fencing"
   },
   {
     id: "critter-match",
@@ -104,6 +132,7 @@ window.GOLD_GAMES = [
     href: "critter-match.html",
     emoji: "🎯",
     tone: "learn",
-    status: "live"
+    status: "live",
+    category: "animals", lane: "Tutoring, libraries & schools"
   }
 ];

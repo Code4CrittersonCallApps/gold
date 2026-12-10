@@ -366,3 +366,10 @@ body.sheet-open { overflow: hidden; }
 .gate-q { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--gold); margin: 0.4rem 0 0.6rem; }
 #gate-answer { text-align: center; font-size: 1.3rem; }
 .gate-err { color: #e88a7a; font-size: 0.85rem; margin: 0.45rem 0 0; }
+
+/* v19: games grouped by sponsor category on the hub */
+.games-cat { margin: 1.1rem 0 0.45rem; padding-top: 0.6rem; border-top: 1px solid rgba(201,162,39,0.35); }
+.games-cat:first-child { margin-top: 0.2rem; border-top: 0; padding-top: 0; }
+.games-cat-title { margin: 0; font-family: var(--display, Georgia, serif); font-size: 1.05rem; color: var(--gold, #c9a227); }
+.games-cat-blurb { margin: 0.1rem 0 0; font-size: 0.74rem; letter-spacing: 0.04em; color: var(--muted, #b7b2a5); }
+.door-lane { display: inline-block; align-self: flex-start; margin-top: 0.35rem; padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid rgba(201,162,39,0.45); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em; color: #f3dc8a; }

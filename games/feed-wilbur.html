@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1e2b26" />
+<meta name="description" content="Feed Wilbur the marketing pig: toss leftovers into his trough and learn what pigs can and can't eat." />
+<title>Feed Wilbur · Gold</title>
+<link rel="icon" type="image/png" href="../assets/brand/sheehan-homestead-emblem.png?v=2" />
+<link rel="stylesheet" href="../css/fonts.css?v=1" />
+<link rel="stylesheet" href="css/play.css?v=g16" />
+</head>
+<body>
+<div class="app">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../#games">
+        <img class="brand-logo" src="../assets/brand/sheehan-homestead-emblem.png?v=2" alt="" width="36" height="36" />
+        <span class="min-w-0">
+          <span class="brand-title">Feed Wilbur</span>
+          <span class="brand-sub">Gold · Sheehan Homestead</span>
+        </span>
+      </a>
+      <a class="back-link" href="../#games">← Gold</a>
+    </div>
+  </header>
+  <main class="main">
+    <div class="game-shell">
+      <p class="game-lede text-sm muted">Wilbur the marketing pig is hungry! Toss leftovers into his trough. Pigs eat almost anything, but not everything, so if a food isn&rsquo;t safe for pigs, tap &ldquo;Not for pigs&rdquo; instead.</p>
+      <div class="game-hud">
+        <div class="hud-stat"><span class="hud-label">Score</span><span class="hud-value tabular" id="score">0</span></div>
+        <div class="hud-stat"><span class="hud-label">Fed</span><span class="hud-value tabular" id="fed">0</span></div>
+        <div class="hud-stat"><span class="hud-label">Foods</span><span class="hud-value tabular" id="foods">0/14</span></div>
+        <div class="hud-stat"><span class="hud-label">Best</span><span class="hud-value tabular" id="best">0</span></div>
+      </div>
+      <p class="food-line" id="food-line" aria-live="polite"></p>
+      <div class="game-stage" id="stage">
+        <canvas id="canvas" width="340" height="440" aria-label="Feed Wilbur game"></canvas>
+        <div class="game-overlay" id="overlay">
+          <p class="overlay-emoji" aria-hidden="true">🐷</p>
+          <h2 id="overlay-title">Feed Wilbur</h2>
+          <p id="overlay-msg">Swipe up to toss each food into Wilbur&rsquo;s trough. Some leftovers come from our Local GOATs. Watch out: chocolate, onions and garlic aren&rsquo;t safe for pigs, so tap &ldquo;Not for pigs&rdquo; for those. 14 foods. 600 for a Farm Star.</p>
+          <p class="win-line" id="win-line" hidden></p>
+          <div class="win-reward" id="win-reward" role="status" hidden></div>
+          <p class="sophie-unlock" id="sophie-unlock" role="status" hidden></p>
+          <button type="button" class="btn btn-primary" id="start-btn">Ring the dinner bell</button>
+        </div>
+      </div>
+      <div class="nope-row"><button type="button" class="btn btn-ghost nope-btn" id="nope-btn" disabled>🚫 Not for pigs</button></div>
+      <p class="food-learn" id="food-learn" aria-live="polite">Pigs are omnivores: they eat plants and lots of other foods.</p>
+      <p class="game-hint" id="hint">Swipe up from the food. Wilbur&rsquo;s trough moves with him, so aim where he is.</p>
+    </div>
+  </main>
+</div>
+<script src="js/gold-play.js?v=5"></script>
+<script src="js/friends-config.js?v=8"></script>
+<script src="js/players.js?v=18"></script>
+<script src="js/toss-engine.js?v=6"></script>
+<script src="js/feed-wilbur.js?v=1"></script>
+<script src="js/name-animal.js?v=3"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  var SWV = "gold-v19", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
+    goldReloaded = true;
+    try { if (sessionStorage.getItem("gold-sw-reloaded") === SWV) return; sessionStorage.setItem("gold-sw-reloaded", SWV); } catch (e) {}
+    location.reload();
+  });
+  window.addEventListener("load", function () { navigator.serviceWorker.register("../sw.js", { scope: "../" }).then(function (r) { r.update(); }).catch(function () {}); });
+}
+</script>
+</body>
+</html>

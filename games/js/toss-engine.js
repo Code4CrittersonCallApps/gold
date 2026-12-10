@@ -51,7 +51,7 @@
     function draw() {
       var e = ctx;
       opt.drawScene(e, st, W, H);
-      if (global.GoldPlayers) { GoldPlayers.drawSponsor(e, 8, 12, 132, 34); GoldPlayers.drawPlayer(e, S.x - 132, S.y - 118, 100); }
+      if (global.GoldPlayers) { GoldPlayers.drawSponsor(e, 8, 12, 132, 34); if (!opt.noPlayer) GoldPlayers.drawPlayer(e, S.x - 132, S.y - 118, 100); }
       var b = st.ball;
       if (st.drag) {
         e.strokeStyle = "rgba(253,230,138,0.7)"; e.lineWidth = 3; e.setLineDash([5, 5]);
@@ -67,7 +67,7 @@
       }
       if (b || st.ready) {
         e.beginPath(); e.ellipse(bx, (b ? b.from.y + (b.to.y - b.from.y) * Math.min(1, b.k) : S.y) + 14 * sc, 12 * sc, 4 * sc, 0, 0, Math.PI * 2); e.fillStyle = "rgba(0,0,0,0.25)"; e.fill();
-        e.save(); e.translate(bx, by); e.rotate(b ? b.k * 8 : 0); e.font = Math.round(34 * sc) + "px serif"; e.textAlign = "center"; e.textBaseline = "middle"; e.fillText(opt.ball, 0, 0); e.restore();
+        e.save(); e.translate(bx, by); e.rotate(b ? b.k * 8 : 0); e.font = Math.round(34 * sc) + "px serif"; e.textAlign = "center"; e.textBaseline = "middle"; e.fillText(typeof opt.ball === "function" ? opt.ball(st) : opt.ball, 0, 0); e.restore();
         if (opt.drawFront) opt.drawFront(e, st, W, H);
       }
       if (st.msg) {
@@ -94,6 +94,31 @@
     e.fillStyle = "#f2a33a"; e.beginPath(); e.moveTo(17, -26); e.lineTo(24, -23); e.lineTo(17, -21); e.fill();
     e.fillStyle = "#222"; e.beginPath(); e.arc(16, -25, 1.3, 0, Math.PI * 2); e.fill();
     e.fillStyle = "#f2a33a"; e.fillRect(-4, 9, 2, 7); e.fillRect(3, 9, 2, 7);
+    e.restore();
+  };
+  /* v19: small chicken defenders for Pigskin Toss. size 1 = bantam (mini chicken), about 0.62 = Serama (smallest breed).
+     kind "bantam": red-gold hen with a single comb; kind "serama": black frizzle rooster like Spicy, upright with a tall tail. */
+  TossEngine.chicken = function (e, x, y, flip, size, kind) {
+    e.save(); e.translate(x, y); if (flip) e.scale(-1, 1); e.scale(size, size);
+    var body = kind === "serama" ? "#17181a" : "#b5602a", neck = kind === "serama" ? "#c9862e" : "#d99a3d";
+    e.lineCap = "round";
+    /* legs */
+    e.strokeStyle = "#e3b23c"; e.lineWidth = 2.4; e.beginPath(); e.moveTo(-3, 8); e.lineTo(-4, 17); e.moveTo(4, 8); e.lineTo(5, 17); e.stroke();
+    /* tail */
+    e.fillStyle = kind === "serama" ? "#17181a" : "#3a2a1c";
+    e.beginPath(); e.moveTo(-8, 0); e.quadraticCurveTo(-22, -10, -18, kind === "serama" ? -26 : -16); e.quadraticCurveTo(-12, -8, -4, -4); e.closePath(); e.fill();
+    /* body (Serama: upright and puffed; bantam: rounder) */
+    e.fillStyle = body; e.beginPath();
+    if (kind === "serama") e.ellipse(0, 0, 9, 11, -0.35, 0, Math.PI * 2); else e.ellipse(0, 1, 13, 10, 0, 0, Math.PI * 2);
+    e.fill();
+    /* neck hackle + head */
+    e.fillStyle = neck; e.beginPath(); e.ellipse(7, -9, 6, 7, 0.3, 0, Math.PI * 2); e.fill();
+    e.beginPath(); e.arc(9, -15, 5, 0, Math.PI * 2); e.fill();
+    /* comb, wattle, beak, eye */
+    e.fillStyle = "#d42a2a"; e.beginPath(); e.moveTo(5, -19); e.lineTo(6, -24); e.lineTo(8.5, -20.5); e.lineTo(10, -25); e.lineTo(12, -20); e.closePath(); e.fill();
+    e.beginPath(); e.ellipse(12.5, -10.5, 1.8, 2.8, 0, 0, Math.PI * 2); e.fill();
+    e.fillStyle = "#e9c24a"; e.beginPath(); e.moveTo(13.5, -16); e.lineTo(18, -14.5); e.lineTo(13.5, -13); e.closePath(); e.fill();
+    e.fillStyle = "#151010"; e.beginPath(); e.arc(10.5, -16, 1.1, 0, Math.PI * 2); e.fill();
     e.restore();
   };
   global.TossEngine = TossEngine;

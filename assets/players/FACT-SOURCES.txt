@@ -16,7 +16,7 @@ Goat: "Goats have rectangular pupils that give them a very wide view of the past
   Banks et al., Science Advances 2015, "Why do animal eyes have pupils of different shapes?" https://www.science.org/doi/10.1126/sciadv.1500391
   Berkeley News, Aug 7 2015: https://news.berkeley.edu/2015/08/07/pupil-shape-and-ecological-niche/ (horizontal pupils give a much wider field of view in grazing prey)
 
-Clover (Nigerian Dwarf goat): "Nigerian Dwarf goats are miniature dairy goats that came from West Africa."
+Mrna (Nigerian Dwarf goat; renamed from Clover in v19, say it "Myrna"): "Nigerian Dwarf goats are miniature dairy goats that came from West Africa."
   Oregon Zoo: "a miniature goat from West Africa ... domesticated as a dairy goat". https://www.oregonzoo.org/animals/nigerian-dwarf-goat
   American Nigerian Dwarf Dairy Association: https://www.andda.org/breed-information
 
@@ -37,3 +37,30 @@ Peanut: "Peanuts are legumes, not true nuts. The flowers bloom above ground, the
   UGA Peanut Production Guide / NPS Jimmy Carter NHP, "The Mighty Peanut": https://www.nps.gov/jica/planyourvisit/the-mighty-peanut.htm
 
 Not used: no cat fact (the barn cat is not in the picker). Nothing about Sophie's life beyond the Guardian Angel label (kid-friendly, no sad language).
+
+v19 (Dec 10, 2026)
+Wilbur (pig): "Pigs have very few sweat glands, so they roll in mud to cool off. The mud also helps stop sunburn."
+  University of Missouri Extension, "Pigs can't sweat to cool off": pigs have few working sweat glands; rolling in mud cools the skin and prevents sunburn.
+  https://extension.missouri.edu/news/pigs-cant-sweat-to-cool-off-give-them-help-on-hot-days
+  RSPCA Knowledgebase, wallowing: https://kb.rspca.org.au/categories/farmed-animals/pigs/why-is-wallowing-important-for-pig-welfare
+
+Player bios (one or two lines on what kind of animal each critter is):
+  Pigs are omnivores: VCA Animal Hospitals, Feeding Your Mini-Pig https://vcahospitals.com/know-your-pet/feeding-your-mini-pig
+  Goats are ruminants with a four-part stomach: standard animal science (e.g. Penn State Extension goat nutrition guides).
+  Rabbits are herbivores (hay, leafy greens): House Rabbit Society, Diet https://houserabbit.org/diet
+  Frizzle feathers curl outward instead of lying flat: American Poultry Association / breed references for frizzle-feathered chickens.
+  Most domestic ducks descend from mallards; Muscovies come from the wild Muscovy duck (Cairina moschata): Animal Diversity Web https://animaldiversity.org/accounts/Cairina_moschata/
+  Great Pyrenees as livestock guardian dogs: see Gus/Betty/Sophie sources above.
+
+Feed Wilbur food lines:
+  Safe snacks (fruit and veggies: carrots, pumpkin, sweet potato, cucumber, lettuce, apples) and limits on sugar and salt:
+    VCA Animal Hospitals (above); Chewy, What Do Pigs Eat? https://www.chewy.com/education/farm-animal/pig/what-do-pigs-eat
+  Not for pigs: chocolate, onions, garlic (Chewy list of toxic foods, above; VCA lists chocolate/caffeine and salty foods).
+  Peanuts only plain: VCA says no salty foods and no un-shelled nuts; Best Friends Animal Society gives potbellied pigs unsalted nuts sparingly
+    https://bestfriends.org/pet-care-resources/what-feed-potbellied-pig
+  Wilbur gets the farm's leftover eggs: the homestead's own morning feed notes (MORNING_FEED_SOP).
+
+Pigskin Toss level lines:
+  Bantams are about a quarter to a fifth the size of standard chickens: Cackle Hatchery, What Is a Bantam Chicken? https://www.cacklehatchery.com/what-is-a-bantam-chicken/
+  Serama is the smallest chicken breed: see Spicy above.
+  Poultry netting keeps predators such as foxes and raccoons away from the flock: standard poultry-keeping guidance.

@@ -8,7 +8,7 @@
 <title>Homestead Defender · Gold</title>
 <link rel="icon" type="image/png" href="../assets/brand/sheehan-homestead-emblem.png?v=2" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g15" />
+<link rel="stylesheet" href="css/play.css?v=g16" />
 </head>
 <body>
 <div class="app">
@@ -66,7 +66,7 @@
 <script src="js/homestead-defender.js?v=4"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v18", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v19", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;

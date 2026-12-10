@@ -14,7 +14,7 @@
      name, url .. shown on the tile and linked. url null = no link.
      src ........ logo file (assets/sponsors/, or assets/brand/ when dir: "brand"). src null = text wordmark (set wordmark: ["LINE 1","LINE 2"]).
      critters ... which critters represent them: their jersey patch and the "<critter>'s friend" line on the picker card.
-                  One partner per critter. Critters: gus, betty, sophie, goat, clover, bunny, spicy, elon, peanut.
+                  One partner per critter. Critters: gus, betty, sophie, goat, mrna, bunny, spicy, elon, peanut, wilbur.
                   Critters with no partner wear the Sheehan Homestead emblem.
      games ...... where the partner shows (tile in the row, jersey patch, court board). Use game ids such as "penalty-kicks",
                   group names from gameGroups below (such as "sports"), or "*" for every game that has a partner row.
@@ -27,6 +27,10 @@
    rotateOthers ..... false = tiles keep the order below. true = Local GOATs shuffle on each visit (featured stays first).
    targetSponsors ... INTERNAL sales planning only (little-league style sponsor categories per game, based on what is in each game).
                       Never shown to players. The readable version is the sales sheet exports/gold-animals-2026-12/target-sponsors-by-game.txt.
+   leftovers ........ v19, Feed Wilbur only: the foods this partner "sends" for Wilbur, e.g. [{ e: "\uD83E\uDD55", name: "Carrot ends" }].
+                      Any partner whose games list has "feed-wilbur" and that has leftovers shows up in Feed Wilbur and its partner row.
+                      Keep it pig-safe: fruit, veggies, a little plain bread. Never chocolate, onions, garlic, salty food or meat bones.
+                      TO ADD A RESTAURANT: copy the template at the bottom of the Local GOATs list, fill in name/src/url, set leftovers.
    localGoat ........ "Today's Local GOAT" courtesy shoutouts: { name: "Business name", url: "https://..." }. Empty list = hidden.
    ============================================================================ */
 window.FRIENDS_OF_THE_FARM = {
@@ -36,7 +40,8 @@ window.FRIENDS_OF_THE_FARM = {
     { id: "goat", heading: "Local GOATs" }
   ],
   gameGroups: {
-    sports: ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"]
+    sports: ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"],
+    food: ["feed-wilbur"] /* v19: restaurants and food businesses */
   },
   partners: {
     /* ---- Our Brands & On-Call Posse ---- */
@@ -49,8 +54,10 @@ window.FRIENDS_OF_THE_FARM = {
     /* ---- Local GOATs (free tier) ---- */
     "callahan-pro": { tier: "goat", name: "Callahan Pro Heating & Air", src: "callahan-pro-heating-air.png", url: "https://callahanprohvac.com/", critters: ["goat"], games: ["sports"] },
     "wild-oak": { tier: "goat", name: "Wild Oak Explorers", src: "wild-oak-explorers.jpg", url: "https://www.wildoakexplorers.com/", critters: ["bunny"], games: ["sports"] },
-    "krackers": { tier: "goat", name: "Krackers Boiled Peanuts", src: "krackers-boiled-peanuts.jpg", url: "https://krackers-boiled-peanuts.square.site/", critters: ["peanut"], games: ["sports"] },
-    "native-irish": { tier: "goat", name: "Native Irish", src: null, url: null, wordmark: ["NATIVE", "IRISH"], critters: ["clover"], games: ["sports"] },
+    "krackers": { tier: "goat", name: "Krackers Boiled Peanuts", src: "krackers-boiled-peanuts.jpg", url: "https://krackers-boiled-peanuts.square.site/", critters: ["peanut"], games: ["sports", "food"],
+      /* pig-safe version of their food: shelled and unsalted (vets say no shells and no salty food for pigs) */
+      leftovers: [{ e: "\uD83E\uDD5C", name: "Plain peanuts (shelled, no salt)" }] },
+    "native-irish": { tier: "goat", name: "Native Irish", src: null, url: null, wordmark: ["NATIVE", "IRISH"], critters: ["mrna"], games: ["sports"] },
     /* 5&Why (Northeast Florida community hub). Logo from their own site 5andwhy.com (Dec 9, 2026). */
     "five-and-why": { tier: "goat", name: "5&Why", src: "five-and-why.png", url: "https://5andwhy.com/", critters: ["betty"], games: ["sports"] },
     /* Local Postal (shipping hub, 542103 US Hwy 1, Callahan FL 32011). Logo from their own site localpostal.com (Dec 9, 2026). */
@@ -67,17 +74,24 @@ window.FRIENDS_OF_THE_FARM = {
     "north-florida-feed": { tier: "goat", name: "North Florida Feed & Farm Supply", src: "north-florida-feed.jpg", url: "https://northfloridafeed.com/", critters: [], games: ["evade-elon"] },
     /* v16: Sweet As Cyn Coffee House & Donuts (542432 US Hwy 1, Callahan FL 32011, opened 2019). Michael called it
        "Sweet as Cyn Can Be". Paired with Sophie (Guardian Angel). Logo: their own site's header logo (sweetascyn.net). */
-    "sweet-as-cyn": { tier: "goat", name: "Sweet As Cyn Coffee House & Donuts", src: "sweet-as-cyn.jpg", url: "https://sweetascyn.net/", critters: ["sophie"], games: ["sports"] },
+    "sweet-as-cyn": { tier: "goat", name: "Sweet As Cyn Coffee House & Donuts", src: "sweet-as-cyn.jpg", url: "https://sweetascyn.net/", critters: ["sophie"], games: ["sports", "food"],
+      /* bakery treat, only a small bite (pigs should get very little sugar); no coffee (caffeine is bad for pigs) */
+      leftovers: [{ e: "\uD83C\uDF69", name: "A small bite of day-old donut" }] },
     /* v18 (Michael, Dec 10, 2026): Micah's Place (Fernandina Beach / Nassau County nonprofit; Sheehan Homestead served at their
        Community Care Day). Local GOAT on Charity Stripe only, beside the featured Wild Oak. Paired with Elon (no partner before).
        Logo: their Facebook profile picture (facebook.com/micahs.place), dove + "MICAH'S PLACE"; the small subtitle line under the
        name was cropped off so the game only shows the organization's name. */
     "micahs-place": { tier: "goat", name: "Micah's Place", src: "micahs-place.png", url: "https://www.micahsplace.org/", critters: ["elon"], games: ["charity-stripe"] }
+    /* v19 RESTAURANT SLOT (ready for a real Local GOAT restaurant; nothing is shown until it is filled in and uncommented):
+    , "restaurant-1": { tier: "goat", name: "Restaurant name", src: "restaurant-logo.png", url: "https://restaurant-site.com/", critters: [], games: ["food"],
+      leftovers: [{ e: "\uD83E\uDD6C", name: "Lettuce and veggie trimmings" }, { e: "\uD83C\uDF5E", name: "Day-old bread crusts" }] } */
   },
   targetSponsors: {
     "evade-elon": { game: "Evade Elon: Feed the Farm", hooks: ["feed bucket and treats", "goats, bunny, rooster", "pasture and split-rail fence", "Muscovy duck"],
       categories: ["Feed, seed and farm supply stores", "Tractor, equipment and livestock-supply dealers", "Local farms and nurseries", "Vets and animal health"] },
-    "pigskin-toss": { game: "Pigskin Toss", hooks: ["hanging tire target", "poultry net", "pasture fence and barn", "football"],
+    "feed-wilbur": { game: "Feed Wilbur", hooks: ["Wilbur the marketing pig", "leftovers tossed into his trough", "each food shows the partner it came from", "pig-safe food lesson (what pigs should not eat)"],
+      categories: ["Restaurants, diners and cafes", "Bakeries, donut and coffee shops", "Grocery stores and produce stands", "Food trucks and caterers"] },
+    "pigskin-toss": { game: "Pigskin Toss", hooks: ["hanging tire target", "poultry netting gap", "bantam and Serama chicken defenders", "pasture fence and barn", "football"],
       categories: ["Tire and lube shops", "Local tire sellers", "Auto dealers and repair shops", "Sporting goods and youth football leagues", "Farm fencing and netting"] },
     "wiffle-derby": { game: "Wiffle Derby", hooks: ["homemade pallet outfield fence", "wiffle ball and bat", "four homemade fields", "garden beyond the fence"],
       categories: ["Pallet and lumber dealers", "Hardware, home improvement and building supply", "Fencing companies", "Baseball and softball leagues and sporting goods"] },

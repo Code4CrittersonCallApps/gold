@@ -1,32 +1,46 @@
-/* Pigskin Toss (football): through a tire, then a poultry net, then between two geese. */
+/* Pigskin Toss (football), v19: tire, then a gap in the poultry netting, then between two bantams,
+   then between two Seramas (the tightest gap). The defenders get smaller as the gap gets smaller.
+   The geese stay in soccer only (Goose the goalie). Each level shows one short line on why it is harder. */
 (function () {
-  var KEY = "coc-play-pigskin-toss-best", GOAL = 600, THROWS = 12;
+  var KEY = "coc-play-pigskin-toss-best", GOAL = 600, THROWS = 14;
   var LEVELS = [
-    { name: "Tire", pts: 100, hitsToNext: 2 },
-    { name: "Poultry net", pts: 150, hitsToNext: 2 },
-    { name: "Geese gap", pts: 200, hitsToNext: 99 }
+    { name: "Tire", pts: 100, hitsToNext: 2,
+      note: "Level 1 \u00b7 Tire: a big round target to warm up. Aim for the middle of the ring." },
+    { name: "Poultry net", pts: 150, hitsToNext: 2,
+      note: "Level 2 \u00b7 Poultry netting: its holes are tiny to keep foxes and raccoons out of the coop. We cut one small gap to test your aim." },
+    { name: "Bantam gap", pts: 200, hitsToNext: 2,
+      note: "Level 3 \u00b7 Bantams: mini chickens, about a quarter the size of a regular hen, so the gap between them is narrow." },
+    { name: "Serama gap", pts: 250, hitsToNext: 99,
+      note: "Level 4 \u00b7 Seramas: the smallest chicken breed in the world, so this is the tightest gap of all." }
   ];
+  /* half-width of the gap a throw must fit through, per level (canvas units) */
+  var GAP = [0, 16, 12, 8];
   var TGT = { x: 170, y: 140 };
   var overlay = document.getElementById("overlay"), startBtn = document.getElementById("start-btn");
+  var noteEl = document.getElementById("level-note");
   var g;
-  function fresh() { return { throws: 0, score: 0, level: 0, levelHits: 0, hits: 0, geeseX: 0 }; }
+  function fresh() { return { throws: 0, score: 0, level: 0, levelHits: 0, hits: 0, sway: 0 }; }
   g = fresh();
   document.getElementById("best").textContent = CrittersPlay.getBest(KEY);
   function hud() {
     document.getElementById("score").textContent = g.score;
     document.getElementById("target").textContent = LEVELS[g.level].name;
     document.getElementById("throws").textContent = g.throws + "/" + THROWS;
+    if (noteEl) noteEl.textContent = LEVELS[g.level].note;
   }
-  function gapCenter() { return g.level === 2 ? TGT.x + g.geeseX : TGT.x; }
+  hud();
+  function moving() { return g.level >= 2; }
+  function gapCenter() { return moving() ? TGT.x + g.sway : TGT.x; }
   var T = TossEngine({
-    ball: "🏈", idealPower: 0.75,
+    ball: "\uD83C\uDFC8", idealPower: 0.75,
     target: function () { return TGT; },
-    update: function (dt, st) { g.geeseX = Math.sin(st.t * 1.1) * 40; },
+    update: function (dt, st) { g.sway = Math.sin(st.t * (g.level === 3 ? 1.3 : 1.1)) * (g.level === 3 ? 34 : 40); },
     judge: function (h, v) {
       var lv = g.level, dx = (TGT.x + h) - gapCenter(), av = Math.abs(v);
       if (lv === 0) { var d = Math.hypot(dx, v); return d < 18 ? { hit: true, label: d < 8 ? "Dead center!" : "Through the tire!" } : { hit: false, label: d < 28 ? "Clanked the tire" : "Missed the tire" }; }
-      if (lv === 1) return Math.abs(dx) < 16 && av < 11 ? { hit: true, label: "Through the net!" } : { hit: false, label: "Bounced off the net" };
-      return Math.abs(dx) < 15 && av < 26 ? { hit: true, label: "Right between the geese!" } : { hit: false, label: "Honk! The geese say nope" };
+      if (lv === 1) return Math.abs(dx) < GAP[1] && av < 11 ? { hit: true, label: "Through the gap!" } : { hit: false, label: "Bounced off the netting" };
+      if (lv === 2) return Math.abs(dx) < GAP[2] && av < 22 ? { hit: true, label: "Right between the bantams!" } : { hit: false, label: "Bawk! The bantams blocked it" };
+      return Math.abs(dx) < GAP[3] && av < 18 ? { hit: true, label: "Threaded the Seramas!" } : { hit: false, label: "So close! Tiny gap" };
     },
     onResult: function (r) {
       g.throws += 1;
@@ -51,12 +65,16 @@
         e.fillStyle = "#6b4b2e"; e.fillRect(TGT.x - 70, TGT.y - 40, 5, 110); e.fillRect(TGT.x + 66, TGT.y - 40, 5, 110);
         e.strokeStyle = "rgba(240,240,240,0.65)"; e.lineWidth = 1;
         for (var x = TGT.x - 66; x < TGT.x + 66; x += 8) { e.beginPath(); e.moveTo(x, TGT.y - 38); e.lineTo(x + 8, TGT.y + 60); e.stroke(); e.beginPath(); e.moveTo(x + 8, TGT.y - 38); e.lineTo(x, TGT.y + 60); e.stroke(); }
-        e.fillStyle = "#5e7f4a"; e.fillRect(TGT.x - 18, TGT.y - 12, 36, 24); /* the gap in the net */
+        e.fillStyle = "#5e7f4a"; e.fillRect(TGT.x - 18, TGT.y - 12, 36, 24); /* the gap in the netting */
         e.strokeStyle = "#fde68a"; e.lineWidth = 2; e.strokeRect(TGT.x - 18, TGT.y - 12, 36, 24);
       } else {
-        var c = gapCenter();
-        TossEngine.goose(e, c - 26, TGT.y + 10, false); TossEngine.goose(e, c + 26, TGT.y + 10, true);
-        e.strokeStyle = "rgba(253,230,138,0.6)"; e.setLineDash([3, 4]); e.beginPath(); e.moveTo(c, TGT.y - 30); e.lineTo(c, TGT.y + 26); e.stroke(); e.setLineDash([]);
+        /* two chicken defenders; the gap between them shrinks with the bird size */
+        var c = gapCenter(), serama = lv === 3, half = GAP[lv] + (serama ? 9 : 14), size = serama ? 0.62 : 1;
+        TossEngine.chicken(e, c - half, TGT.y + 14, false, size, serama ? "serama" : "bantam");
+        TossEngine.chicken(e, c + half, TGT.y + 14, true, size, serama ? "serama" : "bantam");
+        e.strokeStyle = "rgba(253,230,138,0.6)"; e.setLineDash([3, 4]); e.beginPath(); e.moveTo(c, TGT.y - 24); e.lineTo(c, TGT.y + 30); e.stroke(); e.setLineDash([]);
+        e.font = "bold 8px 'DM Sans', sans-serif"; e.textAlign = "center"; e.fillStyle = "#fff8e1";
+        e.fillText(serama ? "SERAMAS \u00b7 TIGHTEST GAP" : "BANTAMS \u00b7 NARROW GAP", c, TGT.y + 44);
       }
     }
   });

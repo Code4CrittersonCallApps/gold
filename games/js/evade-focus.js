@@ -1,5 +1,5 @@
 /* Evade Elon: Feed the Farm (v15). A gentle ~2-minute game.
-   You walk the field with a bucket of treats and feed the hungry critters (goat, Clover, bunny, Spicy) before they wander off.
+   You walk the field with a bucket of treats and feed the hungry critters (goat, Mrna, bunny, Spicy) before they wander off.
    Elon the Muscovy waddles around and, now and then, notices you and chases. Keep moving and he gives up.
    A bump with Elon only costs a heart (he then goes off to rest). The round ends at 2 minutes, or if all 5 hearts are used.
    Tap or drag to walk. Arrow keys / WASD work too. */
@@ -22,7 +22,7 @@
   /* Real critter art already in the repo. */
   var CRITTERS = [
     { id: "goat", name: "Goat", photo: "../assets/players/goat.jpg", treat: "\uD83C\uDF4E" },
-    { id: "clover", name: "Clover", photo: "../assets/players/goat-black.jpg", treat: "\uD83C\uDF4E" },
+    { id: "mrna", name: "Mrna", photo: "../assets/players/goat-black.jpg", treat: "\uD83C\uDF4E" },
     { id: "bunny", name: "Bunny", photo: "../assets/players/bunny-white.jpg", treat: "\uD83E\uDD55" },
     { id: "spicy", name: "Spicy", art: "serama", treat: "\uD83E\uDD6C" }
   ];

@@ -84,11 +84,26 @@
     betty: "Great Pyrenees have double dewclaws: small extra toes on each back leg.",
     sophie: "Great Pyrenees have guarded flocks in the Pyrenees mountains for centuries.",
     goat: "Goats have rectangular pupils that give them a very wide view of the pasture.",
-    clover: "Nigerian Dwarf goats are miniature dairy goats that came from West Africa.",
+    mrna: "Nigerian Dwarf goats are miniature dairy goats that came from West Africa.",
     bunny: "A rabbit\u2019s front teeth never stop growing, so chewing hay keeps them just the right size.",
     spicy: "The Serama is the smallest chicken breed in the world. It comes from Malaysia.",
     elon: "Muscovy ducks come from Central and South America, and wild ones nest in holes in trees.",
-    peanut: "Peanuts are legumes, not true nuts. The flowers bloom above ground, then the peanuts grow underground."
+    peanut: "Peanuts are legumes, not true nuts. The flowers bloom above ground, then the peanuts grow underground.",
+    wilbur: "Pigs have very few sweat glands, so they roll in mud to cool off. The mud also helps stop sunburn."
+  };
+  /* v19 (Michael, Dec 10, 2026): a short player bio on every critter card: what kind of animal it is, in one or two lines.
+     Shown with the "Did you know?" fact under the card. Sources: assets/players/FACT-SOURCES.txt. */
+  var BIOS = {
+    gus: "Gus is a Great Pyrenees mix, a livestock guardian dog. His job is to live with the herd and watch over it.",
+    betty: "Betty is a Great Pyrenees, a big, fluffy guardian dog breed that protects goats and chickens.",
+    sophie: "Sophie is a Great Pyrenees and the dog in the Sheehan Homestead logo. Pyrenees are calm, gentle guardian dogs.",
+    goat: "The Goat is a farm goat. Goats are ruminants: their stomach has four parts to help digest hay and leaves.",
+    mrna: "Mrna (say it \u201cMyrna\u201d) is a Nigerian Dwarf goat, a small, friendly dairy goat breed that loves to climb.",
+    bunny: "Bunny is a farm rabbit. Rabbits are herbivores, so they eat hay, leafy greens and a few veggies.",
+    spicy: "Spicy is a frizzle Serama rooster. Frizzle means his feathers curl outward instead of lying flat.",
+    elon: "Elon is a Muscovy duck. Most farm ducks come from wild mallards, but Muscovies come from a different wild duck.",
+    peanut: "Peanut isn\u2019t an animal at all! He\u2019s a boiled peanut, a favorite Southern snack and our team mascot.",
+    wilbur: "Wilbur is a farm pig and our marketing pig. Pigs are omnivores, so they eat plants and lots of other foods."
   };
 
   /* jersey.top: small line on the chest (null for team jerseys). jersey.lines: the main credit. */
@@ -98,8 +113,8 @@
     { id: "sophie", name: "Sophie", role: "Guardian Angel", breed: "Great Pyrenees", halo: true, fact: FACTS.sophie, photo: "sophie.jpg", num: 1, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
     { id: "goat", name: "Goat", role: "Farm goat", fact: FACTS.goat, photo: "goat.jpg", num: 8,
       jersey: { lines: ["CALLAHAN PRO", "HEATING & AIR"] }, logo: "callahan-pro" },
-    /* Second goat (Nigerian Dwarf, from the herd photo). Name is a placeholder until Michael names her. */
-    { id: "clover", name: "Clover", role: "Nigerian Dwarf goat", fact: FACTS.clover, photo: "goat-black.jpg", num: 6,
+    /* Second goat (Nigerian Dwarf, from the herd photo): Mrna, Michael's real goat (v19). Say it "Myrna"; spelled like mRNA. */
+    { id: "mrna", name: "Mrna", role: "Nigerian Dwarf goat", say: "Myrna", fact: FACTS.mrna, photo: "goat-black.jpg", num: 6,
       jersey: { lines: ["NATIVE", "IRISH"] }, logo: "native-irish" },
     { id: "bunny", name: "Bunny", role: "Farm bunny", fact: FACTS.bunny, photo: "bunny-white.jpg", num: 4,
       jersey: { lines: ["WILD OAK", "EXPLORERS"] }, logo: "wild-oak" },
@@ -108,8 +123,12 @@
     { id: "elon", name: "Elon", role: "Muscovy duck", fact: FACTS.elon, photo: null, glyph: "\uD83E\uDD86", num: 9, jersey: { lines: [] }, house: "sheehan", art: "muscovy" },
     /* Peanut is a drawn cartoon peanut (Michael, Dec 9, 2026: "make the peanut look like a peanut"). */
     { id: "peanut", name: "Peanut", role: "Boiled peanut", fact: FACTS.peanut, photo: null, glyph: "P", num: 2, art: "peanut",
-      jersey: { lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" }
+      jersey: { lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" },
+    /* v19: Wilbur, the marketing pig (Michael, Dec 10, 2026). Drawn in code like Spicy, Elon and Peanut; no photo of him on the box or Drive yet.
+       Real Wilbur: just under a year old, about 100 lb, pen next to the goats (MORNING_FEED_SOP). */
+    { id: "wilbur", name: "Wilbur", role: "Marketing pig", breed: "Farm pig", fact: FACTS.wilbur, photo: null, glyph: "W", num: 10, jersey: { lines: [] }, house: "sheehan", art: "pig" }
   ];
+  ROSTER.forEach(function (p) { p.bio = BIOS[p.id] || ""; });
   var BY_ID = {}; ROSTER.forEach(function (p) { BY_ID[p.id] = p; });
 
   /* Sophie unlock (Charity Stripe only, Dec 9, 2026): Sophie is the dog in the Sheehan Homestead logo.
@@ -129,7 +148,7 @@
   var DEFAULTS = { "charity-stripe": "bunny", /* Bunny x Wild Oak */ "penalty-kicks": "betty", /* Betty x 5&Why */
     "swamp-golf": "sophie", /* Sophie x Sweet As Cyn */ "pigskin-toss": "goat", /* Goat x Callahan Pro */
     "wiffle-derby": "gus", /* Gus x Local Postal */ "barn-cat": "betty",
-    "evade-elon": "spicy", "homestead-defender": "betty" };
+    "evade-elon": "spicy", "homestead-defender": "betty", "feed-wilbur": "wilbur" /* v19 */ };
 
   var imgCache = {};
   function loadImg(src, cb) {
@@ -380,7 +399,49 @@
     c.strokeStyle = "#5a3a1a"; c.lineWidth = 2.6; c.beginPath(); c.arc(0, -26, 9, 0.2, Math.PI - 0.2); c.stroke();
     c.restore();
   }
-  var ART = { muscovy: drawMuscovy, serama: drawSerama, peanut: drawPeanut };
+  /* v19: Wilbur the pig, flat illustrated style to match the others: pink farm pig, front view, upright ears,
+     round snout with two nostrils, rosy cheeks and a happy grin. */
+  function drawPig(c, cx, cy, r) {
+    c.save();
+    artBg(c, cx, cy, r, "#e9f2d8", "#9fc08a");
+    c.translate(cx, cy + r * 0.06); c.scale(r / 80, r / 80);
+    c.lineJoin = "round"; c.lineCap = "round";
+    var PINK = "#f2b3b4", PINK2 = "#e8999c", DEEP = "#c96f76", EDGE = "#a85860";
+    /* shoulders / body */
+    c.beginPath(); c.ellipse(0, 92, 78, 50, 0, 0, 6.2832); c.fillStyle = PINK2; c.fill();
+    /* ears: upright triangles with a darker inside */
+    [-1, 1].forEach(function (sx) {
+      c.save(); c.scale(sx, 1);
+      c.beginPath(); c.moveTo(26, -40); c.quadraticCurveTo(52, -80, 62, -86); c.quadraticCurveTo(66, -54, 52, -26); c.closePath();
+      c.fillStyle = PINK; c.fill(); c.strokeStyle = EDGE; c.lineWidth = 2; c.stroke();
+      c.beginPath(); c.moveTo(34, -40); c.quadraticCurveTo(52, -68, 58, -74); c.quadraticCurveTo(60, -52, 50, -34); c.closePath();
+      c.fillStyle = DEEP; c.globalAlpha = 0.55; c.fill(); c.globalAlpha = 1;
+      c.restore();
+    });
+    /* head */
+    c.beginPath(); c.ellipse(0, -6, 56, 50, 0, 0, 6.2832);
+    var g = c.createRadialGradient(-14, -26, 8, 0, -6, 60); g.addColorStop(0, "#f8c9c9"); g.addColorStop(1, PINK);
+    c.fillStyle = g; c.fill(); c.strokeStyle = EDGE; c.lineWidth = 2.2; c.stroke();
+    /* little forehead tuft */
+    c.strokeStyle = EDGE; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(-6, -54); c.quadraticCurveTo(-2, -62, 2, -55); c.quadraticCurveTo(6, -63, 9, -54); c.stroke();
+    /* eyes */
+    [-22, 22].forEach(function (ex) {
+      c.fillStyle = "#2a1a1a"; c.beginPath(); c.ellipse(ex, -18, 5.4, 6.4, 0, 0, 6.2832); c.fill();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(ex + 1.8, -20.4, 1.8, 0, 6.2832); c.fill();
+    });
+    /* cheeks */
+    c.fillStyle = "rgba(226,96,110,0.35)";
+    c.beginPath(); c.ellipse(-36, 6, 9, 6, 0, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(36, 6, 9, 6, 0, 0, 6.2832); c.fill();
+    /* snout */
+    c.beginPath(); c.ellipse(0, 10, 24, 17, 0, 0, 6.2832); c.fillStyle = "#f7a9b0"; c.fill(); c.strokeStyle = EDGE; c.lineWidth = 2.2; c.stroke();
+    c.fillStyle = "#8f3f4a";
+    c.beginPath(); c.ellipse(-8, 10, 4, 6.5, 0.15, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(8, 10, 4, 6.5, -0.15, 0, 6.2832); c.fill();
+    /* grin */
+    c.strokeStyle = "#7a3540"; c.lineWidth = 2.6; c.beginPath(); c.arc(0, 26, 14, 0.35, Math.PI - 0.35); c.stroke();
+    c.restore();
+  }
+  var ART = { muscovy: drawMuscovy, serama: drawSerama, peanut: drawPeanut, pig: drawPig };
 
   /* Clean text wordmark for a sponsor with no confirmed logo file (Native Irish). */
   function wordmark(c, lg, x, y, w, h, color) {
@@ -447,7 +508,10 @@
       spaced(c, chestLabel, 100, py + 11, chestLabel.length > 13 ? 0.2 : 0.4);
       topH = 13;
     }
-    var img = lg && lg.src ? loadImg(partnerSrc(lg), function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
+    /* v19 fix: a partner logo that is still loading leaves the patch blank (label only) and marks the bust "pending", so it is
+       redrawn as soon as the logo arrives. Before, the first draw fell through to the house emblem and that bust stayed cached. */
+    var img = lg && lg.src ? want(partnerSrc(lg)) : null;
+    if (lg && lg.src && !(img && img.complete && img.naturalWidth)) cv._pending = true;
     if (lg && !lg.src) {
       wordmark(c, lg, px + 6, py + topH + 3, pw - 12, ph - topH - 8, GREEN);
     } else if (lg && img && img.complete && img.naturalWidth) {
@@ -455,10 +519,11 @@
       var k = Math.min(aw / img.naturalWidth, ah / img.naturalHeight);
       var iw = img.naturalWidth * k, ih = img.naturalHeight * k;
       c.drawImage(img, 100 - iw / 2, py + topH + 3 + (ah - ih) / 2, iw, ih);
-    } else {
+    } else if (!lg) {
       /* home-team jersey: Michael's real logo (Sheehan Homestead emblem, or the STEM on Call badge) on the cream patch */
       var hs = HOUSE[p.house || "sheehan"];
-      var himg = loadImg(hs.src, function () { busts = {}; listeners.forEach(function (f) { f(); }); });
+      var himg = want(hs.src);
+      if (!(himg && himg.complete && himg.naturalWidth)) cv._pending = true;
       if (himg && himg.complete && himg.naturalWidth) {
         var haw = pw - 8, hah = ph - 8;
         var hk = Math.min(haw / himg.naturalWidth, hah / himg.naturalHeight);
@@ -511,9 +576,13 @@
     var ok = !p.photo || (imgCache[url] && imgCache[url].done);
     var photo = url ? (ok ? imgCache[url].img : loadImg(url, function () { delete busts[key]; cb && cb(); })) : null;
     var cv = drawBust(p, W, ok ? photo : null);
-    if (ok && fontsReady) busts[key] = cv;
+    if (ok && fontsReady && !cv._pending) busts[key] = cv;
     return cv;
   }
+  /* a logo finished loading: drop cached busts and redraw the card (and any game canvas listening) */
+  function logoArrived() { busts = {}; if (cardEl) renderCard(); listeners.forEach(function (f) { f(); }); }
+  /* an image that is already loaded is returned as is (no callback, so no redraw loop); otherwise load it and redraw when it lands */
+  function want(src) { var c = imgCache[src]; if (c && c.done) return c.img; if (c && c.cbs.indexOf(logoArrived) >= 0) return c.img; return loadImg(src, logoArrived); }
   var fontsReady = false;
   function ready(cb) {
     if (!document.fonts || !document.fonts.load) { fontsReady = true; return cb(); }
@@ -614,7 +683,8 @@
     card.appendChild(el("div", "pcard-sheen"));
     tilt(card);
     cardEl.appendChild(card);
-    if (p.fact) cardEl.appendChild(el("p", "pc-fact", '<b>Did you know?</b> ' + p.fact));
+    /* v19: player bio (what kind of animal) + the checked "Did you know?" fact */
+    if (p.bio || p.fact) cardEl.appendChild(el("div", "pc-bio", (p.bio ? '<p class="pc-bio-line"><b>Player bio</b> ' + p.bio + "</p>" : "") + (p.fact ? '<p class="pc-bio-fact"><b>Did you know?</b> ' + p.fact + "</p>" : "")));
     var rail = el("div", "pc-rail"); rail.setAttribute("role", "list");
     ROSTER.forEach(function (q) {
       var locked = isLocked(q.id);
@@ -722,11 +792,14 @@
     bust: bust, drawPlayer: drawPlayer, drawSponsor: drawSponsor, sponsor: sponsorOf, photoURL: function (id) { var p = BY_ID[id]; return p && p.photo ? PHOTO_DIR + p.photo : null; },
     jerseyColors: { green: GREEN, gold: GOLD, cream: CREAM },
     sophieUnlocked: sophieUnlocked, unlockSophie: unlockSophie, isLocked: isLocked,
-    drawArt: function (kind, c, cx, cy, r) { if (ART[kind]) ART[kind](c, cx, cy, r); }, logos: LOGOS, homeURL: HOME_URL
+    drawArt: function (kind, c, cx, cy, r) { if (ART[kind]) ART[kind](c, cx, cy, r); }, logos: LOGOS, homeURL: HOME_URL,
+    partnersHere: function () { return Object.keys(LOGOS).filter(partnerHere).map(function (k) { return LOGOS[k]; }); }
   };
   ready(function () {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
   });
   if (document.readyState === "loading") { /* mount after fonts */ }
-  loadImg(LOGO_DIR + "wild-oak-explorers.jpg"); loadImg(LOGO_DIR + "callahan-pro-heating-air.png"); loadImg(LOGO_DIR + "krackers-boiled-peanuts.jpg");
+  /* v19: warm up every partner logo used in this game, plus the house emblem, as early as possible */
+  Object.keys(LOGOS).forEach(function (k) { if (partnerHere(k) && LOGOS[k].src) want(partnerSrc(LOGOS[k])); });
+  want(HOUSE.sheehan.src);
 })(window);

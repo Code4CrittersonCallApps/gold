@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=12" />
+<link rel="stylesheet" href="css/styles.css?v=13" />
 </head>
 <body>
 <div class="app">
@@ -55,8 +55,8 @@
         <a class="door" href="#games" data-nav="games">
           <span class="door-emoji" aria-hidden="true">🎮</span>
           <span class="door-body">
-            <span class="door-tag">5 games</span><span class="door-title">Games</span>
-            <span class="door-desc">Pyrenees Guard, Barncat, Evade Elon, Critter Match and basketball.</span>
+            <span class="door-tag">10 games</span><span class="door-title">Games</span>
+            <span class="door-desc">Feed Wilbur, Feed the Farm, five sports games, Pyrenees Guard, Barncat and Critter Match.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -100,7 +100,7 @@
         <div class="section-head">
           <a class="back-up" href="#home" data-nav="home">← Home</a>
           <h2>Gold games</h2>
-          <p>Five games: Pyrenees Guard, Barncat, Evade Elon, Critter Match and basketball.</p>
+          <p>Ten games, grouped by the kind of local business that sponsors each one.</p>
         </div>
         <div id="games-list"></div>
         <details class="fine">
@@ -342,7 +342,7 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v18", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v19", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
@@ -352,7 +352,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (r) { r.update(); }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=15"></script>
+<script src="js/gold-config.js?v=16"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -437,7 +437,23 @@ if ("serviceWorker" in navigator) {
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     var hiddenGames = window.GOLD_HIDDEN || [];
     games = games.filter(function (g) { return hiddenGames.indexOf(g.id) < 0; });
-    games.forEach(function (g) {
+    /* v19: one section per sponsor category (GOLD_CATEGORIES), games in config order inside each. Games with no category go last. */
+    var cats = (window.GOLD_CATEGORIES || []).slice();
+    var known = cats.map(function (c) { return c.id; });
+    if (games.some(function (g) { return known.indexOf(g.category) < 0; })) cats.push({ id: "__other", title: "More games", blurb: "" });
+    var ordered = [];
+    cats.forEach(function (c) {
+      var inCat = games.filter(function (g) { return c.id === "__other" ? known.indexOf(g.category) < 0 : g.category === c.id; });
+      if (!inCat.length) return;
+      ordered.push({ head: c });
+      inCat.forEach(function (g) { ordered.push(g); });
+    });
+    ordered.forEach(function (g) {
+      if (g.head) {
+        var h = document.createElement("div"); h.className = "games-cat";
+        h.innerHTML = '<h3 class="games-cat-title">' + esc(g.head.title) + "</h3>" + (g.head.blurb ? '<p class="games-cat-blurb">' + esc(g.head.blurb) + "</p>" : "");
+        list.appendChild(h); return;
+      }
       var live = g.status === "live" && g.href;
       var icon = g.thumb
         ? '<img class="door-thumb" src="' + esc(g.thumb) + '" alt="" width="48" height="48" />'
@@ -449,6 +465,7 @@ if ("serviceWorker" in navigator) {
         '<span class="door-title">' + esc(g.title) + "</span>" +
         '<span class="door-solves">' + esc(g.solves) + "</span>" +
         '<span class="door-desc">' + esc(g.note) + "</span>" +
+        (g.lane ? '<span class="door-lane">Sponsors: ' + esc(g.lane) + "</span>" : "") +
         "</span>";
       var el;
       if (live) {

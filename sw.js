@@ -4,18 +4,18 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v18";
+var VERSION = "gold-v19";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
   "./",
-  "css/styles.css?v=12",
+  "css/styles.css?v=13",
   "css/fonts.css?v=1",
   "fonts/dmsans-normal-latin.woff2",
   "fonts/dmsans-italic-latin.woff2",
   "fonts/fraunces-normal-latin.woff2",
   "fonts/fraunces-italic-latin.woff2",
-  "js/gold-config.js?v=15",
+  "js/gold-config.js?v=16",
   "manifest.webmanifest",
   "assets/pyrenees-logo.png",
   "assets/gold-card.jpg",
@@ -34,21 +34,23 @@ var SHELL_URLS = [
   "games/wiffle-derby.html",
   "games/penalty-kicks.html",
   "games/swamp-golf.html",
-  "games/css/play.css?v=g15",
+  "games/feed-wilbur.html",
+  "games/css/play.css?v=g16",
   "games/js/gold-play.js?v=5",
-  "games/js/friends-config.js?v=7",
-  "games/js/players.js?v=17",
+  "games/js/friends-config.js?v=8",
+  "games/js/players.js?v=18",
   "games/js/homestead-defender.js?v=4",
   "games/js/barn-calm.js?v=3",
   "games/js/calm-audio.js?v=calm1",
-  "games/js/evade-focus.js?v=5",
-  "games/js/toss-engine.js?v=5",
+  "games/js/evade-focus.js?v=6",
+  "games/js/toss-engine.js?v=6",
   "games/js/swamp-scene.js?v=1",
   "games/js/penalty-kicks.js?v=1",
   "games/js/swamp-golf.js?v=1",
   "games/js/charity-stripe.js?v=6",
   "games/js/name-animal.js?v=3",
-  "games/js/pigskin-toss.js?v=2",
+  "games/js/pigskin-toss.js?v=3",
+  "games/js/feed-wilbur.js?v=1",
   "games/js/wiffle-derby.js?v=4",
   "games/js/critter-match.js?v=4",
   "games/assets/betty.png",
