@@ -82,8 +82,18 @@ window.FRIENDS_OF_THE_FARM = {
        Logo: their Facebook profile picture (facebook.com/micahs.place), dove + "MICAH'S PLACE"; the small subtitle line under the
        name was cropped off so the game only shows the organization's name. */
     "micahs-place": { tier: "goat", name: "Micah's Place", src: "micahs-place.png", url: "https://www.micahsplace.org/", critters: ["elon"], games: ["charity-stripe"] }
-    /* v19 RESTAURANT SLOT (ready for a real Local GOAT restaurant; nothing is shown until it is filled in and uncommented):
-    , "restaurant-1": { tier: "goat", name: "Restaurant name", src: "restaurant-logo.png", url: "https://restaurant-site.com/", critters: [], games: ["food"],
+    /* v20 (Michael, Dec 10, 2026): two local pizza places added as Local GOAT restaurant partners for Feed Wilbur only.
+       Not attached to any critter. Tile icons are our own drawings (a long New York-style slice, a square Sicilian slice), not their logos.
+       DeCicco's Pizzeria (New York-style pizza, Crossings at Wildlight, 76000 William Burgess Blvd Unit 8, Yulee FL 32097, 904-468-5115).
+         Michael called it "Cicco's"; the real name is DeCicco's Pizzeria. Site https://deciccospizzeria.com/ (Facebook facebook.com/430060320181093).
+       Vito's Pizza & Restaurant (1531 Monument Rd Ste 7, Jacksonville FL 32225, 904-527-3177). Site https://vitospizzajax.wordpress.com/
+         (Facebook facebook.com/Vitospizzajacksonville, which calls its food "really Italian / Sicilian"). */
+    , "deciccos": { tier: "goat", name: "DeCicco's Pizzeria", src: "deciccos-ny-slice.png", url: "https://deciccospizzeria.com/", critters: [], games: ["food"],
+      leftovers: [{ e: "\uD83C\uDF55", name: "A plain pizza crust bite", why: "Plain bread crust is fine for pigs as a small treat. No cheese, sauce or toppings needed." }] }
+    , "vitos": { tier: "goat", name: "Vito's Pizza & Restaurant", src: "vitos-sicilian-slice.png", url: "https://vitospizzajax.wordpress.com/", critters: [], games: ["food"],
+      leftovers: [{ e: "\uD83C\uDF55", name: "A plain Sicilian crust bite", why: "Plain bread crust is fine for pigs as a small treat. No cheese, sauce or toppings needed." }] }
+    /* RESTAURANT SLOT (ready for another Local GOAT restaurant; nothing is shown until it is filled in and uncommented):
+    , "restaurant-3": { tier: "goat", name: "Restaurant name", src: "restaurant-logo.png", url: "https://restaurant-site.com/", critters: [], games: ["food"],
       leftovers: [{ e: "\uD83E\uDD6C", name: "Lettuce and veggie trimmings" }, { e: "\uD83C\uDF5E", name: "Day-old bread crusts" }] } */
   },
   targetSponsors: {

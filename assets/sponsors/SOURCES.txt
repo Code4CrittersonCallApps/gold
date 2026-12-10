@@ -31,3 +31,12 @@ Callahan Feed: real logo https://img1.wsimg.com/isteam/ip/0aed43c8-f4c9-4772-97e
   Checked edges: every letter of CALLAHAN, FEED, the tagline and phone number are complete; the earlier "clipped" note was the brush-stroke lettering style.
   Saved as callahan-feed.png with a 24px transparent padding. Replaces the text wordmark on Feed the Farm and on Spicy.
 Logos are the organizations' property and are used here only as sponsor credit placements.
+
+v20 (Dec 10, 2026): two local pizza places added as Local GOAT restaurant partners on Feed Wilbur only, not attached to any critter (Michael: "just add them for now").
+  The tile icons are our own drawings, NOT the restaurants' logos: a long New York-style slice for DeCicco's (they sell giant NY slices) and a
+  square, thick-crust Sicilian slice for Vito's (the family is from Sicily). Files: deciccos-ny-slice.png, vitos-sicilian-slice.png (600x600, transparent).
+DeCicco's Pizzeria (Michael called it "Cicco's"; no Yulee pizzeria named "Cicco's" turned up): 76000 William Burgess Blvd Unit 8, Yulee, FL 32097
+  (Crossings at Wildlight), 904-468-5115. Site https://deciccospizzeria.com/ ; Facebook https://www.facebook.com/430060320181093
+  ("Brooklyn Roots. Florida Made."). Florida corp: DECICCO'S PIZZERIA INC. (Sunbiz P24000013219). Tile links to their site.
+Vito's Pizza & Restaurant: 1531 Monument Rd Ste 7, Jacksonville, FL 32225, 904-527-3177. Site https://vitospizzajax.wordpress.com/ ;
+  Facebook https://www.facebook.com/Vitospizzajacksonville (describes itself as "really Italian / Sicilian"). Tile links to their site.

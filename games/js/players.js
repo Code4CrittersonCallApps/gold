@@ -716,7 +716,7 @@
       : '<span class="sb-plate sb-plate-word"><b>' + (lg.wordmark || [lg.name]).join("<br>") + "</b></span>";
   }
   function tile(lg, cls, label) {
-    var inner = (label ? '<span class="sb-label">' + label + "</span>" : "") + plate(lg) + '<span class="sb-name">' + lg.name + (lg.url ? ' <i aria-hidden="true">\u2197</i>' : "") + "</span>";
+    var inner = (label ? '<span class="sb-label">' + label + "</span>" : "") + plate(lg) + '<span class="sb-name">' + lg.name + (lg.url ? '&nbsp;<i aria-hidden="true">\u2197</i>' : "") + "</span>";
     return lg.url
       ? '<a class="' + cls + '" href="' + lg.url + '" target="_blank" rel="noopener sponsored" aria-label="' + lg.name + ' website (opens in a new tab)">' + inner + "</a>"
       : '<div class="' + cls + '">' + inner + "</div>";

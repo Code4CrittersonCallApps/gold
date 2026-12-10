@@ -53,14 +53,14 @@
   </main>
 </div>
 <script src="js/gold-play.js?v=5"></script>
-<script src="js/friends-config.js?v=8"></script>
-<script src="js/players.js?v=18"></script>
+<script src="js/friends-config.js?v=9"></script>
+<script src="js/players.js?v=19"></script>
 <script src="js/toss-engine.js?v=6"></script>
 <script src="js/feed-wilbur.js?v=1"></script>
 <script src="js/name-animal.js?v=3"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v19", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v20", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
