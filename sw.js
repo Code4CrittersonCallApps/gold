@@ -4,7 +4,7 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v13";
+var VERSION = "gold-v14";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
@@ -36,7 +36,7 @@ var SHELL_URLS = [
   "games/swamp-golf.html",
   "games/css/play.css?v=g9",
   "games/js/gold-play.js?v=5",
-  "games/js/friends-config.js?v=2",
+  "games/js/friends-config.js?v=3",
   "games/js/players.js?v=13",
   "games/js/homestead-defender.js?v=3",
   "games/js/barn-calm.js?v=3",
@@ -64,6 +64,7 @@ var SHELL_URLS = [
   "assets/players/goat-black.jpg",
   "games/assets/elon-muscovy.png",
   "assets/sponsors/five-and-why.png",
+  "assets/sponsors/local-postal.png",
   "assets/brand/critters-on-call-plate.png",
   "assets/sponsors/wild-oak-explorers.jpg",
   "assets/sponsors/callahan-pro-heating-air.png",

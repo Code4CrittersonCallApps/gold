@@ -25,14 +25,21 @@ window.FRIENDS_OF_THE_FARM = {
     "krackers": { name: "Krackers Boiled Peanuts", src: "krackers-boiled-peanuts.jpg", url: "https://krackers-boiled-peanuts.square.site/" },
     "native-irish": { name: "Native Irish", src: null, url: null, wordmark: ["NATIVE", "IRISH"] },
     /* 5&Why (Northeast Florida community hub). Logo from their own site 5andwhy.com (Dec 9, 2026). */
-    "five-and-why": { name: "5&Why", src: "five-and-why.png", url: "https://5andwhy.com/" }
+    "five-and-why": { name: "5&Why", src: "five-and-why.png", url: "https://5andwhy.com/" },
+    /* Local Postal (shipping hub, 542103 US Hwy 1, Callahan FL 32011). Logo from their own site localpostal.com (Dec 9, 2026). */
+    "local-postal": { name: "Local Postal", src: "local-postal.png", url: "https://localpostal.com/" },
+    /* Callahan Feed (feed & farm supply, 618367 Dr M.L.K. Jr. Ave, Callahan FL 32011). Their site logo is cut off at both edges,
+       so a clean text wordmark is used instead. */
+    "callahan-feed": { name: "Callahan Feed", src: null, url: "https://www.callahanfeed.com/", wordmark: ["CALLAHAN", "FEED"] }
   },
   critterPartners: {
     "goat": "callahan-pro",
     "clover": "native-irish",
     "bunny": "wild-oak",
     "peanut": "krackers",
-    "betty": "five-and-why"
+    "betty": "five-and-why",
+    "gus": "local-postal",
+    "spicy": "callahan-feed"
   },
   featuredByGame: {
     "charity-stripe": "wild-oak"
