@@ -57,7 +57,9 @@ window.FRIENDS_OF_THE_FARM = {
     "local-postal": { tier: "goat", name: "Local Postal", src: "local-postal.png", url: "https://localpostal.com/", critters: ["gus"], games: ["sports"] },
     /* Callahan Feed (feed & farm supply, 618367 Dr M.L.K. Jr. Ave, Callahan FL 32011). Their site logo is cut off at both edges,
        so a clean text wordmark is used instead. */
-    "callahan-feed": { tier: "goat", name: "Callahan Feed", src: null, url: "https://www.callahanfeed.com/", wordmark: ["CALLAHAN", "FEED"], critters: ["spicy"], games: ["sports", "evade-elon"] },
+    /* v18: real logo file (the original upload on their own site, 1588x1644, transparent). The earlier "clipped" look was just the
+       brush-stroke lettering; every letter of CALLAHAN, the tagline and the phone number are complete. Replaces the text wordmark. */
+    "callahan-feed": { tier: "goat", name: "Callahan Feed", src: "callahan-feed.png", url: "https://www.callahanfeed.com/", critters: ["spicy"], games: ["sports", "evade-elon"] },
     /* v16: Feed the Farm (evade-elon) feed stores, added Dec 10, 2026. Sources in assets/sponsors/SOURCES.txt.
        Standard Feed & Seed (feed, seed & garden store since 1946, 1236 Kings Rd, Jacksonville FL 32204). Logo: their site og:image.
        North Florida Feed & Farm Supply (9123 W Beaver St, Jacksonville FL 32220, formerly Circle K Feed & Fertilizer). Logo: their Facebook page picture. */
@@ -65,7 +67,12 @@ window.FRIENDS_OF_THE_FARM = {
     "north-florida-feed": { tier: "goat", name: "North Florida Feed & Farm Supply", src: "north-florida-feed.jpg", url: "https://northfloridafeed.com/", critters: [], games: ["evade-elon"] },
     /* v16: Sweet As Cyn Coffee House & Donuts (542432 US Hwy 1, Callahan FL 32011, opened 2019). Michael called it
        "Sweet as Cyn Can Be". Paired with Sophie (Guardian Angel). Logo: their own site's header logo (sweetascyn.net). */
-    "sweet-as-cyn": { tier: "goat", name: "Sweet As Cyn Coffee House & Donuts", src: "sweet-as-cyn.jpg", url: "https://sweetascyn.net/", critters: ["sophie"], games: ["sports"] }
+    "sweet-as-cyn": { tier: "goat", name: "Sweet As Cyn Coffee House & Donuts", src: "sweet-as-cyn.jpg", url: "https://sweetascyn.net/", critters: ["sophie"], games: ["sports"] },
+    /* v18 (Michael, Dec 10, 2026): Micah's Place (Fernandina Beach / Nassau County nonprofit; Sheehan Homestead served at their
+       Community Care Day). Local GOAT on Charity Stripe only, beside the featured Wild Oak. Paired with Elon (no partner before).
+       Logo: their Facebook profile picture (facebook.com/micahs.place), dove + "MICAH'S PLACE"; the small subtitle line under the
+       name was cropped off so the game only shows the organization's name. */
+    "micahs-place": { tier: "goat", name: "Micah's Place", src: "micahs-place.png", url: "https://www.micahsplace.org/", critters: ["elon"], games: ["charity-stripe"] }
   },
   targetSponsors: {
     "evade-elon": { game: "Evade Elon: Feed the Farm", hooks: ["feed bucket and treats", "goats, bunny, rooster", "pasture and split-rail fence", "Muscovy duck"],

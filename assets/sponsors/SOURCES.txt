@@ -20,3 +20,14 @@ v16: Sweet As Cyn Coffee House & Donuts (Michael: "Sweet as Cyn Can Be"). 542432
   (Nassau County Chamber listing: https://business.nassaucountyflchamber.com/member-directory/Details/sweet-as-cyn-coffee-house-and-donuts-2913060).
   Logo: https://img1.wsimg.com/isteam/ip/4840c722-cc03-4c10-8563-322066810808/Sweet%20As%20Cyn%20%20final.jpg (their site's logo, 2560x2560),
   cropped to the logo and resized, saved as sweet-as-cyn.jpg. Paired with Sophie.
+
+v18 (Dec 10, 2026):
+Micah's Place (Fernandina Beach / Nassau County nonprofit). Site https://www.micahsplace.org/ (Wix).
+  Logo: their Facebook page profile picture, https://www.facebook.com/micahs.place/ (via https://graph.facebook.com/micahsplace/picture?type=large&width=1000&height=1000, 1600x1600 PNG): purple dove + "MICAH'S PLACE" + small subtitle line.
+  Saved as micahs-place.png (900x688), cropped just below "MICAH'S PLACE" so the subtitle line is left out (game shows the organization's name only).
+  Same logo on Sheehan Homestead's blog: https://img1.wsimg.com/isteam/ip/995e1f7a-e915-4483-b516-fe54e3c831c2/micahsplace.png (515x437). Their site favicon is the dove alone.
+  Local GOAT on Charity Stripe only, paired with Elon.
+Callahan Feed: real logo https://img1.wsimg.com/isteam/ip/0aed43c8-f4c9-4772-97e9-2206236be28a/farm%20logo%20black.png (original upload on https://www.callahanfeed.com/, 1588x1644 RGBA, transparent).
+  Checked edges: every letter of CALLAHAN, FEED, the tagline and phone number are complete; the earlier "clipped" note was the brush-stroke lettering style.
+  Saved as callahan-feed.png with a 24px transparent padding. Replaces the text wordmark on Feed the Farm and on Spicy.
+Logos are the organizations' property and are used here only as sponsor credit placements.
