@@ -1,12 +1,11 @@
 /* Gold Games config. Edit this list to swap games; the page renders it.
-   Three live games, hosted inside Gold at /gold/games/ so they work offline and open in-app.
+   Live games, hosted inside Gold at /gold/games/ so they work offline and open in-app.
    Critter Match lives under Lessons (games/critter-match.html). Ducks to Bed stays in the free Critters Play arcade.
    Kids' rewards are fixed Farm Stars (no chance). The gift wheel is for grown-ups behind the parent gate. */
 window.GOLD_PLAY = "games/";
-/* Dec 9, 2026 (Michael): Gold shows a five-game short list: Pyrenees Guard, Barncat, Evade Elon,
-   Critter Match and the basketball game. Pigskin Toss and Wiffle Ball Derby are hidden from the grid
-   (their files stay). Set GOLD_HIDDEN = [] to show everything again. */
-window.GOLD_HIDDEN = ["pigskin-toss", "wiffle-derby"];
+/* Dec 9, 2026 (Michael, v12): Pigskin Toss (football) and Wiffle Ball Derby are back on the grid, and Gold adds
+   soccer (Penalty Kicks) and mini golf (Swamp Golf). Hide a game by adding its id here, e.g. ["wiffle-derby"]. */
+window.GOLD_HIDDEN = [];
 window.GOLD_GAMES = [
   {
     id: "pyrenees",
@@ -24,7 +23,7 @@ window.GOLD_GAMES = [
     title: "Barncat Calm",
     problem: "Calm-down game",
     solves: "For the kid who's upset or wound up",
-    note: "Breathe with a purring barn cat: in for 4, out for 6. No timer, no losing. Fill the calm meter for a Farm Star.",
+    note: "Want to breathe with a purring barn cat? In for 4, out for 6. No timer, no losing. Fill the calm meter for a Farm Star.",
     href: "barn-cat.html",
     emoji: "🐈‍⬛",
     tone: "calm",
@@ -35,7 +34,7 @@ window.GOLD_GAMES = [
     title: "Evade Elon: Focus",
     problem: "Focus game",
     solves: "For the kid who needs to lock in and focus",
-    note: "2 minutes, one goal at a time: tap the corn, skip Elon. Build a focus streak. 600 for a Farm Star.",
+    note: "Can you dodge Elon? Tap the corn and let Elon the Muscovy waddle by. About 2 minutes. 600 for a Farm Star.",
     href: "evade-elon.html",
     emoji: "🦆",
     tone: "focus",
@@ -45,19 +44,41 @@ window.GOLD_GAMES = [
     id: "charity-stripe",
     title: "Charity Stripe",
     problem: "Basketball game",
-    solves: "Swampstead basketball free throws",
-    note: "Swipe up to shoot. Make 6 of 10 for a Farm Star.",
+    solves: "Free throws on the Swampstead court",
+    note: "Swipe up to shoot, right in front of the Critterglades. Make 6 of 10 for a Farm Star.",
     href: "charity-stripe.html",
     emoji: "🏀",
     tone: "give",
     status: "live"
   },
   {
+    id: "penalty-kicks",
+    title: "Penalty Kicks",
+    problem: "Soccer game",
+    solves: "Soccer on the Swampstead pitch",
+    note: "Swipe up to kick past Goose, our critter goalie. 600 for a Farm Star.",
+    href: "penalty-kicks.html",
+    emoji: "⚽",
+    tone: "give",
+    status: "live"
+  },
+  {
+    id: "swamp-golf",
+    title: "Swamp Golf",
+    problem: "Mini golf game",
+    solves: "Three holes around the Critterglades",
+    note: "Pull back and let go to putt. Mind the water! 600 for a Farm Star.",
+    href: "swamp-golf.html",
+    emoji: "⛳",
+    tone: "give",
+    status: "live"
+  },
+  {
     id: "pigskin-toss",
     title: "Pigskin Toss",
-    problem: "Play to give",
+    problem: "Football game",
     solves: "Tire, poultry net, then between two geese",
-    note: "Swipe to throw. Two hits moves you to the next target. Every hit fills the Giving Jar.",
+    note: "Swipe to throw. Two hits moves you to the next target. 600 for a Farm Star.",
     href: "pigskin-toss.html",
     emoji: "🏈",
     tone: "give",
@@ -66,9 +87,9 @@ window.GOLD_GAMES = [
   {
     id: "wiffle-derby",
     title: "Wiffle Ball Derby",
-    problem: "Play to give",
+    problem: "Baseball game",
     solves: "Over the pallet fence into the garden",
-    note: "Tap to swing. Every homer fills the Giving Jar.",
+    note: "Tap to swing. Over the pallet fence is a homer. 400 for a Farm Star.",
     href: "wiffle-derby.html",
     emoji: "⚾",
     tone: "give",

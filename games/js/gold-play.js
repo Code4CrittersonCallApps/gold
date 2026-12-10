@@ -96,12 +96,31 @@
     return { beat: score > prior && score > 0, earned: earned, best: best, spinAt: goal };
   }
 
+  /* Sharp canvases (Dec 9, 2026): the game draws in fixed logical units (e.g. 340x440) but the
+     backing store is scaled by devicePixelRatio, so logos and art stay crisp on phones (DPR 2-3).
+     CSS size is unchanged (the stage CSS sets width:100%). */
+  function hiDPI(canvas, W, H) {
+    var ctx = canvas.getContext("2d");
+    function fit() {
+      var dpr = Math.min(3, Math.max(1, global.devicePixelRatio || 1));
+      var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+      if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+      ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      try { ctx.imageSmoothingQuality = "high"; } catch (e) {}
+    }
+    fit();
+    global.addEventListener("resize", fit);
+    return ctx;
+  }
+
   var CP = global.CrittersPlay || (global.CrittersPlay = {});
   CP.getBest = getBest;
   CP.setBest = setBest;
   CP.learnFact = learnFact;
   CP.clearWin = clearWin;
   CP.applyResult = applyResult;
+  CP.hiDPI = hiDPI;
   CP.noteSpin = function () {};
   CP.paintGates = function () {};
   CP.spinReady = function () { return false; };

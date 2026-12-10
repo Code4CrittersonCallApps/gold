@@ -11,16 +11,22 @@
   var STORE = "gold-player-v1";
   var PHOTO_DIR = "../assets/players/", LOGO_DIR = "../assets/sponsors/", BRAND_DIR = "../assets/brand/";
 
+  /* Sponsors. url = the sponsor's own website (verified Dec 9, 2026). src null = clean text wordmark. */
   var LOGOS = {
-    "wild-oak": { src: "wild-oak-explorers.jpg", name: "Wild Oak Explorers", ratio: 1.0 },
-    "callahan-pro": { src: "callahan-pro-heating-air.png", name: "Callahan Pro Heating & Air", ratio: 1.5 },
-    "krackers": { src: "krackers-boiled-peanuts.jpg", name: "Krackers Boiled Peanuts", ratio: 1.0 }
+    "callahan-pro": { src: "callahan-pro-heating-air.png", name: "Callahan Pro Heating & Air", ratio: 1.5, url: "https://callahanprohvac.com/" },
+    "wild-oak": { src: "wild-oak-explorers.jpg", name: "Wild Oak Explorers", ratio: 1.0, url: "https://www.wildoakexplorers.com/" },
+    "krackers": { src: "krackers-boiled-peanuts.jpg", name: "Krackers Boiled Peanuts", ratio: 1.0, url: "https://krackers-boiled-peanuts.square.site/" },
+    /* Native Irish: no official logo or website could be confirmed, so this is a clean text wordmark with no link.
+       Drop their logo in assets/sponsors/ and set src + url when Michael confirms the business. */
+    "native-irish": { src: null, name: "Native Irish", ratio: 2.2, url: null, wordmark: ["NATIVE", "IRISH"] }
   };
+  var SPONSOR_ORDER = ["callahan-pro", "wild-oak", "krackers", "native-irish"];
+
   /* Michael's own brands (Dec 9, 2026): real logo files only.
      Sheehan Homestead emblem (Sophie and friends in the gold ring), cropped from the Gold membership card art.
      STEM on Call badge, from the STEM on Call brochure. Home-team players wear the Sheehan Homestead emblem. */
   var HOUSE = {
-    "sheehan": { src: BRAND_DIR + "sheehan-homestead-emblem.png", name: "Sheehan Homestead" },
+    "sheehan": { src: BRAND_DIR + "sheehan-homestead-emblem.png?v=2", name: "Sheehan Homestead" },
     "stem": { src: BRAND_DIR + "stem-on-call-badge.png", name: "STEM on Call" }
   };
 
@@ -31,13 +37,16 @@
     { id: "sophie", name: "Sophie", role: "Great Pyrenees", photo: "sophie.jpg", num: 1, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
     { id: "goat", name: "Goat", role: "Farm goat", photo: "goat.jpg", num: 8,
       jersey: { top: "SPONSORED BY", lines: ["CALLAHAN PRO", "HEATING & AIR"] }, logo: "callahan-pro" },
+    /* Second goat (Nigerian Dwarf, from the herd photo). Name is a placeholder until Michael names her. */
+    { id: "clover", name: "Clover", role: "Nigerian Dwarf goat", photo: "goat-black.jpg", num: 6,
+      jersey: { top: "SPONSORED BY", lines: ["NATIVE", "IRISH"] }, logo: "native-irish" },
     { id: "bunny", name: "Bunny", role: "Farm bunny", photo: "bunny-white.jpg", num: 4,
       jersey: { top: "SPONSORED BY", lines: ["WILD OAK", "EXPLORERS"] }, logo: "wild-oak" },
-    { id: "spicy", name: "Spicy", role: "Serama rooster", photo: "rooster.jpg", num: 5, jersey: { lines: ["STEM", "ON CALL"] }, house: "stem" },
+    { id: "spicy", name: "Spicy", role: "Frizzle Serama rooster", photo: null, glyph: "S", num: 5, jersey: { lines: ["STEM", "ON CALL"] }, house: "stem", art: "serama" },
     /* PLACEHOLDER photo: no photo of Elon (a Muscovy duck) exists on the box. Drop one in assets/players/elon.jpg and set photo. */
     { id: "elon", name: "Elon", role: "Muscovy duck", photo: null, glyph: "\uD83E\uDD86", num: 9, jersey: { lines: ["STEM", "ON CALL"] }, house: "stem", art: "muscovy" },
-    /* PLACEHOLDER photo: no source on the box says what animal Peanut is. Drop a photo in assets/players/peanut.jpg and set photo. */
-    { id: "peanut", name: "Peanut", role: "Homestead critter", photo: null, glyph: "P", num: 2,
+    /* Peanut is a drawn cartoon peanut (Michael, Dec 9, 2026: "make the peanut look like a peanut"). */
+    { id: "peanut", name: "Peanut", role: "Boiled peanut", photo: null, glyph: "P", num: 2, art: "peanut",
       jersey: { top: "SPONSORED BY", lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" }
   ];
   var BY_ID = {}; ROSTER.forEach(function (p) { BY_ID[p.id] = p; });
@@ -45,7 +54,7 @@
   /* Sophie unlock (Charity Stripe only, Dec 9, 2026): Sophie is the dog in the Sheehan Homestead logo.
      She joins the jersey picker after the kid earns the Farm Star (600+ in one round). Stored on this device only. */
   var SOPHIE_KEY = "gold_sophie_unlocked_v1";
-  var SOPHIE_GATE = pageGameEarly() === "charity-stripe";
+  var SOPHIE_GATE = ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"].indexOf(pageGameEarly()) >= 0;
   function pageGameEarly() { var m = location.pathname.match(/\/([a-z-]+)\.html/); return m ? m[1] : ""; }
   function sophieUnlocked() {
     if (!SOPHIE_GATE) return true;
@@ -91,49 +100,60 @@
     for (i = 0; i < text.length; i++) { c.fillText(text[i], cx, y); cx += c.measureText(text[i]).width + sp; }
   }
 
-  /* Elon the Muscovy duck: a clean drawn side-profile portrait in the game's illustrated style
-     (no real photo of Elon on the box). Profile facing right: black-and-white plumage, black
-     swept-back crest, white neck, red warty caruncles (connected bumpy skin) over the face and
-     around the eye, broad pink bill with a dark nail at the tip and a knob at the base. */
+  /* ---------- drawn characters (Dec 9, 2026) ----------
+     All three are drawn in code in the game's flat illustrated style. No AI art.
+     Each takes (c, cx, cy, r): a circle of radius r centred at cx, cy (the caller clips). */
+  function artBg(c, cx, cy, r, a, b) {
+    var bg = c.createRadialGradient(cx, cy - r * 0.3, r * 0.2, cx, cy, r * 1.1);
+    bg.addColorStop(0, a); bg.addColorStop(1, b);
+    c.fillStyle = bg; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  function blobs(c, pts, fill) {
+    c.fillStyle = fill; c.beginPath();
+    pts.forEach(function (b) { c.moveTo(b[0] + b[2], b[1]); c.arc(b[0], b[1], b[2], 0, 6.2832); });
+    c.fill();
+  }
+
+  /* Elon, a real Muscovy at the Swampstead. Matched to the photo of him in the Emilio blog post
+     (exports/blogs-2026-12/emilio/emilio-with-chickens-pumpkin-muscovy.jpg): glossy black plumage with a
+     green sheen, a few white feathers on the wing edge and chest, red warty caruncles on the face. */
   function drawMuscovy(c, cx, cy, r) {
     c.save();
-    var bg = c.createRadialGradient(cx, cy - r * 0.3, r * 0.2, cx, cy, r * 1.1);
-    bg.addColorStop(0, "#bfe0f2"); bg.addColorStop(1, "#6fa6c4");
-    c.fillStyle = bg; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+    artBg(c, cx, cy, r, "#cfe3d2", "#7fa58a");
     c.translate(cx, cy + r * 0.06); c.scale(r / 80, r / 80);
-    var BLACK = "#1b1b1f", WHITE = "#f5f2ea";
+    var BLACK = "#16181a", SHEEN = "rgba(60,140,110,0.55)", SHEEN2 = "rgba(110,90,170,0.35)", WHITE = "#f3f1ea";
     c.lineJoin = "round";
-    function blob(pts, fill) { /* pts: [x, y, radius] ; union of circles */
-      c.fillStyle = fill; c.beginPath();
-      pts.forEach(function (b) { c.moveTo(b[0] + b[2], b[1]); c.arc(b[0], b[1], b[2], 0, 6.2832); });
-      c.fill();
-    }
-    /* body: black */
+    /* body */
     c.beginPath();
     c.moveTo(-90, 100); c.lineTo(-86, 52); c.bezierCurveTo(-80, 24, -54, 12, -28, 14);
     c.lineTo(20, 16); c.bezierCurveTo(44, 20, 54, 42, 56, 100); c.closePath();
     c.fillStyle = BLACK; c.fill();
-    /* white wing patch across the back */
-    c.beginPath(); c.moveTo(-88, 44); c.bezierCurveTo(-70, 30, -44, 26, -20, 32);
-    c.bezierCurveTo(-40, 40, -64, 52, -86, 66); c.closePath();
-    c.fillStyle = WHITE; c.fill();
-    /* white breast */
-    c.beginPath(); c.moveTo(20, 32); c.bezierCurveTo(40, 38, 50, 62, 50, 100); c.lineTo(12, 100);
-    c.bezierCurveTo(16, 72, 14, 48, 20, 32); c.closePath();
-    c.fillStyle = WHITE; c.fill();
-    /* neck: white */
+    /* green / violet sheen on the wing */
+    c.save(); c.clip();
+    c.fillStyle = SHEEN; c.beginPath(); c.ellipse(-40, 46, 46, 16, -0.25, 0, 6.2832); c.fill();
+    c.fillStyle = SHEEN2; c.beginPath(); c.ellipse(-58, 70, 30, 9, -0.2, 0, 6.2832); c.fill();
+    /* wing feather lines */
+    c.strokeStyle = "rgba(255,255,255,0.10)"; c.lineWidth = 1.4;
+    for (var i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-84 + i * 10, 62 + i * 3); c.quadraticCurveTo(-50 + i * 6, 44 + i * 4, -18 + i * 3, 40 + i * 6); c.stroke(); }
+    c.restore();
+    /* small white patch on the wing edge + chest flecks (as in the photo) */
+    c.fillStyle = WHITE;
+    c.beginPath(); c.moveTo(-26, 40); c.quadraticCurveTo(-12, 36, -4, 44); c.quadraticCurveTo(-16, 50, -28, 48); c.closePath(); c.fill();
+    blobs(c, [[30, 70, 3.2], [38, 82, 2.6], [26, 88, 2.4]], WHITE);
+    /* neck: black with sheen */
     c.beginPath();
     c.moveTo(-22, 28); c.bezierCurveTo(-26, 2, -22, -14, -16, -28);
     c.lineTo(20, -30); c.bezierCurveTo(16, -12, 22, 4, 26, 28); c.closePath();
-    c.fillStyle = WHITE; c.fill();
-    /* crest feathers swept back from the crown */
+    c.fillStyle = BLACK; c.fill();
+    c.fillStyle = SHEEN; c.beginPath(); c.ellipse(6, 4, 7, 22, 0.05, 0, 6.2832); c.fill();
+    /* crest */
     c.fillStyle = BLACK;
     [[-22, -62, -50, -66], [-18, -68, -44, -78], [-10, -71, -30, -86]].forEach(function (t) {
       c.beginPath(); c.moveTo(t[0], t[1] - 5);
       c.quadraticCurveTo((t[0] + t[2]) / 2, (t[1] + t[3]) / 2 - 6, t[2], t[3]);
       c.quadraticCurveTo((t[0] + t[2]) / 2 + 4, (t[1] + t[3]) / 2 + 6, t[0] + 8, t[1] + 5); c.closePath(); c.fill();
     });
-    /* head: white base, rounded duck skull */
+    /* head: black */
     c.beginPath();
     c.moveTo(-32, -30);
     c.bezierCurveTo(-42, -54, -26, -72, -2, -72);
@@ -141,44 +161,178 @@
     c.bezierCurveTo(34, -32, 30, -24, 24, -20);
     c.bezierCurveTo(8, -14, -18, -14, -32, -30);
     c.closePath();
-    c.fillStyle = WHITE; c.fill();
-    /* black crown and nape */
-    c.save(); c.clip();
-    c.beginPath(); c.moveTo(-60, -90); c.lineTo(60, -90); c.lineTo(60, -56);
-    c.bezierCurveTo(34, -60, 10, -58, -6, -50); c.bezierCurveTo(-20, -44, -28, -30, -36, -12); c.lineTo(-60, -12); c.closePath();
     c.fillStyle = BLACK; c.fill();
-    c.restore();
-    /* red caruncles: one connected bumpy mask over the front of the face, with a bare white cheek behind.
-       Built from overlapping circles of slightly varied red for a warty look. */
-    var car = [[26, -40, 11], [18, -50, 9], [8, -55, 7.5], [30, -30, 9], [22, -26, 8], [12, -24, 7], [4, -30, 6.5], [4, -44, 6.5], [34, -36, 7]];
-    blob(car, "#c8372c");
-    /* small warts: darker rim dots and lighter highlights scattered on the mask */
-    blob([[30, -46, 3], [24, -36, 3.2], [14, -32, 2.8], [10, -50, 2.6], [34, -30, 2.6]], "#a82a22");
-    blob([[28, -48.5, 1.4], [22, -38.5, 1.5], [12, -34.5, 1.3], [8, -52.5, 1.2], [32, -32.5, 1.2], [18, -52, 1.3], [4, -36, 1.2]], "#e2604f");
-    /* eye set in the red skin */
-    c.beginPath(); c.arc(20, -48, 5.2, 0, 6.2832); c.fillStyle = "#241410"; c.fill();
-    c.beginPath(); c.arc(21.4, -49.6, 1.6, 0, 6.2832); c.fillStyle = "#fff"; c.fill();
-    /* bill: broad and flat, pink, dark nail at tip, slight droop */
+    c.fillStyle = SHEEN; c.beginPath(); c.ellipse(-10, -54, 16, 8, -0.3, 0, 6.2832); c.fill();
+    /* red caruncles: connected bumpy mask over the face */
+    blobs(c, [[26, -40, 11], [18, -50, 9], [8, -55, 7.5], [30, -30, 9], [22, -26, 8], [12, -24, 7], [4, -30, 6.5], [4, -44, 6.5], [34, -36, 7]], "#c8372c");
+    blobs(c, [[30, -46, 3], [24, -36, 3.2], [14, -32, 2.8], [10, -50, 2.6], [34, -30, 2.6]], "#a82a22");
+    blobs(c, [[28, -48.5, 1.4], [22, -38.5, 1.5], [12, -34.5, 1.3], [8, -52.5, 1.2], [32, -32.5, 1.2], [18, -52, 1.3], [4, -36, 1.2]], "#e2604f");
+    /* eye */
+    c.beginPath(); c.arc(20, -48, 5.2, 0, 6.2832); c.fillStyle = "#f1d36b"; c.fill();
+    c.beginPath(); c.arc(20, -48, 3.2, 0, 6.2832); c.fillStyle = "#1a1210"; c.fill();
+    c.beginPath(); c.arc(21.2, -49.4, 1.2, 0, 6.2832); c.fillStyle = "#fff"; c.fill();
+    /* bill: pink with dark nail */
     c.beginPath();
     c.moveTo(30, -34);
     c.bezierCurveTo(46, -38, 62, -37, 72, -31);
     c.quadraticCurveTo(75, -27, 70, -25);
     c.bezierCurveTo(56, -21, 42, -20, 30, -21); c.closePath();
-    c.fillStyle = "#d4655c"; c.fill();
+    c.fillStyle = "#d9776c"; c.fill();
     c.save(); c.clip();
     c.beginPath(); c.moveTo(61, -42); c.lineTo(80, -42); c.lineTo(80, -16); c.lineTo(59, -16); c.closePath();
-    c.fillStyle = BLACK; c.fill();
+    c.fillStyle = "#2a1c1a"; c.fill();
     c.restore();
     c.strokeStyle = "rgba(70,15,10,0.5)"; c.lineWidth = 1.1; c.beginPath(); c.moveTo(33, -27.5); c.bezierCurveTo(46, -26.8, 58, -26.5, 71, -28); c.stroke();
-    /* knob at the base of the bill */
     c.beginPath(); c.ellipse(36, -38, 7.5, 5, -0.2, 0, 6.2832); c.fillStyle = "#b8403a"; c.fill();
     c.restore();
   }
 
+  /* Spicy Jalapeno, the Sheehan Homestead Serama rooster. Matched to frames of him on TV with Ann-Marie
+     (Industry Champions, Daily News Network, youtube.com/watch?v=s3kPYtrQ6-Q): a tiny black frizzle Serama
+     with curly black body feathers (green sheen), gold-and-rust frizzled neck hackles, a red single comb
+     and wattles, an upright Serama stance with a tall tail, and yellow legs. */
+  function drawSerama(c, cx, cy, r) {
+    c.save();
+    artBg(c, cx, cy, r, "#f4e4c4", "#d9b98a");
+    c.translate(cx, cy + r * 0.04); c.scale(r / 80, r / 80);
+    var BLACK = "#141516", GOLD1 = "#c9862e", GOLD2 = "#e3b056", RUST = "#9a4a1f";
+    c.lineJoin = "round"; c.lineCap = "round";
+    /* legs */
+    c.strokeStyle = "#e3b23c"; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-6, 52); c.lineTo(-10, 84); c.moveTo(10, 52); c.lineTo(12, 84); c.stroke();
+    c.lineWidth = 3; c.beginPath(); c.moveTo(-10, 84); c.lineTo(-22, 88); c.moveTo(-10, 84); c.lineTo(-4, 89); c.moveTo(12, 84); c.lineTo(0, 89); c.moveTo(12, 84); c.lineTo(20, 89); c.stroke();
+    /* tall tail: black sickles with green sheen, swept up behind */
+    [[30, 10, 46, -64, 8], [36, 16, 60, -48, 7], [40, 24, 70, -26, 6], [26, 6, 32, -72, 6]].forEach(function (t) {
+      c.strokeStyle = BLACK; c.lineWidth = t[4] * 1.6;
+      c.beginPath(); c.moveTo(t[0], t[1]); c.quadraticCurveTo(t[2] + 10, (t[1] + t[3]) / 2, t[2], t[3]); c.stroke();
+      c.strokeStyle = "rgba(70,150,110,0.55)"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(t[0] + 2, t[1] - 4); c.quadraticCurveTo(t[2] + 8, (t[1] + t[3]) / 2, t[2] - 1, t[3] + 6); c.stroke();
+    });
+    /* body: puffed, upright (Serama V-shape), frizzled outline */
+    c.beginPath();
+    c.moveTo(-34, -8); c.bezierCurveTo(-46, 14, -38, 46, -8, 56);
+    c.bezierCurveTo(14, 62, 38, 48, 42, 22); c.bezierCurveTo(44, 4, 30, -6, 14, -6); c.closePath();
+    c.fillStyle = BLACK; c.fill();
+    /* frizzle curls on the body: little outward-curling feather tips */
+    function curls(list, col, w) {
+      c.strokeStyle = col; c.lineWidth = w;
+      list.forEach(function (f) {
+        var x = f[0], y = f[1], a = f[2];
+        c.beginPath(); c.moveTo(x, y);
+        c.quadraticCurveTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9, x + Math.cos(a - 1.2) * 7 + Math.cos(a) * 6, y + Math.sin(a - 1.2) * 7 + Math.sin(a) * 6);
+        c.stroke();
+      });
+    }
+    curls([[-40, 8, 3.4], [-42, 22, 3.2], [-38, 36, 2.8], [-28, 48, 2.3], [-14, 56, 1.9], [4, 58, 1.6], [22, 54, 1.2], [36, 40, 0.8], [42, 24, 0.4], [-30, 20, 3], [-20, 34, 2.4], [-6, 44, 2], [10, 46, 1.4], [24, 36, 1], [0, 26, 1.8], [16, 22, 1.2]], BLACK, 5);
+    curls([[-30, 20, 3], [-20, 34, 2.4], [-6, 44, 2], [10, 46, 1.4], [24, 36, 1]], "rgba(70,150,110,0.6)", 1.6);
+    /* gold and rust frizzled hackle (neck) and saddle */
+    c.beginPath();
+    c.moveTo(-30, -48); c.bezierCurveTo(-46, -30, -48, -6, -34, 8);
+    c.bezierCurveTo(-18, 14, 6, 10, 18, -2); c.bezierCurveTo(10, -24, 0, -44, -14, -52); c.closePath();
+    c.fillStyle = RUST; c.fill();
+    curls([[-40, -30, 3.6], [-44, -16, 3.4], [-42, -2, 3.1], [-34, 8, 2.6], [-22, 12, 2.2], [-8, 12, 1.8], [6, 8, 1.4], [16, -2, 1.0], [-30, -20, 3.2], [-24, -6, 2.6], [-12, 0, 2.2], [0, -4, 1.6], [-20, -34, 3.4], [-8, -18, 2.4], [4, -14, 1.6]], GOLD1, 5);
+    curls([[-36, -24, 3.4], [-28, -10, 3], [-16, -4, 2.4], [-4, -10, 1.8], [-14, -26, 3], [-30, 0, 2.8]], GOLD2, 3);
+    /* saddle gold behind the back */
+    curls([[18, 2, 0.2], [26, 6, 0.1], [22, 12, 0.4]], GOLD1, 4);
+    /* head */
+    c.beginPath(); c.arc(-24, -54, 15, 0, 6.2832); c.fillStyle = RUST; c.fill();
+    curls([[-34, -46, 2.6], [-14, -44, 1.2], [-30, -40, 2.2]], GOLD1, 4);
+    /* single comb */
+    c.fillStyle = "#d42a2a";
+    c.beginPath(); c.moveTo(-38, -64);
+    c.lineTo(-38, -76); c.lineTo(-32, -68); c.lineTo(-28, -82); c.lineTo(-22, -70); c.lineTo(-16, -84); c.lineTo(-12, -70); c.lineTo(-6, -76); c.lineTo(-8, -62);
+    c.quadraticCurveTo(-22, -66, -38, -64); c.closePath(); c.fill();
+    /* wattles + red face */
+    c.beginPath(); c.ellipse(-36, -50, 7, 6, 0, 0, 6.2832); c.fill();
+    c.beginPath(); c.ellipse(-38, -38, 5, 8, 0.1, 0, 6.2832); c.fill();
+    c.beginPath(); c.ellipse(-31, -37, 4, 7, -0.1, 0, 6.2832); c.fill();
+    /* beak */
+    c.fillStyle = "#e9c24a"; c.beginPath(); c.moveTo(-40, -56); c.lineTo(-52, -52); c.lineTo(-40, -48); c.closePath(); c.fill();
+    /* eye */
+    c.beginPath(); c.arc(-32, -56, 3.6, 0, 6.2832); c.fillStyle = "#e07a1f"; c.fill();
+    c.beginPath(); c.arc(-32.6, -56, 2, 0, 6.2832); c.fillStyle = "#151010"; c.fill();
+    c.beginPath(); c.arc(-33.2, -57, 0.8, 0, 6.2832); c.fillStyle = "#fff"; c.fill();
+    c.restore();
+  }
+
+  /* Peanut: a cute cartoon peanut (a nod to Krackers Boiled Peanuts): tan ridged shell with a waist pinch,
+     eyes, a smile, little arms and legs. */
+  function drawPeanut(c, cx, cy, r) {
+    c.save();
+    artBg(c, cx, cy, r, "#e9f2d8", "#a9c48a");
+    c.translate(cx, cy + r * 0.02); c.scale(r / 80, r / 80);
+    c.lineJoin = "round"; c.lineCap = "round";
+    var SHELL = "#d9b277", DARK = "#a77d45", EDGE = "#7a5a2e";
+    /* legs + shoes */
+    c.strokeStyle = EDGE; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-12, 56); c.lineTo(-16, 76); c.moveTo(12, 56); c.lineTo(16, 76); c.stroke();
+    c.fillStyle = "#1f4d2b"; c.beginPath(); c.ellipse(-20, 78, 9, 5, 0, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(20, 78, 9, 5, 0, 0, 6.2832); c.fill();
+    /* arms: one waving */
+    c.strokeStyle = EDGE; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-28, 14); c.quadraticCurveTo(-46, 22, -50, 38); c.stroke();
+    c.beginPath(); c.moveTo(28, 6); c.quadraticCurveTo(46, -4, 50, -22); c.stroke();
+    c.fillStyle = "#f6f0e1"; c.beginPath(); c.arc(-50, 40, 6, 0, 6.2832); c.fill(); c.beginPath(); c.arc(50, -24, 6, 0, 6.2832); c.fill();
+    c.strokeStyle = EDGE; c.lineWidth = 1.5; c.beginPath(); c.arc(-50, 40, 6, 0, 6.2832); c.stroke(); c.beginPath(); c.arc(50, -24, 6, 0, 6.2832); c.stroke();
+    /* shell: two lobes with a waist pinch */
+    function shellPath() {
+      c.beginPath();
+      c.moveTo(0, -66);
+      c.bezierCurveTo(26, -66, 36, -46, 32, -28);
+      c.bezierCurveTo(29, -16, 22, -10, 24, 0);     /* waist */
+      c.bezierCurveTo(26, 10, 38, 18, 36, 38);
+      c.bezierCurveTo(34, 60, 16, 66, 0, 66);
+      c.bezierCurveTo(-16, 66, -34, 60, -36, 38);
+      c.bezierCurveTo(-38, 18, -26, 10, -24, 0);
+      c.bezierCurveTo(-22, -10, -29, -16, -32, -28);
+      c.bezierCurveTo(-36, -46, -26, -66, 0, -66);
+      c.closePath();
+    }
+    shellPath();
+    var g = c.createLinearGradient(-36, -66, 36, 66); g.addColorStop(0, "#ecc98e"); g.addColorStop(1, SHELL);
+    c.fillStyle = g; c.fill();
+    c.save(); shellPath(); c.clip();
+    /* ridges: a net of soft lines, like a real peanut shell */
+    c.strokeStyle = "rgba(167,125,69,0.55)"; c.lineWidth = 2;
+    for (var x = -30; x <= 30; x += 12) { c.beginPath(); c.moveTo(x, -70); c.bezierCurveTo(x * 1.25, -30, x * 0.7, 0, x * 1.25, 70); c.stroke(); }
+    c.lineWidth = 1.4;
+    for (var y = -56; y <= 60; y += 11) { c.beginPath(); c.moveTo(-40, y); c.quadraticCurveTo(0, y + 5, 40, y); c.stroke(); }
+    /* dimples */
+    c.fillStyle = "rgba(122,90,46,0.25)";
+    [[-14, -44], [12, -38], [-6, -22], [16, 24], [-16, 30], [4, 46], [-20, 50]].forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], 2, 0, 6.2832); c.fill(); });
+    /* soft shading on the right side */
+    c.fillStyle = "rgba(122,90,46,0.18)"; c.beginPath(); c.ellipse(30, 10, 14, 70, 0, 0, 6.2832); c.fill();
+    c.restore();
+    shellPath(); c.strokeStyle = EDGE; c.lineWidth = 2.4; c.stroke();
+    /* face on the top lobe */
+    c.fillStyle = "#fff"; c.beginPath(); c.ellipse(-11, -36, 7, 8, 0, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(11, -36, 7, 8, 0, 0, 6.2832); c.fill();
+    c.fillStyle = "#2a1c10"; c.beginPath(); c.arc(-10, -35, 4, 0, 6.2832); c.fill(); c.beginPath(); c.arc(12, -35, 4, 0, 6.2832); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(-8.6, -36.6, 1.4, 0, 6.2832); c.fill(); c.beginPath(); c.arc(13.4, -36.6, 1.4, 0, 6.2832); c.fill();
+    c.fillStyle = "rgba(226,112,96,0.45)"; c.beginPath(); c.ellipse(-20, -24, 5, 3, 0, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(20, -24, 5, 3, 0, 0, 6.2832); c.fill();
+    c.strokeStyle = "#5a3a1a"; c.lineWidth = 2.6; c.beginPath(); c.arc(0, -26, 9, 0.2, Math.PI - 0.2); c.stroke();
+    c.restore();
+  }
+  var ART = { muscovy: drawMuscovy, serama: drawSerama, peanut: drawPeanut };
+
+  /* Clean text wordmark for a sponsor with no confirmed logo file (Native Irish). */
+  function wordmark(c, lg, x, y, w, h, color) {
+    var lines = lg.wordmark || [lg.name.toUpperCase()];
+    c.save(); c.fillStyle = color; c.textAlign = "center"; c.textBaseline = "middle";
+    var lh = h / (lines.length + 0.35);
+    lines.forEach(function (ln, i) {
+      var size = Math.min(lh * 0.92, 40);
+      c.font = "700 " + size + "px Fraunces, Georgia, serif";
+      while (c.measureText(ln).width > w && size > 6) { size -= 1; c.font = "700 " + size + "px Fraunces, Georgia, serif"; }
+      c.fillText(ln, x + w / 2, y + lh * (i + 0.6));
+    });
+    c.strokeStyle = GOLD; c.lineWidth = Math.max(1, h * 0.03);
+    c.beginPath(); c.moveTo(x + w * 0.25, y + h - 2); c.lineTo(x + w * 0.75, y + h - 2); c.stroke();
+    c.restore();
+  }
+
   function drawBust(p, W, photo) {
-    var u = W / 200, cv = document.createElement("canvas"), dpr = 2;
+    var u = W / 200, cv = document.createElement("canvas"), dpr = Math.min(3, Math.max(2, global.devicePixelRatio || 1));
     cv.width = Math.round(W * dpr); cv.height = Math.round(W * 1.45 * dpr);
-    var c = cv.getContext("2d"); c.scale(u * dpr, u * dpr);
+    var c = cv.getContext("2d"); c.scale(u * dpr, u * dpr); c.imageSmoothingEnabled = true; try { c.imageSmoothingQuality = "high"; } catch (e) {}
     var DISP = "Fraunces, Georgia, serif", SANS = "'DM Sans', system-ui, sans-serif";
     /* torso */
     c.save();
@@ -223,8 +377,10 @@
       spaced(c, "SPONSORED BY", 100, py + 11, 1.2);
       topH = 13;
     }
-    var img = lg ? loadImg(LOGO_DIR + lg.src, function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
-    if (lg && img && img.complete && img.naturalWidth) {
+    var img = lg && lg.src ? loadImg(LOGO_DIR + lg.src, function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
+    if (lg && !lg.src) {
+      wordmark(c, lg, px + 6, py + topH + 3, pw - 12, ph - topH - 8, GREEN);
+    } else if (lg && img && img.complete && img.naturalWidth) {
       var aw = pw - 10, ah = ph - topH - 7;
       var k = Math.min(aw / img.naturalWidth, ah / img.naturalHeight);
       var iw = img.naturalWidth * k, ih = img.naturalHeight * k;
@@ -254,8 +410,8 @@
     if (photo) {
       var s = Math.min(photo.width, photo.height);
       c.drawImage(photo, (photo.width - s) / 2, (photo.height - s) / 2, s, s, cx - r, cy - r, r * 2, r * 2);
-    } else if (p.art === "muscovy") {
-      drawMuscovy(c, cx, cy, r);
+    } else if (p.art && ART[p.art]) {
+      ART[p.art](c, cx, cy, r);
     } else {
       var g = c.createLinearGradient(0, cy - r, 0, cy + r); g.addColorStop(0, "#fbf7ec"); g.addColorStop(1, "#e7dcc0");
       c.fillStyle = g; c.fillRect(cx - r, cy - r, r * 2, r * 2);
@@ -289,7 +445,7 @@
   function drawSponsor(e, x, y, w, h) {
     var lg = sponsorOf();
     var home = loadImg(HOUSE.sheehan.src);
-    var sp = lg ? loadImg(LOGO_DIR + lg.src) : null;
+    var sp = lg && lg.src ? loadImg(LOGO_DIR + lg.src) : null;
     e.save();
     var bh = lg ? 92 : 50;
     var g = e.createLinearGradient(x, y, x, y + bh); g.addColorStop(0, "#143820"); g.addColorStop(1, "#08180e");
@@ -308,7 +464,10 @@
       e.strokeStyle = "rgba(201,162,39,0.55)"; e.lineWidth = 1; e.beginPath(); e.moveTo(x + 8, y + 51); e.lineTo(x + w - 8, y + 51); e.stroke();
       e.fillStyle = "#f3dc8a"; e.font = "700 6.5px 'DM Sans', sans-serif";
       spaced2(e, "SPONSORED BY", x + 8, y + 74, 0.8);
-      if (sp && sp.complete && sp.naturalWidth) {
+      if (lg && !lg.src) {
+        e.fillStyle = CREAM; rr(e, x + w - 60, y + 55, 54, 34, 4); e.fill();
+        wordmark(e, lg, x + w - 58, y + 58, 50, 28, GREEN);
+      } else if (sp && sp.complete && sp.naturalWidth) {
         var maxW = 66, maxH = 34;
         var k = Math.min(maxW / sp.naturalWidth, maxH / sp.naturalHeight);
         var iw = sp.naturalWidth * k, ih = sp.naturalHeight * k;
@@ -364,7 +523,7 @@
       b.setAttribute("aria-label", locked ? q.name + " locked. Earn a Farm Star (600 points) to unlock Sophie." : q.name + " number " + q.num);
       var ph = el("span", "pc-mini-photo");
       if (q.photo) { var im = new Image(); im.src = PHOTO_DIR + q.photo; im.alt = ""; ph.appendChild(im); }
-      else if (q.art) { var mc = document.createElement("canvas"); mc.width = mc.height = 160; var mg = mc.getContext("2d"); mg.beginPath(); mg.arc(80, 80, 80, 0, 6.2832); mg.clip(); drawMuscovy(mg, 80, 80, 80); ph.appendChild(mc); }
+      else if (q.art && ART[q.art]) { var mc = document.createElement("canvas"); mc.width = mc.height = 160; var mg = mc.getContext("2d"); mg.beginPath(); mg.arc(80, 80, 80, 0, 6.2832); mg.clip(); ART[q.art](mg, 80, 80, 80); ph.appendChild(mc); }
       else ph.appendChild(el("i", "", q.glyph));
       b.appendChild(ph); b.appendChild(el("em", "", locked ? "\uD83D\uDD12 600" : "#" + q.num));
       b.onclick = function () { select(q.id, true); };
@@ -383,14 +542,35 @@
     function rest() { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); }
     card.addEventListener("pointermove", move); card.addEventListener("pointerleave", rest); card.addEventListener("pointerup", rest);
   }
+  function plate(lg) {
+    return lg.src ? '<span class="sb-plate"><img class="sb-logo" src="' + LOGO_DIR + lg.src + '" alt="' + lg.name + ' logo" /></span>'
+      : '<span class="sb-plate sb-plate-word"><b>' + (lg.wordmark || [lg.name]).join("<br>") + "</b></span>";
+  }
+  function tile(lg, cls, label) {
+    var inner = (label ? '<span class="sb-label">' + label + "</span>" : "") + plate(lg) + '<span class="sb-name">' + lg.name + (lg.url ? ' <i aria-hidden="true">\u2197</i>' : "") + "</span>";
+    return lg.url
+      ? '<a class="' + cls + '" href="' + lg.url + '" target="_blank" rel="noopener sponsored" aria-label="' + lg.name + ' website (opens in a new tab)">' + inner + "</a>"
+      : '<div class="' + cls + '">' + inner + "</div>";
+  }
+  var HOME_URL = "https://sheehanhomestead.com";
   function renderBar() {
     if (!barEl) return;
     var lg = sponsorOf();
     barEl.hidden = false;
     barEl.innerHTML =
-      '<div class="sb-home"><img class="sb-home-logo" src="' + HOUSE.sheehan.src + '" alt="Sheehan Homestead logo" />' +
-      '<span class="sb-home-text"><span class="sb-label">Home team</span><b>Sheehan Homestead</b></span></div>' +
-      (lg ? '<div class="sb-sponsor"><span class="sb-label">Sponsored by</span><span class="sb-plate"><img class="sb-logo" src="' + LOGO_DIR + lg.src + '" alt="' + lg.name + ' logo" /></span><span class="sb-name">' + lg.name + "</span></div>" : "");
+      '<a class="sb-home" href="' + HOME_URL + '" target="_blank" rel="noopener" aria-label="Sheehan Homestead website (opens in a new tab)"><img class="sb-home-logo" src="' + HOUSE.sheehan.src + '" alt="Sheehan Homestead logo" />' +
+      '<span class="sb-home-text"><span class="sb-label">Home team</span><b>Sheehan Homestead</b></span></a>' +
+      (lg ? tile(lg, "sb-sponsor", "Sponsored by") : "");
+    renderRow();
+  }
+  /* Sponsor row under the court: one clean tile per sponsor, each linking to its own website. */
+  var rowEl = null;
+  function renderRow() {
+    if (!rowEl) return;
+    var cur = sponsorOf();
+    rowEl.innerHTML = '<p class="sr-title">Thanks to our sponsors</p><div class="sr-grid">' +
+      SPONSOR_ORDER.map(function (k) { var lg = LOGOS[k]; return tile(lg, "sr-tile" + (cur === lg ? " is-on" : ""), "Sponsored by"); }).join("") +
+      '</div><a class="sr-home" href="' + HOME_URL + '" target="_blank" rel="noopener"><img src="' + HOUSE.sheehan.src + '" alt="" /> sheehanhomestead.com</a>';
   }
   function step(d) {
     var i = ROSTER.findIndex(function (q) { return q.id === currentId; });
@@ -412,6 +592,12 @@
     var hud = shell.querySelector(".game-hud");
     barEl = el("div", "sponsor-bar"); barEl.hidden = true;
     if (hud) hud.insertAdjacentElement("afterend", barEl); else cardEl.insertAdjacentElement("afterend", barEl);
+    var stage = shell.querySelector(".game-stage");
+    if (stage && !document.body.hasAttribute("data-no-sponsor-row")) {
+      rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", "Our sponsors");
+      var after = shell.querySelector(".game-hint") || stage;
+      after.insertAdjacentElement("afterend", rowEl);
+    }
     renderCard();
   }
 
@@ -426,7 +612,8 @@
     select: function (id) { select(id, false); }, onChange: function (f) { listeners.push(f); },
     bust: bust, drawPlayer: drawPlayer, drawSponsor: drawSponsor, sponsor: sponsorOf, photoURL: function (id) { var p = BY_ID[id]; return p && p.photo ? PHOTO_DIR + p.photo : null; },
     jerseyColors: { green: GREEN, gold: GOLD, cream: CREAM },
-    sophieUnlocked: sophieUnlocked, unlockSophie: unlockSophie, isLocked: isLocked
+    sophieUnlocked: sophieUnlocked, unlockSophie: unlockSophie, isLocked: isLocked,
+    drawArt: function (kind, c, cx, cy, r) { if (ART[kind]) ART[kind](c, cx, cy, r); }, logos: LOGOS, homeURL: HOME_URL
   };
   ready(function () {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();

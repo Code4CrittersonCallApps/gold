@@ -1,8 +1,8 @@
-/* Wiffle Ball Home Run Derby: tap to swing, send it over the pallet fence into the garden. Play to give. */
+/* Wiffle Ball Home Run Derby: tap to swing, send it over the pallet fence into the garden. */
 (function () {
   var KEY = "coc-play-wiffle-derby-best", GOAL = 400, PITCHES = 10;
   var W = 340, H = 440, GROUND = 360, PLATE = 92, FENCE_X = 262, FENCE_TOP = 286;
-  var canvas = document.getElementById("canvas"), ctx = canvas.getContext("2d");
+  var canvas = document.getElementById("canvas"), ctx = window.CrittersPlay && CrittersPlay.hiDPI ? CrittersPlay.hiDPI(canvas, W, H) : canvas.getContext("2d");
   var overlay = document.getElementById("overlay"), startBtn = document.getElementById("start-btn");
   var g, running = false, last = 0;
   document.getElementById("best").textContent = CrittersPlay.getBest(KEY);
@@ -33,7 +33,7 @@
   }
   function done(result) {
     g.pitches += 1;
-    if (result === "hr") { g.hr += 1; GiveJar.add("wiffle-derby", 10); }
+    if (result === "hr") { g.hr += 1; }
     hud(); g.ball = null; g.wait = 1.1;
     if (g.pitches >= PITCHES) setTimeout(end, 900);
   }
@@ -106,7 +106,8 @@
     var r = CrittersPlay.applyResult({ key: KEY, game: "wiffle-derby", score: g.score, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.hr + " home run" + (g.hr === 1 ? "" : "s") + "!";
-    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Every score helps fill our Giving Jar.";
+    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Tap to swing for another round.";
+    if (window.NameAnimal) NameAnimal.roundEnd(r.earned); /* naming entry + Sophie unlock at the Farm Star */
     startBtn.textContent = "Another round";
     overlay.classList.remove("hidden");
   }

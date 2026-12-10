@@ -1,4 +1,4 @@
-/* Charity Stripe: Swampstead basketball free throws. */
+/* Charity Stripe: free throws on the Swampstead court, in front of the Critterglades. */
 (function () {
   var KEY = "coc-play-charity-stripe-best", GOAL = 600, SHOTS = 10;
   var RIM = { x: 170, y: 128 };
@@ -30,18 +30,17 @@
       if (g.shots >= SHOTS) end();
     },
     drawScene: function (e, st, W, H) {
-      TossEngine.sky(e, W, H, "#9fb7a8", "#c9d8c0");
-      /* swamp: cypress trees, moss, water */
-      e.fillStyle = "#3b5a4a"; for (var i = 0; i < 6; i++) { e.beginPath(); e.moveTo(i * 64 + 10, 200); e.lineTo(i * 64 + 34, 60 + (i % 2) * 24); e.lineTo(i * 64 + 58, 200); e.fill(); }
-      e.fillStyle = "rgba(170,190,160,0.6)"; for (var m = 0; m < 6; m++) e.fillRect(m * 64 + 28, 110 + (m % 3) * 10, 3, 26);
-      e.fillStyle = "#5d7d6b"; e.fillRect(0, 196, W, 16);
-      e.fillStyle = "#7a5a3a"; e.fillRect(0, 210, W, H - 210); /* dirt court */
-      e.fillStyle = "rgba(255,255,255,0.75)"; e.fillRect(W / 2 - 70, H - 80, 140, 4); /* the charity stripe */
-      e.font = "bold 10px 'DM Sans', sans-serif"; e.textAlign = "center"; e.fillText("CHARITY STRIPE", W / 2, H - 86);
+      /* The Swampstead court in front of the Critterglades (shared scene, drawn once and cached) */
+      if (window.SwampScene) SwampScene.draw(e, W, H, st.t, { court: "hoops", horizon: 210, signX: 246, gatorX: 96 });
+      else TossEngine.sky(e, W, H, "#9fb7a8", "#c9d8c0");
+      e.fillStyle = "rgba(246,240,225,0.95)"; e.fillRect(W / 2 - 70, H - 82, 140, 4); /* the charity stripe */
+      e.font = "bold 10px 'DM Sans', sans-serif"; e.textAlign = "center"; e.fillStyle = "#f3dc8a"; e.fillText("CHARITY STRIPE", W / 2, H - 88);
       /* hoop on a post */
-      e.fillStyle = "#6b4b2e"; e.fillRect(RIM.x - 4, RIM.y - 10, 8, 110);
-      e.fillStyle = "#f3eee4"; e.fillRect(RIM.x - 34, RIM.y - 56, 68, 46); e.strokeStyle = "#c0392b"; e.lineWidth = 2; e.strokeRect(RIM.x - 14, RIM.y - 36, 28, 22);
-      e.font = "bold 8px 'DM Sans', sans-serif"; e.fillStyle = "#3b5a4a"; e.fillText("SWAMPSTEAD", RIM.x, RIM.y - 44);
+      e.fillStyle = "#5a3e26"; e.fillRect(RIM.x - 4, RIM.y - 10, 8, 104);
+      e.fillStyle = "#f6f0e1"; e.fillRect(RIM.x - 34, RIM.y - 56, 68, 46);
+      e.strokeStyle = "#c9a227"; e.lineWidth = 2; e.strokeRect(RIM.x - 34, RIM.y - 56, 68, 46);
+      e.strokeStyle = "#1f4d2b"; e.strokeRect(RIM.x - 14, RIM.y - 36, 28, 22);
+      e.font = "bold 8px 'DM Sans', sans-serif"; e.fillStyle = "#1f4d2b"; e.fillText("SWAMPSTEAD", RIM.x, RIM.y - 44);
     },
     drawFront: function (e) {
       e.strokeStyle = "#e0662f"; e.lineWidth = 3; e.beginPath(); e.ellipse(RIM.x, RIM.y, 16, 4, 0, 0, Math.PI * 2); e.stroke();
@@ -55,19 +54,7 @@
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.makes + " for " + SHOTS + " at the stripe";
     document.getElementById("overlay-msg").textContent = "Swipe up from the ball to shoot again.";
-    if (window.NameAnimal) NameAnimal.onEnd(r.earned);
-    /* Sophie unlock: earn the Farm Star (600+) and Sophie, the dog in the Sheehan Homestead logo, joins the jersey picker. */
-    var su = document.getElementById("sophie-unlock");
-    if (su) {
-      su.hidden = true;
-      if (r.earned && window.GoldPlayers && GoldPlayers.unlockSophie) {
-        var first = GoldPlayers.unlockSophie();
-        su.innerHTML = '<img src="../assets/players/sophie.jpg" alt="Sophie" /><span><b>' + (first ? "Sophie unlocked!" : "Sophie is in your jersey picker!") +
-          '</b> Pick Sophie from the row of critters.</span>';
-        su.hidden = false;
-        if (first) { su.classList.remove("pop"); void su.offsetWidth; su.classList.add("pop"); }
-      }
-    }
+    if (window.NameAnimal) NameAnimal.roundEnd(r.earned); /* naming entry + Sophie unlock at the Farm Star */
     startBtn.textContent = "Shoot another 10";
     overlay.classList.remove("hidden");
   }

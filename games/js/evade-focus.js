@@ -7,7 +7,7 @@
   var SPIN_AT = 600; /* Farm Star goal */
   var SESSION = 120;
   var W = 340, H = 440;
-  var canvas = document.getElementById("canvas"), ctx = canvas.getContext("2d");
+  var canvas = document.getElementById("canvas"), ctx = window.CrittersPlay && CrittersPlay.hiDPI ? CrittersPlay.hiDPI(canvas, W, H) : canvas.getContext("2d");
   var overlay = document.getElementById("overlay"), startBtn = document.getElementById("start-btn");
   var scoreEl = document.getElementById("score"), streakEl = document.getElementById("streak");
   var bstreakEl = document.getElementById("bstreak"), bestEl = document.getElementById("best"), goalEl = document.getElementById("goal");
@@ -15,9 +15,9 @@
   bestEl.textContent = CrittersPlay.getBest(KEY);
 
   var PHASES = [
-    { until: 40, goal: "Tap the corn 🌽", decoy: 0, life: 2.2, gap: 0.7 },
-    { until: 80, goal: "Tap the corn 🌽 · skip Elon 🦆", decoy: 0.3, life: 1.9, gap: 0.55 },
-    { until: SESSION, goal: "Corn only. Stay locked in.", decoy: 0.38, life: 1.5, gap: 0.45 }
+    { until: 40, goal: "Can you tap the corn? 🌽", decoy: 0, life: 2.2, gap: 0.7 },
+    { until: 80, goal: "Tap the corn 🌽 · let Elon waddle by", decoy: 0.3, life: 1.9, gap: 0.55 },
+    { until: SESSION, goal: "Corn only. Can you dodge Elon?", decoy: 0.38, life: 1.5, gap: 0.45 }
   ];
   function phaseAt(t) { for (var i = 0; i < PHASES.length; i++) if (t < PHASES[i].until) return PHASES[i]; return PHASES[PHASES.length - 1]; }
 
@@ -33,11 +33,11 @@
   function good(msg) {
     st.streak += 1; st.best = Math.max(st.best, st.streak);
     streakEl.textContent = st.streak; bstreakEl.textContent = st.best;
-    if (st.streak && st.streak % 10 === 0) st.fx.push({ text: st.streak + " in a row!", x: W / 2, y: 60, t: 1.4, big: true });
+    if (st.streak && st.streak % 10 === 0) st.fx.push({ text: "Nice moves! " + st.streak + " in a row!", x: W / 2, y: 60, t: 1.4, big: true });
   }
   function slip(msg) {
     st.slips += 1;
-    if (st.streak >= 3) st.fx.push({ text: "Reset. Breathe. Next one.", x: W / 2, y: 60, t: 1.4 });
+    if (st.streak >= 3) st.fx.push({ text: "Try again? More corn is coming!", x: W / 2, y: 60, t: 1.4 });
     st.streak = 0; streakEl.textContent = "0";
   }
   function resolve(tapped) {
@@ -46,7 +46,7 @@
       if (tapped) { var pts = 10 + Math.min(st.streak, 10) * 2; st.score += pts; st.hits += 1; good(); st.fx.push({ text: "+" + pts, x: it.x, y: it.y, t: 0.7 }); }
       else slip();
     } else {
-      if (tapped) { slip(); st.fx.push({ text: "That's Elon!", x: it.x, y: it.y, t: 0.9 }); }
+      if (tapped) { slip(); st.fx.push({ text: "Oops, that's Elon!", x: it.x, y: it.y, t: 0.9 }); }
       else { good(); st.score += 5; }
     }
     scoreEl.textContent = st.score;
@@ -57,17 +57,17 @@
     var prior = CrittersPlay.getBest(KEY);
     var r = CrittersPlay.applyResult({ key: KEY, game: "evade-elon", score: st.score, prior: prior, spinAt: SPIN_AT });
     bestEl.textContent = r.best;
-    document.getElementById("overlay-title").textContent = "Focus round done";
-    document.getElementById("overlay-msg").textContent = "Score " + st.score + ". Best focus streak " + st.best + ". Corn caught " + st.hits + ".";
-    startBtn.textContent = "Another 2 minutes";
+    document.getElementById("overlay-title").textContent = "Nice moves!";
+    document.getElementById("overlay-msg").textContent = "Score " + st.score + ". Best focus streak " + st.best + ". Corn caught " + st.hits + ". Elon wagged his tail at you on the way out.";
+    startBtn.textContent = "Try again?";
     overlay.classList.remove("hidden");
-    goalEl.textContent = "Nice focus.";
+    goalEl.textContent = "Great dodging!";
   }
   function update(dt) {
     st.t += dt;
     if (st.t >= SESSION) { finish(); return; }
     var ph = phaseAt(st.t);
-    if (ph.goal !== st.phaseGoal) { st.phaseGoal = ph.goal; goalEl.textContent = ph.goal; if (st.t > 1) st.fx.push({ text: "New goal", x: W / 2, y: 60, t: 1.2 }); }
+    if (ph.goal !== st.phaseGoal) { st.phaseGoal = ph.goal; goalEl.textContent = ph.goal; if (st.t > 1) st.fx.push({ text: "New challenge!", x: W / 2, y: 60, t: 1.2 }); }
     if (st.item) { st.item.age += dt; if (st.item.age >= st.item.life) resolve(false); }
     else { st.wait -= dt; if (st.wait <= 0) spawn(); }
     st.fx.forEach(function (f) { f.t -= dt; f.y -= dt * 14; });
@@ -87,8 +87,16 @@
       e.strokeStyle = "rgba(232,212,140," + (0.25 + 0.5 * k) + ")"; e.lineWidth = 3;
       e.beginPath(); e.arc(it.x, it.y, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); e.stroke();
       var pop = Math.min(1, it.age * 6);
-      e.font = (40 * (0.6 + 0.4 * pop)) + "px serif"; e.textAlign = "center"; e.textBaseline = "middle";
-      e.fillText(it.kind === "corn" ? "🌽" : "🦆", it.x, it.y);
+      if (it.kind === "elon" && window.GoldPlayers && GoldPlayers.drawArt) {
+        /* Elon, drawn to match the real bird (dark Muscovy, red caruncles), in a round badge */
+        var er = 25 * (0.6 + 0.4 * pop);
+        e.save(); e.beginPath(); e.arc(it.x, it.y, er, 0, Math.PI * 2); e.clip();
+        GoldPlayers.drawArt("muscovy", e, it.x, it.y, er); e.restore();
+        e.strokeStyle = "rgba(246,240,225,0.85)"; e.lineWidth = 2; e.beginPath(); e.arc(it.x, it.y, er, 0, Math.PI * 2); e.stroke();
+      } else {
+        e.font = (40 * (0.6 + 0.4 * pop)) + "px serif"; e.textAlign = "center"; e.textBaseline = "middle";
+        e.fillText(it.kind === "corn" ? "🌽" : "🦆", it.x, it.y);
+      }
     }
     if (st) st.fx.forEach(function (f) {
       e.globalAlpha = Math.min(1, f.t); e.fillStyle = "#e8d48c"; e.font = (f.big ? "600 20px Fraunces, Georgia, serif" : "bold 14px 'DM Sans', sans-serif");

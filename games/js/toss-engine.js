@@ -4,7 +4,7 @@
 (function (global) {
   function TossEngine(opt) {
     var W = 340, H = 440;
-    var canvas = document.getElementById("canvas"), ctx = canvas.getContext("2d");
+    var canvas = document.getElementById("canvas"), ctx = global.CrittersPlay && CrittersPlay.hiDPI ? CrittersPlay.hiDPI(canvas, W, H) : canvas.getContext("2d");
     var S = { x: W / 2, y: H - 52 };
     var st = { ball: null, drag: null, msg: null, t: 0, ready: false };
     var last = 0;

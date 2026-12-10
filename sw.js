@@ -2,18 +2,18 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v11";
+var VERSION = "gold-v12";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
   "./",
-  "css/styles.css?v=11",
+  "css/styles.css?v=12",
   "css/fonts.css?v=1",
   "fonts/dmsans-normal-latin.woff2",
   "fonts/dmsans-italic-latin.woff2",
   "fonts/fraunces-normal-latin.woff2",
   "fonts/fraunces-italic-latin.woff2",
-  "js/gold-config.js?v=12",
+  "js/gold-config.js?v=13",
   "manifest.webmanifest",
   "assets/pyrenees-logo.png",
   "assets/gold-card.jpg",
@@ -30,19 +30,23 @@ var SHELL_URLS = [
   "games/charity-stripe.html",
   "games/pigskin-toss.html",
   "games/wiffle-derby.html",
-  "games/css/play.css?v=g7",
-  "games/js/gold-play.js?v=4",
-  "games/js/players.js?v=7",
+  "games/penalty-kicks.html",
+  "games/swamp-golf.html",
+  "games/css/play.css?v=g8",
+  "games/js/gold-play.js?v=5",
+  "games/js/players.js?v=8",
   "games/js/homestead-defender.js?v=3",
-  "games/js/barn-calm.js?v=1",
+  "games/js/barn-calm.js?v=2",
   "games/js/calm-audio.js?v=calm1",
-  "games/js/evade-focus.js?v=1",
-  "games/js/give-jar.js?v=4",
-  "games/js/toss-engine.js?v=4",
-  "games/js/charity-stripe.js?v=5",
-  "games/js/name-animal.js?v=1",
-  "games/js/pigskin-toss.js?v=1",
-  "games/js/wiffle-derby.js?v=2",
+  "games/js/evade-focus.js?v=2",
+  "games/js/toss-engine.js?v=5",
+  "games/js/swamp-scene.js?v=1",
+  "games/js/penalty-kicks.js?v=1",
+  "games/js/swamp-golf.js?v=1",
+  "games/js/charity-stripe.js?v=6",
+  "games/js/name-animal.js?v=2",
+  "games/js/pigskin-toss.js?v=2",
+  "games/js/wiffle-derby.js?v=3",
   "games/js/critter-match.js?v=3",
   "games/assets/betty.png",
   "games/assets/gus.png",
@@ -54,10 +58,11 @@ var SHELL_URLS = [
   "assets/players/goat.jpg",
   "assets/players/bunny-white.jpg",
   "assets/players/rooster.jpg",
+  "assets/players/goat-black.jpg",
   "assets/sponsors/wild-oak-explorers.jpg",
   "assets/sponsors/callahan-pro-heating-air.png",
   "assets/sponsors/krackers-boiled-peanuts.jpg",
-  "assets/brand/sheehan-homestead-emblem.png",
+  "assets/brand/sheehan-homestead-emblem.png?v=2",
   "assets/brand/stem-on-call-badge.png"
 ];
 var SCOPE = self.registration.scope; /* https://.../gold/ */

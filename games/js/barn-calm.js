@@ -8,7 +8,7 @@
   var IN = 4, OUT = 6, CYCLE = IN + OUT;
   var BREATHS_TO_FULL = 8;
   var W = 340, H = 440;
-  var canvas = document.getElementById("canvas"), ctx = canvas.getContext("2d");
+  var canvas = document.getElementById("canvas"), ctx = window.CrittersPlay && CrittersPlay.hiDPI ? CrittersPlay.hiDPI(canvas, W, H) : canvas.getContext("2d");
   var overlay = document.getElementById("overlay"), startBtn = document.getElementById("start-btn");
   var fill = document.getElementById("calm-fill"), label = document.getElementById("calm-label");
   var musicBtn = document.getElementById("music-btn");
@@ -23,15 +23,15 @@
   function setCalm(v) {
     st.calm = Math.min(1, v);
     fill.style.width = Math.round(st.calm * 100) + "%";
-    label.textContent = st.calm >= 1 ? "Calm meter full. Keep going as long as you like." : "Calm meter";
+    label.textContent = st.calm >= 1 ? "Calm meter is full. You're welcome to stay as long as you like." : "Calm meter";
     if (st.calm >= 1 && !st.done) {
       st.done = true;
       CrittersPlay.applyResult({ key: KEY, game: "barn-cat", score: GOAL, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
-      document.getElementById("win-line").textContent = "You're as calm as a sleepy barn cat.";
+      document.getElementById("win-line").textContent = "You're as cozy as a sleepy barn cat.";
       overlay.classList.remove("hidden");
-      document.getElementById("overlay-title").textContent = "So calm. So cozy.";
-      document.getElementById("overlay-msg").textContent = "Socks is purring and so are you. Stay as long as you like.";
-      startBtn.textContent = "Keep breathing";
+      document.getElementById("overlay-title").textContent = "Nice and easy.";
+      document.getElementById("overlay-msg").textContent = "Socks is purring away. Stay and breathe a little longer if you'd like.";
+      startBtn.textContent = "Keep breathing with Socks";
       running = false;
     }
   }
@@ -114,9 +114,9 @@
     e.strokeStyle = "rgba(220,230,245,0.55)"; e.lineWidth = 2; e.stroke();
     e.fillStyle = "#eef0f6"; e.textAlign = "center"; e.textBaseline = "middle";
     e.font = "600 20px Fraunces, Georgia, serif";
-    e.fillText(running || st.t > 0 ? (ph.inhale ? "Breathe in" : "Breathe out") : "Ready", cx, cy - 8);
+    e.fillText(running || st.t > 0 ? (ph.inhale ? "Slow breath in" : "And slowly out") : "Ready when you are", cx, cy - 8);
     e.font = "15px 'DM Sans', sans-serif"; e.fillStyle = "rgba(238,240,246,0.75)";
-    if (running) e.fillText(ph.inhale ? (holding ? "hold… " : "press & hold · ") + ph.left : (holding ? "let go · " : "") + ph.left, cx, cy + 16);
+    if (running) e.fillText(ph.inhale ? (holding ? "nice and easy · " : "hold when you're ready · ") + ph.left : (holding ? "you can let go · " : "nice and easy · ") + ph.left, cx, cy + 16);
     /* fireflies */
     st.flies.forEach(function (f, k) {
       var a = 0.45 + 0.4 * Math.sin(t * 1.5 + k);

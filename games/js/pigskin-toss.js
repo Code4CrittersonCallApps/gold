@@ -1,4 +1,4 @@
-/* Pigskin Toss: through a tire, then a poultry net, then between two geese. Play to give. */
+/* Pigskin Toss (football): through a tire, then a poultry net, then between two geese. */
 (function () {
   var KEY = "coc-play-pigskin-toss-best", GOAL = 600, THROWS = 12;
   var LEVELS = [
@@ -31,7 +31,7 @@
     onResult: function (r) {
       g.throws += 1;
       if (r.hit) {
-        g.hits += 1; g.levelHits += 1; g.score += LEVELS[g.level].pts; GiveJar.add("pigskin-toss", 10);
+        g.hits += 1; g.levelHits += 1; g.score += LEVELS[g.level].pts;
         if (g.levelHits >= LEVELS[g.level].hitsToNext && g.level < LEVELS.length - 1) { g.level += 1; g.levelHits = 0; T.state.msg = { text: "Next: " + LEVELS[g.level].name, t: 1.4, good: true }; }
       }
       hud();
@@ -65,7 +65,8 @@
     var r = CrittersPlay.applyResult({ key: KEY, game: "pigskin-toss", score: g.score, prior: CrittersPlay.getBest(KEY), spinAt: GOAL });
     document.getElementById("best").textContent = r.best;
     document.getElementById("overlay-title").textContent = g.hits + " hits · reached the " + LEVELS[g.level].name.toLowerCase();
-    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Every score helps fill our Giving Jar.";
+    document.getElementById("overlay-msg").textContent = "Score " + g.score + ". Swipe up to toss another round.";
+    if (window.NameAnimal) NameAnimal.roundEnd(r.earned); /* naming entry + Sophie unlock at the Farm Star */
     startBtn.textContent = "Toss again";
     overlay.classList.remove("hidden");
   }
