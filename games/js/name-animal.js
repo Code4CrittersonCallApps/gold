@@ -161,8 +161,8 @@
     su.hidden = true;
     if (earned && global.GoldPlayers && GoldPlayers.unlockSophie) {
       var first = GoldPlayers.unlockSophie();
-      su.innerHTML = '<img src="../assets/players/sophie.jpg" alt="Sophie" /><span><b>' + (first ? "Sophie unlocked!" : "Sophie is in your jersey picker!") +
-        "</b> Pick Sophie from the row of critters.</span>";
+      su.innerHTML = '<span class="halo-wrap"><img src="../assets/players/sophie.jpg" alt="Sophie" /></span><span><b>' + (first ? "Sophie unlocked!" : "Sophie is in your jersey picker!") +
+        "</b> Our Guardian Angel is in the row of critters.</span>";
       su.hidden = false;
       if (first) { su.classList.remove("pop"); void su.offsetWidth; su.classList.add("pop"); }
     }

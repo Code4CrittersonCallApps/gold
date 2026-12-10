@@ -342,7 +342,7 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v14", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v15", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
@@ -352,7 +352,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (r) { r.update(); }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=14"></script>
+<script src="js/gold-config.js?v=15"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -837,7 +837,7 @@ if ("serviceWorker" in navigator) {
     { e: "🐔", t: "Chickens", title: "About ~10 zoo chickens", body: "About ~10 petting-zoo chickens travel with Critters on Call and Ann-Marie's STEM framing." },
     { e: "🐔", t: "Chickens", title: "Silkies are fluffy", body: "Silkies are famous for fluffy feathers that feel like soft fur — kids love gentle pets." },
     { e: "🐕", t: "Pyrenees", title: "Lead guardian", body: "A Lead Guardian Great Pyrenees watches the red barn under the live oak — soft with kids, serious about the herd." },
-    { e: "🐕", t: "Pyrenees", title: "Guardian trio", body: "A trio of Great Pyrenees guards the homestead. In Homestead Defender, kids start with Betty and unlock Gus and Sophie as scores climb." },
+    { e: "🐕", t: "Pyrenees", title: "Guardian trio", body: "Gus and Betty are our Guardian Dogs, and Sophie is our Guardian Angel (look for her halo). In Homestead Defender, kids start with Betty and unlock Gus and Sophie as scores climb." },
     { e: "🐕", t: "Pyrenees", title: "Livestock guardians", body: "Great Pyrenees were bred to guard flocks. Soft with kids, serious about the herd — that's the homestead vibe." },
     { e: "🐷", t: "Pig", title: "Look, don't touch", body: "Our pig is a farm-only cutie pie. Guests can toss him an egg or a bit of food with a helper's OK, but only Michael gets to pet him." },
     { e: "🪿", t: "Geese", title: "Honk means hello (or back up)", body: "Geese are the farm's loud alarm system. They're handled by our helpers only, so watch, wave, and give them space." },

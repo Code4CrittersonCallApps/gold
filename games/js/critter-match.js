@@ -6,9 +6,9 @@
      Eight cold matches are 800; 1000 needs a real streak. */
   var SPIN_AT = 1000;
   var ROSTER = [
-    { id: "sophie", emoji: "🐕", name: "Sophie", breed: "Great Pyrenees", description: "Livestock guardian dog. Big, gentle, fluffy white guardian of the herd.", image: "../assets/players/sophie.jpg" },
-    { id: "gus", emoji: "🐕", name: "Gus", breed: "Pyrenees mix", description: "Black-and-tan guardian. Night scout — faster on his feet than he looks.", image: "../assets/players/gus.jpg" },
-    { id: "betty", emoji: "🐕", name: "Betty", breed: "Great Pyrenees", description: "Classic cream Pyrenees. Barn queen with a bark that fills the pasture.", image: "../assets/players/betty.jpg" },
+    { id: "sophie", emoji: "🐕", name: "Sophie", breed: "Great Pyrenees · Guardian Angel", halo: true, description: "Classic cream Pyrenees, our logo dog. Barn queen with a bark that fills the pasture.", image: "../assets/players/sophie.jpg" },
+    { id: "gus", emoji: "🐕", name: "Gus", breed: "Pyrenees mix · Guardian Dog", description: "Black-and-tan guardian. Night scout — faster on his feet than he looks.", image: "../assets/players/gus.jpg" },
+    { id: "betty", emoji: "🐕", name: "Betty", breed: "Great Pyrenees · Guardian Dog", description: "Livestock guardian dog. Big, gentle, fluffy white guardian of the herd.", image: "../assets/players/betty.jpg" },
     { id: "tuxedo-cat", emoji: "🐈‍⬛", name: "Barn cat", breed: "Tuxedo", description: "Black-and-white tuxedo barn cat. Mouser by night, celebrity by day." },
     { id: "pekin", emoji: "🦆", name: "Pekin duck", breed: "Pekin", description: "Classic white farm duck. Soft quack, waddle walk, loves a splash." },
     { id: "toulouse", emoji: "🪿", name: "Toulouse goose", breed: "Toulouse", description: "Big gray French goose. Heavyweight of the pond — honks with authority." },
@@ -77,7 +77,8 @@
   function avatarHTML(c, size) {
     var cls = size === "lg" ? "cm-avatar lg" : "cm-avatar";
     if (c.image) {
-      return '<img class="' + cls + '" src="' + c.image + '" alt="' + c.name + '" width="56" height="56" loading="lazy" />';
+      var im = '<img class="' + cls + '" src="' + c.image + '" alt="' + c.name + '" width="56" height="56" loading="lazy" />';
+      return c.halo ? '<span class="halo-wrap">' + im + "</span>" : im;
     }
     return '<span class="' + cls + ' emoji" aria-hidden="true">' + c.emoji + "</span>";
   }

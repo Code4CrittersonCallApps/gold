@@ -31,10 +31,10 @@ window.GOLD_GAMES = [
   },
   {
     id: "evade-elon",
-    title: "Evade Elon: Focus",
-    problem: "Focus game",
-    solves: "For the kid who needs to lock in and focus",
-    note: "Can you dodge Elon? Tap the corn and let Elon the Muscovy waddle by. About 2 minutes. 600 for a Farm Star.",
+    title: "Evade Elon",
+    problem: "Feed the farm",
+    solves: "For the kid who loves animals and a gentle chase",
+    note: "Feed the hungry critters without Elon the Muscovy catching you. Walk to a critter, share a treat, keep moving. About 2 minutes. 600 for a Farm Star.",
     href: "evade-elon.html",
     thumb: "games/assets/elon-muscovy.png", /* drawn Muscovy Elon (v13) */
     tone: "focus",

@@ -8,7 +8,7 @@
 <title>Barncat Calm · Gold</title>
 <link rel="icon" type="image/png" href="../assets/brand/sheehan-homestead-emblem.png?v=2" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g9" />
+<link rel="stylesheet" href="css/play.css?v=g15" />
 </head>
 <body data-no-player-card>
 <div class="app">
@@ -54,13 +54,13 @@
   </main>
 </div>
 <script src="js/gold-play.js?v=5"></script>
-<script src="js/friends-config.js?v=3"></script>
-<script src="js/players.js?v=13"></script>
+<script src="js/friends-config.js?v=4"></script>
+<script src="js/players.js?v=15"></script>
 <script src="js/calm-audio.js?v=calm1"></script>
 <script src="js/barn-calm.js?v=3"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v14", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v15", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;

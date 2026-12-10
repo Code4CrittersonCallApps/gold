@@ -26,9 +26,9 @@
     { emoji: "🦆", label: "Pekin", ox: -8, oy: 4 }
   ];
   var GUARDS = [
-    { id: "betty", name: "Betty", role: "Biggest bark", img: "assets/betty.png", unlockAt: 0, speed: 145, bark: 100, blurb: "Snowy white with cream ears. The smaller Pyr with the biggest bark reach." },
-    { id: "gus", name: "Gus", role: "Faster on his feet", img: "assets/gus.png", unlockAt: 250, speed: 190, bark: 76, blurb: "The big masked guy: black mask, tan brows, white blaze. Quickest paws." },
-    { id: "sophie", name: "Sophie", role: "Balanced watch", img: "assets/sophie.png", unlockAt: 500, speed: 160, bark: 84, blurb: "Our logo dog. Snow white, all smiles, steady on watch." }
+    { id: "betty", name: "Betty", kind: "Guardian Dog", role: "Biggest bark", img: "assets/betty.png", unlockAt: 0, speed: 145, bark: 100, blurb: "Bright white with biscuit ears. The smaller Pyr with the biggest bark reach." },
+    { id: "gus", name: "Gus", kind: "Guardian Dog", role: "Faster on his feet", img: "assets/gus.png", unlockAt: 250, speed: 190, bark: 76, blurb: "The big masked guy: black mask, tan brows, white blaze. Quickest paws." },
+    { id: "sophie", name: "Sophie", kind: "Guardian Angel", halo: true, role: "Balanced watch", img: "assets/sophie.png", unlockAt: 500, speed: 160, bark: 84, blurb: "Our Guardian Angel and logo dog. Creamy ivory, a little halo, all smiles, steady on watch." }
   ];
 
   var canvas = document.getElementById("canvas");
@@ -117,10 +117,11 @@
       btn.className = "guard-card" + (selectedId === g.id ? " selected" : "") + (open ? "" : " locked");
       btn.disabled = !open;
       btn.innerHTML =
-        '<div class="guard-thumb-wrap">' +
+        '<div class="guard-thumb-wrap' + (g.halo ? ' has-halo' : '') + '">' +
         '<img src="' + g.img + '" alt="' + g.name + '" class="guard-thumb" width="56" height="56" />' +
         "</div>" +
         '<p class="guard-name">' + g.name + "</p>" +
+        '<p class="guard-kind' + (g.halo ? ' is-angel' : '') + '">' + g.kind + "</p>" +
         '<p class="guard-role">' + (open ? g.role : "🔒 Score " + g.unlockAt) + "</p>";
       btn.addEventListener("click", function () {
         if (!open) return;
@@ -492,14 +493,15 @@
   function nightK(o) { return Math.min(1, ((o.wave - 1) * 24 + o.waveAcc) / 48); }
 
   /* Coats matched to the real dogs (see exports/gold-games-v2/pyr-refs.png):
-     Betty: white Pyr with cream/biscuit ear tips, the smaller one (~75-80 lb).
+     Betty: bright white Pyr with cream/biscuit ear tips, the smaller one (~75-80 lb).
      Gus: the big masked tricolor (~100 lb): black head, ears and saddle, tan brows and cheeks,
           white blaze down the face, white chest, legs and tail tip.
-     Sophie: the logo dog: pure snow white, black nose, happy pink tongue. */
+     Sophie: the logo dog: soft cream-ivory with pink ears, black nose, happy pink tongue.
+     v15: Sophie is our Guardian Angel (a soft halo over her head). Betty and Gus are Guardian Dogs. */
   var COATS = {
-    betty: { scale: 0.9, fur: "#fbf8f1", shade: "#e9e1d0", ear: "#e2c08f", earTip: "#d2a46a", tongue: false },
+    betty: { scale: 0.9, fur: "#ffffff", shade: "#ebe7de", ear: "#e2c08f", earTip: "#d2a46a", tongue: false },
     gus: { scale: 1.12, fur: "#f6f3ec", shade: "#dcd3c2", ear: "#1d1a18", black: "#1d1a18", tan: "#b9844b", tongue: true },
-    sophie: { scale: 1.0, fur: "#ffffff", shade: "#ece9e2", ear: "#f0e4cf", earTip: "#e6d3b3", tongue: true }
+    sophie: { scale: 1.0, fur: "#f6ecd7", shade: "#e7dcc1", ear: "#efd9bf", earTip: "#e8c9b0", tongue: true, halo: true }
   };
 
   /* A big fluffy Great Pyrenees, drawn in code. Head tilts when idle, tail wags. */
@@ -564,6 +566,13 @@
     if (c.tan) { e.fillStyle = c.tan; e.beginPath(); e.arc(4.5, -7.2, 1.8, 0, Math.PI * 2); e.fill(); } /* Gus's tan eyebrow dot */
     e.beginPath(); e.arc(11, 6, 3.2, 0.2, Math.PI - 0.6); e.strokeStyle = "#1b1714"; e.lineWidth = 1.2; e.stroke();
     if (o.barkPulse > 0 || happy || c.tongue) { e.beginPath(); e.ellipse(11, 9.5, 2, 3, 0, 0, Math.PI * 2); e.fillStyle = "#e88a9a"; e.fill(); }
+    if (c.halo) { /* Sophie's halo: a soft gold ring floating over her head */
+      var hb = Math.sin(t * 2.4) * 0.8;
+      e.save(); e.lineCap = "round"; e.shadowColor = "rgba(255,230,130,0.9)"; e.shadowBlur = 6;
+      e.strokeStyle = "#f1d572"; e.lineWidth = 2.4; e.beginPath(); e.ellipse(1, -19 + hb, 10, 3, -0.05, 0, Math.PI * 2); e.stroke();
+      e.shadowBlur = 0; e.strokeStyle = "rgba(255,250,222,0.95)"; e.lineWidth = 0.8; e.beginPath(); e.ellipse(1, -19.4 + hb, 10, 3, -0.05, 0, Math.PI * 2); e.stroke();
+      e.restore();
+    }
     e.restore();
     e.restore();
     if (o.idle > 1.6 && !o.praise) {

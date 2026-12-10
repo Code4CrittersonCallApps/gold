@@ -1240,3 +1240,32 @@ canvas.elon-mascot { display: block; width: 7rem; height: 7rem; margin: 0 auto 0
 .fp-btn b { font-size: 0.8rem; }
 .fp-btn span { font-size: 0.66rem; color: var(--muted); }
 .fp-btn.on { border-color: #c9a227; background: rgba(201,162,39,0.22); box-shadow: 0 0 0 2px rgba(201,162,39,0.35); }
+
+/* ---- v15 ---- */
+/* Sophie, Guardian Angel: a soft halo over her head wherever her photo shows */
+.halo-wrap, .guard-thumb-wrap.has-halo { position: relative; display: inline-block; line-height: 0; }
+.guard-thumb-wrap.has-halo { display: block; }
+.halo-wrap::before, .guard-thumb-wrap.has-halo::before, .pc-mini.has-halo::before {
+  content: ""; position: absolute; left: 50%; top: -9%; width: 62%; height: 17%; transform: translateX(-50%) rotate(-2deg); z-index: 2; pointer-events: none;
+  border: 2px solid #f1d572; border-radius: 50%; box-shadow: 0 0 7px 1px rgba(255,230,130,0.85), inset 0 0 3px rgba(255,250,222,0.9);
+}
+.pc-mini { position: relative; }
+.pc-mini.has-halo::before { top: 0.06rem; width: 1.6rem; height: 0.5rem; border-width: 2px; }
+.sophie-unlock .halo-wrap { flex: 0 0 auto; margin-top: 0.2rem; }
+.sophie-unlock .halo-wrap img { display: block; }
+.pc-role-angel { color: #f3dc8a; font-weight: 600; }
+.pc-breed { color: rgba(246,240,225,0.6); font-weight: 400; }
+.pc-role { margin-bottom: 0.45rem; }
+.pc-fact { margin: 0.55rem 0 0; padding: 0.5rem 0.75rem; border-radius: 0.75rem; background: rgba(6,20,11,0.55); border: 1px solid rgba(201,162,39,0.4); font-size: 0.8rem; line-height: 1.4; color: #f6f0e1; }
+.pc-fact b { color: #f3dc8a; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; margin-right: 0.35rem; display: inline-block; }
+.guard-kind { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.03em; color: var(--muted); margin: 0; line-height: 1.2; }
+.guard-kind.is-angel { color: #b8921c; }
+/* partner tiers */
+.sr-tier + .sr-tier { margin-top: 0.85rem; padding-top: 0.7rem; border-top: 1px solid rgba(201,162,39,0.25); }
+.sr-grid.sr-cols-3 { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.sr-cols-3 .sr-tile { min-height: 4.8rem; padding: 0.45rem 0.25rem; }
+.sr-cols-3 .sr-tile .sb-logo { height: 2.1rem; max-width: 4.6rem; }
+.sr-cols-3 .sr-tile .sb-name { font-size: 0.62rem; }
+.sr-tier-posse .sr-tile .sb-plate { align-items: center; }
+/* Evade Elon: Feed the Farm */
+.hud-hearts { color: #ee8f9a; letter-spacing: 0.08em; }

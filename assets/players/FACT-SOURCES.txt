@@ -1,0 +1,39 @@
+"Did you know?" lines on the Gold picker card (games/js/players.js, FACTS). Checked Dec 9, 2026. Each line sticks to a claim a breed club, university, zoo or agriculture office states.
+
+Gus (livestock guardian dog): "Livestock guardian dogs are bred to live with their herd and keep watch over it."
+  Ontario Ministry of Agriculture (OMAFRA) factsheets "Livestock Guardian Dogs": LGDs are "purpose-bred for living with the flocks they guard".
+  https://www.ontario.ca/document/livestock-guardian-dogs
+
+Betty (Great Pyrenees): "Great Pyrenees have double dewclaws: small extra toes on each back leg."
+  AKC Official Standard of the Great Pyrenees: "Double dewclaws are located on each rear leg."
+  https://images.akc.org/pdf/breeds/standards/GreatPyrenees.pdf
+
+Sophie (Great Pyrenees): "Great Pyrenees have guarded flocks in the Pyrenees mountains for centuries."
+  AKC, "Great Pyrenees History": https://www.akc.org/expert-advice/dog-breeds/great-pyrenees-history/
+  Great Pyrenees Club of America, history: https://greatpyrenees.club/history-of-the-great-pyrenees/
+
+Goat: "Goats have rectangular pupils that give them a very wide view of the pasture."
+  Banks et al., Science Advances 2015, "Why do animal eyes have pupils of different shapes?" https://www.science.org/doi/10.1126/sciadv.1500391
+  Berkeley News, Aug 7 2015: https://news.berkeley.edu/2015/08/07/pupil-shape-and-ecological-niche/ (horizontal pupils give a much wider field of view in grazing prey)
+
+Clover (Nigerian Dwarf goat): "Nigerian Dwarf goats are miniature dairy goats that came from West Africa."
+  Oregon Zoo: "a miniature goat from West Africa ... domesticated as a dairy goat". https://www.oregonzoo.org/animals/nigerian-dwarf-goat
+  American Nigerian Dwarf Dairy Association: https://www.andda.org/breed-information
+
+Bunny (rabbit): "A rabbit's front teeth never stop growing, so chewing hay keeps them just the right size."
+  MSD Veterinary Manual, Dental Care of Rabbits: all of a rabbit's teeth grow continuously; plenty of hay helps wear them down. https://www.msdvetmanual.com/all-other-pets/rabbits/dental-care-of-rabbits
+  House Rabbit Society, Diet (unlimited hay): https://houserabbit.org/diet
+
+Spicy (Serama): "The Serama is the smallest chicken breed in the world. It comes from Malaysia."
+  Guinness World Records (smallest chicken breed): https://www.guinnessworldrecords.com/world-records/smallest-chicken-breed
+  Poultry Club of Great Britain, Serama breed notes.
+
+Elon (Muscovy duck): "Muscovy ducks come from Central and South America, and wild ones nest in holes in trees."
+  Animal Diversity Web (U. Michigan), Cairina moschata: native to Central and South America; nests in tree cavities / hollow trees. https://animaldiversity.org/accounts/Cairina_moschata/
+  Cornell Lab, All About Birds, Muscovy Duck.
+
+Peanut: "Peanuts are legumes, not true nuts. The flowers bloom above ground, then the peanuts grow underground."
+  Georgia Peanut Commission, "Is a peanut really a nut?": https://gapeanuts.com/is-a-peanut-really-a-nut/
+  UGA Peanut Production Guide / NPS Jimmy Carter NHP, "The Mighty Peanut": https://www.nps.gov/jica/planyourvisit/the-mighty-peanut.htm
+
+Not used: no cat fact (the barn cat is not in the picker). Nothing about Sophie's life beyond the Guardian Angel label (kid-friendly, no sad language).

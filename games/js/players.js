@@ -11,40 +11,62 @@
   var STORE = "gold-player-v1";
   var PHOTO_DIR = "../assets/players/", LOGO_DIR = "../assets/sponsors/", BRAND_DIR = "../assets/brand/";
 
-  /* ---------- Local GOATs (config: games/js/friends-config.js) ---------- */
+  /* ---------- Partners in three tiers (config: games/js/friends-config.js) ---------- */
   function pageGameEarly() { var m = location.pathname.match(/\/([a-z-]+)\.html/); return m ? m[1] : ""; }
-  var FF = global.FRIENDS_OF_THE_FARM || { partners: {}, critterPartners: {}, featuredByGame: {}, featuredDefault: null, rotateOthers: false, localGoat: [] };
-  var HEADING = FF.heading || "Local GOATs";
+  var FF = global.FRIENDS_OF_THE_FARM || { tiers: [], gameGroups: {}, partners: {}, featuredByGame: {}, featuredDefault: null, rotateOthers: false, localGoat: [] };
+  var TIERS = FF.tiers && FF.tiers.length ? FF.tiers : [{ id: "goat", heading: "Local GOATs" }];
+  var TIER_HEADING = {}; TIERS.forEach(function (t) { TIER_HEADING[t.id] = t.heading; });
   var LOGOS = FF.partners;
-  function partnerSrc(lg) { return lg && lg.src ? (lg.dir === "brand" ? BRAND_DIR : LOGO_DIR) + lg.src : null; }
-  /* partner id -> critter id, and critter id -> partner id (one each) */
-  var PARTNER_OF_CRITTER = {}, CRITTER_OF_PARTNER = {};
-  Object.keys(FF.critterPartners || {}).forEach(function (cid) { var pid = FF.critterPartners[cid]; PARTNER_OF_CRITTER[cid] = pid; CRITTER_OF_PARTNER[pid] = cid; });
+  Object.keys(LOGOS).forEach(function (k) { LOGOS[k].id = k; });
   var PAGE_GAME = pageGameEarly();
-  var SPORTS = ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"];
-  var IS_SPORT = SPORTS.indexOf(PAGE_GAME) >= 0;
+  function partnerSrc(lg) { return lg && lg.src ? (lg.dir === "brand" ? BRAND_DIR : LOGO_DIR) + lg.src : null; }
+  /* a partner shows in this game when its games list has "*", this game's id, or a group (such as "sports") that includes it */
+  function partnerHere(pid) {
+    var lg = LOGOS[pid]; if (!lg) return false;
+    var list = lg.games || ["*"];
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i];
+      if (g === "*" || g === PAGE_GAME) return true;
+      var grp = (FF.gameGroups || {})[g];
+      if (grp && grp.indexOf(PAGE_GAME) >= 0) return true;
+    }
+    return false;
+  }
+  function tierHeading(pid) { var lg = LOGOS[pid]; return (lg && TIER_HEADING[lg.tier]) || ""; }
+  /* partner id <-> critter ids, only for partners that are active in this game */
+  var PARTNER_OF_CRITTER = {}, CRITTERS_OF_PARTNER = {};
+  Object.keys(LOGOS).forEach(function (pid) {
+    if (!partnerHere(pid)) return;
+    (LOGOS[pid].critters || []).forEach(function (cid) { PARTNER_OF_CRITTER[cid] = pid; (CRITTERS_OF_PARTNER[pid] = CRITTERS_OF_PARTNER[pid] || []).push(cid); });
+  });
   function featuredId() {
     var f = (FF.featuredByGame || {})[PAGE_GAME] || FF.featuredDefault;
     return f && LOGOS[f] ? f : null;
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  /* Row order: featured partner first, then the other outside partners (optionally shuffled).
-     Our own Critters on Call only shows when it is the featured partner. */
-  function rowPartners() {
+  /* Row: one block per tier, in tier order. A tier with no partners in this game (Co-Sponsors for now) is left out,
+     heading and all. Within a tier the featured partner comes first. */
+  function tierPartners(tid) {
     var feat = featuredId();
-    var rest = Object.keys(LOGOS).filter(function (k) { return k !== feat && !LOGOS[k].ours; });
-    if (FF.rotateOthers) rest = shuffle(rest);
-    return (feat ? [feat] : []).concat(rest);
+    var ids = Object.keys(LOGOS).filter(function (k) { return LOGOS[k].tier === tid && partnerHere(k); });
+    if (tid === "goat" && FF.rotateOthers) ids = shuffle(ids);
+    if (feat && ids.indexOf(feat) > 0) { ids.splice(ids.indexOf(feat), 1); ids.unshift(feat); }
+    return ids;
+  }
+  function rowTiers() {
+    return TIERS.map(function (t) { return { tier: t, ids: tierPartners(t.id) }; }).filter(function (x) { return x.ids.length; });
   }
   function friendLine(cid) {
     var pid = PARTNER_OF_CRITTER[cid]; if (!pid || !LOGOS[pid]) return "";
     var c = BY_ID[cid], who = c.name === "Goat" ? "The Goat" : c.name;
     return who + "\u2019s friend: " + LOGOS[pid].name;
   }
+  function critterNames(pid) {
+    return (CRITTERS_OF_PARTNER[pid] || []).filter(function (cid) { return BY_ID[cid]; }).map(function (cid) { return BY_ID[cid].name; });
+  }
   function tileCaption(pid) {
-    var cid = CRITTER_OF_PARTNER[pid];
-    if (!cid || !BY_ID[cid]) return "";
-    return HEADING + " \u00b7 " + BY_ID[cid].name + " \u00d7 " + LOGOS[pid].name;
+    var names = critterNames(pid);
+    return names.length ? names.join(" & ") + " \u00d7 " + LOGOS[pid].name : "";
   }
 
   /* Michael's own brands (Dec 9, 2026): real logo files only.
@@ -55,23 +77,37 @@
     "stem": { src: BRAND_DIR + "stem-on-call-badge.png", name: "STEM on Call" }
   };
 
+  /* "Did you know?" line on the picker card (Dec 9, 2026). One short, checked fact per critter.
+     Sources for every line are in assets/players/FACT-SOURCES.txt. Keep new facts to claims a vet, breed club or university page backs up. */
+  var FACTS = {
+    gus: "Livestock guardian dogs are bred to live with their herd and keep watch over it.",
+    betty: "Great Pyrenees have double dewclaws: small extra toes on each back leg.",
+    sophie: "Great Pyrenees have guarded flocks in the Pyrenees mountains for centuries.",
+    goat: "Goats have rectangular pupils that give them a very wide view of the pasture.",
+    clover: "Nigerian Dwarf goats are miniature dairy goats that came from West Africa.",
+    bunny: "A rabbit\u2019s front teeth never stop growing, so chewing hay keeps them just the right size.",
+    spicy: "The Serama is the smallest chicken breed in the world. It comes from Malaysia.",
+    elon: "Muscovy ducks come from Central and South America, and wild ones nest in holes in trees.",
+    peanut: "Peanuts are legumes, not true nuts. The flowers bloom above ground, then the peanuts grow underground."
+  };
+
   /* jersey.top: small line on the chest (null for team jerseys). jersey.lines: the main credit. */
   var ROSTER = [
-    { id: "gus", name: "Gus", role: "Pyrenees mix", photo: "gus.jpg", num: 7, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
-    { id: "betty", name: "Betty", role: "Great Pyrenees", photo: "betty.jpg", num: 3, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
-    { id: "sophie", name: "Sophie", role: "Great Pyrenees", photo: "sophie.jpg", num: 1, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
-    { id: "goat", name: "Goat", role: "Farm goat", photo: "goat.jpg", num: 8,
+    { id: "gus", name: "Gus", role: "Guardian Dog", breed: "Pyrenees mix", fact: FACTS.gus, photo: "gus.jpg", num: 7, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
+    { id: "betty", name: "Betty", role: "Guardian Dog", breed: "Great Pyrenees", fact: FACTS.betty, photo: "betty.jpg", num: 3, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
+    { id: "sophie", name: "Sophie", role: "Guardian Angel", breed: "Great Pyrenees", halo: true, fact: FACTS.sophie, photo: "sophie.jpg", num: 1, jersey: { lines: ["CRITTERS", "ON CALL"] }, house: "sheehan" },
+    { id: "goat", name: "Goat", role: "Farm goat", fact: FACTS.goat, photo: "goat.jpg", num: 8,
       jersey: { lines: ["CALLAHAN PRO", "HEATING & AIR"] }, logo: "callahan-pro" },
     /* Second goat (Nigerian Dwarf, from the herd photo). Name is a placeholder until Michael names her. */
-    { id: "clover", name: "Clover", role: "Nigerian Dwarf goat", photo: "goat-black.jpg", num: 6,
+    { id: "clover", name: "Clover", role: "Nigerian Dwarf goat", fact: FACTS.clover, photo: "goat-black.jpg", num: 6,
       jersey: { lines: ["NATIVE", "IRISH"] }, logo: "native-irish" },
-    { id: "bunny", name: "Bunny", role: "Farm bunny", photo: "bunny-white.jpg", num: 4,
+    { id: "bunny", name: "Bunny", role: "Farm bunny", fact: FACTS.bunny, photo: "bunny-white.jpg", num: 4,
       jersey: { lines: ["WILD OAK", "EXPLORERS"] }, logo: "wild-oak" },
-    { id: "spicy", name: "Spicy", role: "Frizzle Serama rooster", photo: null, glyph: "S", num: 5, jersey: { lines: [] }, house: "sheehan", art: "serama" },
+    { id: "spicy", name: "Spicy", role: "Frizzle Serama rooster", fact: FACTS.spicy, photo: null, glyph: "S", num: 5, jersey: { lines: [] }, house: "sheehan", art: "serama" },
     /* PLACEHOLDER photo: no photo of Elon (a Muscovy duck) exists on the box. Drop one in assets/players/elon.jpg and set photo. */
-    { id: "elon", name: "Elon", role: "Muscovy duck", photo: null, glyph: "\uD83E\uDD86", num: 9, jersey: { lines: [] }, house: "sheehan", art: "muscovy" },
+    { id: "elon", name: "Elon", role: "Muscovy duck", fact: FACTS.elon, photo: null, glyph: "\uD83E\uDD86", num: 9, jersey: { lines: [] }, house: "sheehan", art: "muscovy" },
     /* Peanut is a drawn cartoon peanut (Michael, Dec 9, 2026: "make the peanut look like a peanut"). */
-    { id: "peanut", name: "Peanut", role: "Boiled peanut", photo: null, glyph: "P", num: 2, art: "peanut",
+    { id: "peanut", name: "Peanut", role: "Boiled peanut", fact: FACTS.peanut, photo: null, glyph: "P", num: 2, art: "peanut",
       jersey: { lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" }
   ];
   var BY_ID = {}; ROSTER.forEach(function (p) { BY_ID[p.id] = p; });
@@ -397,8 +433,9 @@
     c.strokeStyle = GOLD; c.lineWidth = 2.5; rr(c, px, py, pw, ph, 8); c.stroke();
     var topH = 0;
     if (lg) {
-      c.fillStyle = GREEN; c.font = "700 8px " + SANS; c.textBaseline = "alphabetic";
-      spaced(c, HEADING.toUpperCase(), 100, py + 11, 0.4);
+      var chestLabel = tierHeading(lg.id).toUpperCase();
+      c.fillStyle = GREEN; c.font = "700 " + (chestLabel.length > 13 ? 6 : 8) + "px " + SANS; c.textBaseline = "alphabetic";
+      spaced(c, chestLabel, 100, py + 11, chestLabel.length > 13 ? 0.2 : 0.4);
       topH = 13;
     }
     var img = lg && lg.src ? loadImg(partnerSrc(lg), function () { busts = {}; listeners.forEach(function (f) { f(); }); }) : null;
@@ -444,7 +481,19 @@
       else { c.font = "700 92px " + DISP; c.fillText(p.glyph || p.name[0], cx, cy + 4); }
     }
     c.restore();
+    if (p.halo) drawHalo(c, 100, 12, 40, 8.5, 5);
     return cv;
+  }
+  /* Sophie's halo (Guardian Angel): a soft gold ring floating above her head, with a gentle glow. */
+  function drawHalo(c, cx, cy, rx, ry, lw) {
+    c.save();
+    c.lineCap = "round";
+    c.shadowColor = "rgba(255,230,130,0.9)"; c.shadowBlur = 9;
+    c.strokeStyle = "#f1d572"; c.lineWidth = lw;
+    c.beginPath(); c.ellipse(cx, cy, rx, ry, -0.05, 0, 6.2832); c.stroke();
+    c.shadowBlur = 0; c.strokeStyle = "rgba(255,250,222,0.95)"; c.lineWidth = lw * 0.32;
+    c.beginPath(); c.ellipse(cx, cy - lw * 0.12, rx, ry, -0.05, 0, 6.2832); c.stroke();
+    c.restore();
   }
   function bust(id, W, cb) {
     var p = BY_ID[id], key = id + "@" + W;
@@ -492,11 +541,11 @@
       e.fillStyle = "#f3dc8a"; e.font = "700 6.5px 'DM Sans', sans-serif";
       if (lg.ours) {
         /* our brand plate is wide: put the small label above it, centered, so the plate can span the board */
-        e.textAlign = "center"; e.fillText(HEADING.toUpperCase(), x + w / 2, y + 59);
+        e.textAlign = "center"; e.fillText(tierHeading(lg.id).toUpperCase(), x + w / 2, y + 59);
       } else {
-        spaced2(e, HEADING.toUpperCase(), x + 8, y + 68, 0.3);
+        spaced2(e, tierHeading(lg.id).toUpperCase(), x + 8, y + 68, 0.3);
       }
-      var cid = CRITTER_OF_PARTNER[featuredId()];
+      var cid = (CRITTERS_OF_PARTNER[featuredId()] || [])[0];
       if (cid && BY_ID[cid] && !lg.ours) { e.font = "600 6px 'DM Sans', sans-serif"; e.fillStyle = "rgba(243,220,138,0.85)"; spaced2(e, "with " + BY_ID[cid].name, x + 8, y + 80, 0.2); }
       if (lg && !lg.src) {
         e.fillStyle = CREAM; rr(e, x + w - 60, y + 55, 54, 34, 4); e.fill();
@@ -545,21 +594,22 @@
     var info = el("div", "pcard-info");
     info.appendChild(el("p", "pc-kicker", "Critter roster \u00b7 " + pad2(idx + 1) + "/" + pad2(ROSTER.length)));
     info.appendChild(el("h2", "pc-name", p.name));
-    info.appendChild(el("p", "pc-role", p.role));
+    info.appendChild(el("p", "pc-role" + (p.halo ? " pc-role-angel" : ""), p.role + (p.breed ? ' <span class="pc-breed">\u00b7 ' + p.breed + "</span>" : "")));
     if (lg) {
-      info.appendChild(el("div", "pc-patch pc-friend", '<span>' + HEADING + '</span><b>' + friendLine(p.id) + "</b>"));
+      info.appendChild(el("div", "pc-patch pc-friend", '<span>' + tierHeading(lg.id) + '</span><b>' + friendLine(p.id) + "</b>"));
     } else {
       var hs = HOUSE[p.house || "sheehan"];
-      info.appendChild(el("div", "pc-patch team pc-patch-logo", '<img src="' + hs.src + '" alt="' + hs.name + ' logo" /><span class="pc-patch-text"><span>' + HEADING + '</span><b>' + hs.name + "</b></span>"));
+      info.appendChild(el("div", "pc-patch team pc-patch-logo", '<img src="' + hs.src + '" alt="' + hs.name + ' logo" /><span class="pc-patch-text"><span>' + (TIER_HEADING.posse || "Sheehan Homestead") + '</span><b>' + hs.name + "</b></span>"));
     }
     card.appendChild(info);
     card.appendChild(el("div", "pcard-sheen"));
     tilt(card);
     cardEl.appendChild(card);
+    if (p.fact) cardEl.appendChild(el("p", "pc-fact", '<b>Did you know?</b> ' + p.fact));
     var rail = el("div", "pc-rail"); rail.setAttribute("role", "list");
     ROSTER.forEach(function (q) {
       var locked = isLocked(q.id);
-      var b = el("button", "pc-mini" + (q.id === currentId ? " on" : "") + (locked ? " locked" : "")); b.type = "button";
+      var b = el("button", "pc-mini" + (q.id === currentId ? " on" : "") + (locked ? " locked" : "") + (q.halo && !locked ? " has-halo" : "")); b.type = "button";
       b.setAttribute("aria-label", locked ? q.name + " locked. Earn a Farm Star (600 points) to unlock Sophie." : q.name + " number " + q.num);
       var ph = el("span", "pc-mini-photo");
       if (q.photo) { var im = new Image(); im.src = PHOTO_DIR + q.photo; im.alt = ""; ph.appendChild(im); }
@@ -599,13 +649,17 @@
     if (barEl) { barEl.hidden = true; barEl.innerHTML = ""; }
     renderRow();
   }
-  /* Local GOATs row under the court (sports games only): featured partner first, then the others. */
+  /* Partner row under the court: one block per tier (On-Call Brands & Posse, Co-Sponsors, Local GOATs).
+     A tier with no partners in this game is hidden, heading and all. Featured partner first within its tier. */
   var rowEl = null;
   function renderRow() {
     if (!rowEl) return;
-    var feat = featuredId(), order = rowPartners();
-    var html = '<p class="sr-title">' + HEADING + '</p><div class="sr-grid">' +
-      order.map(function (k) { var lg = LOGOS[k]; return tile(lg, "sr-tile" + (k === feat ? " is-featured" : ""), tileCaption(k)); }).join("") + "</div>";
+    var feat = featuredId();
+    var html = rowTiers().map(function (t) {
+      var cols = t.tier.cols || 2;
+      return '<div class="sr-tier sr-tier-' + t.tier.id + '"><p class="sr-title">' + t.tier.heading + '</p><div class="sr-grid sr-cols-' + cols + '">' +
+        t.ids.map(function (k) { return tile(LOGOS[k], "sr-tile" + (k === feat ? " is-featured" : ""), tileCaption(k)); }).join("") + "</div></div>";
+    }).join("");
     var goats = (FF.localGoat || []).filter(function (g) { return g && g.name; });
     if (goats.length) {
       var g = goats[Math.floor(Math.random() * goats.length)];
@@ -635,8 +689,8 @@
     barEl = el("div", "sponsor-bar"); barEl.hidden = true;
     if (hud) hud.insertAdjacentElement("afterend", barEl); else cardEl.insertAdjacentElement("afterend", barEl);
     var stage = shell.querySelector(".game-stage");
-    if (stage && IS_SPORT && !document.body.hasAttribute("data-no-sponsor-row")) {
-      rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", HEADING);
+    if (stage && rowTiers().length && !document.body.hasAttribute("data-no-sponsor-row")) {
+      rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", "Partners");
       var after = shell.querySelector(".game-hint") || stage;
       after.insertAdjacentElement("afterend", rowEl);
     }

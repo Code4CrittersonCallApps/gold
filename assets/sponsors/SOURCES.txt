@@ -5,3 +5,4 @@ Krackers Boiled Peanuts: public Facebook page og:image (profile picture), https:
 Logos are the businesses' property and are used here only as sponsor credit placements.
 Local Postal: https://localpostal.com/cdn/shop/files/Untitled_design_1.png (header logo, alt "Local Postal", from https://localpostal.com/), Dec 9, 2026. Address 542103 US Hwy 1, Callahan, FL 32011.
 Callahan Feed: site logo https://img1.wsimg.com/isteam/ip/0aed43c8-f4c9-4772-97e9-2206236be28a/farm%20logo%20black.png (from https://www.callahanfeed.com/) is cut off on both sides of "CALLAHAN" and the tagline, so a text wordmark is used. Address 618367 Dr M.L.K. Jr. Ave, Callahan, FL 32011.
+Fact sources for the picker card lines: see assets/players/FACT-SOURCES.txt
