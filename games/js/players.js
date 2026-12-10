@@ -649,7 +649,7 @@
     if (barEl) { barEl.hidden = true; barEl.innerHTML = ""; }
     renderRow();
   }
-  /* Partner row under the court: one block per tier (On-Call Brands & Posse, Co-Sponsors, Local GOATs).
+  /* Partner row under the court: one block per tier (Our Brands & On-Call Posse, Co-Sponsors, Local GOATs).
      A tier with no partners in this game is hidden, heading and all. Featured partner first within its tier. */
   var rowEl = null;
   function renderRow() {
@@ -681,20 +681,24 @@
   }
   function mount() {
     var shell = document.querySelector(".game-shell"); if (!shell) return;
-    if (document.body.hasAttribute("data-no-player-card")) return;
-    cardEl = el("section", "player-card"); cardEl.setAttribute("aria-label", "Your player");
-    var lede = shell.querySelector(".game-lede");
-    if (lede) lede.insertAdjacentElement("afterend", cardEl); else shell.insertBefore(cardEl, shell.firstChild);
-    var hud = shell.querySelector(".game-hud");
-    barEl = el("div", "sponsor-bar"); barEl.hidden = true;
-    if (hud) hud.insertAdjacentElement("afterend", barEl); else cardEl.insertAdjacentElement("afterend", barEl);
+    var noCard = document.body.hasAttribute("data-no-player-card");
+    if (!noCard) {
+      cardEl = el("section", "player-card"); cardEl.setAttribute("aria-label", "Your player");
+      var lede = shell.querySelector(".game-lede");
+      if (lede) lede.insertAdjacentElement("afterend", cardEl); else shell.insertBefore(cardEl, shell.firstChild);
+      var hud = shell.querySelector(".game-hud");
+      barEl = el("div", "sponsor-bar"); barEl.hidden = true;
+      if (hud) hud.insertAdjacentElement("afterend", barEl); else cardEl.insertAdjacentElement("afterend", barEl);
+    }
     var stage = shell.querySelector(".game-stage");
+    /* v16: a page without the player card (Evade Elon: Feed the Farm) can still show the partner row,
+       as long as a partner in the config lists this game. Barn Cat lists none, so it stays without a row. */
     if (stage && rowTiers().length && !document.body.hasAttribute("data-no-sponsor-row")) {
       rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", "Partners");
       var after = shell.querySelector(".game-hint") || stage;
       after.insertAdjacentElement("afterend", rowEl);
     }
-    renderCard();
+    if (!noCard) renderCard(); else renderBar();
   }
 
   function unlockSophie() {

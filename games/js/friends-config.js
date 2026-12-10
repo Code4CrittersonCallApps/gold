@@ -3,7 +3,7 @@
    Loaded before players.js on every Gold game page. (File and variable names are kept from earlier versions.)
 
    THREE TIERS, shown in this order under the court (a tier with no partners in the current game is hidden):
-     "posse"      = On-Call Brands & Posse: our own brands (Critters on Call, STEM on Call, Sheehan Homestead)
+     "posse"      = Our Brands & On-Call Posse: our own brands (Critters on Call, STEM on Call, Sheehan Homestead)
                     plus the inner circle. Add friends and family here with tier: "posse".
      "cosponsor"  = Co-Sponsors: the paid tier. Empty for now, so its heading stays hidden.
                     To add one, copy any partner below and set tier: "cosponsor".
@@ -19,15 +19,19 @@
      games ...... where the partner shows (tile in the row, jersey patch, court board). Use game ids such as "penalty-kicks",
                   group names from gameGroups below (such as "sports"), or "*" for every game that has a partner row.
                   TO STRETCH A PARTNER TO ANOTHER GAME LATER: add that game's id to its games list. That's all.
-                  (The game page must load friends-config.js and players.js. Barn Cat and Evade Elon never show the partner row.)
+                  (The game page must load friends-config.js and players.js. v16: Evade Elon / Feed the Farm now shows the partner row too;
+                  only Barn Cat has none, because no partner lists it.)
 
    featuredByGame ... the partner on that game's court board and highlighted in its tier. Games not listed use featuredDefault.
+                      v16: only the sports games have featured partners; Feed the Farm shows all three feed stores, none highlighted.
    rotateOthers ..... false = tiles keep the order below. true = Local GOATs shuffle on each visit (featured stays first).
+   targetSponsors ... INTERNAL sales planning only (little-league style sponsor categories per game, based on what is in each game).
+                      Never shown to players. The readable version is the sales sheet exports/gold-animals-2026-12/target-sponsors-by-game.txt.
    localGoat ........ "Today's Local GOAT" courtesy shoutouts: { name: "Business name", url: "https://..." }. Empty list = hidden.
    ============================================================================ */
 window.FRIENDS_OF_THE_FARM = {
   tiers: [
-    { id: "posse", heading: "On-Call Brands & Posse", cols: 3 },
+    { id: "posse", heading: "Our Brands & On-Call Posse", cols: 3 },
     { id: "cosponsor", heading: "Co-Sponsors" },
     { id: "goat", heading: "Local GOATs" }
   ],
@@ -35,7 +39,7 @@ window.FRIENDS_OF_THE_FARM = {
     sports: ["charity-stripe", "penalty-kicks", "swamp-golf", "pigskin-toss", "wiffle-derby"]
   },
   partners: {
-    /* ---- On-Call Brands & Posse ---- */
+    /* ---- Our Brands & On-Call Posse ---- */
     "critters-on-call": { tier: "posse", name: "Critters on Call", src: "critters-on-call-plate.png", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["sports"] },
     "stem-on-call": { tier: "posse", name: "STEM on Call", src: "stem-on-call-badge.png", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["sports"] },
     "sheehan-homestead": { tier: "posse", name: "Sheehan Homestead", src: "sheehan-homestead-emblem.png?v=2", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["sports"] },
@@ -53,7 +57,35 @@ window.FRIENDS_OF_THE_FARM = {
     "local-postal": { tier: "goat", name: "Local Postal", src: "local-postal.png", url: "https://localpostal.com/", critters: ["gus"], games: ["sports"] },
     /* Callahan Feed (feed & farm supply, 618367 Dr M.L.K. Jr. Ave, Callahan FL 32011). Their site logo is cut off at both edges,
        so a clean text wordmark is used instead. */
-    "callahan-feed": { tier: "goat", name: "Callahan Feed", src: null, url: "https://www.callahanfeed.com/", wordmark: ["CALLAHAN", "FEED"], critters: ["spicy"], games: ["sports"] }
+    "callahan-feed": { tier: "goat", name: "Callahan Feed", src: null, url: "https://www.callahanfeed.com/", wordmark: ["CALLAHAN", "FEED"], critters: ["spicy"], games: ["sports", "evade-elon"] },
+    /* v16: Feed the Farm (evade-elon) feed stores, added Dec 10, 2026. Sources in assets/sponsors/SOURCES.txt.
+       Standard Feed & Seed (feed, seed & garden store since 1946, 1236 Kings Rd, Jacksonville FL 32204). Logo: their site og:image.
+       North Florida Feed & Farm Supply (9123 W Beaver St, Jacksonville FL 32220, formerly Circle K Feed & Fertilizer). Logo: their Facebook page picture. */
+    "standard-feed": { tier: "goat", name: "Standard Feed & Seed", src: "standard-feed-seed.jpg", url: "https://www.standardfeedandseed.com/", critters: [], games: ["evade-elon"] },
+    "north-florida-feed": { tier: "goat", name: "North Florida Feed & Farm Supply", src: "north-florida-feed.jpg", url: "https://northfloridafeed.com/", critters: [], games: ["evade-elon"] },
+    /* v16: Sweet As Cyn Coffee House & Donuts (542432 US Hwy 1, Callahan FL 32011, opened 2019). Michael called it
+       "Sweet as Cyn Can Be". Paired with Sophie (Guardian Angel). Logo: their own site's header logo (sweetascyn.net). */
+    "sweet-as-cyn": { tier: "goat", name: "Sweet As Cyn Coffee House & Donuts", src: "sweet-as-cyn.jpg", url: "https://sweetascyn.net/", critters: ["sophie"], games: ["sports"] }
+  },
+  targetSponsors: {
+    "evade-elon": { game: "Evade Elon: Feed the Farm", hooks: ["feed bucket and treats", "goats, bunny, rooster", "pasture and split-rail fence", "Muscovy duck"],
+      categories: ["Feed, seed and farm supply stores", "Tractor, equipment and livestock-supply dealers", "Local farms and nurseries", "Vets and animal health"] },
+    "pigskin-toss": { game: "Pigskin Toss", hooks: ["hanging tire target", "poultry net", "pasture fence and barn", "football"],
+      categories: ["Tire and lube shops", "Local tire sellers", "Auto dealers and repair shops", "Sporting goods and youth football leagues", "Farm fencing and netting"] },
+    "wiffle-derby": { game: "Wiffle Derby", hooks: ["homemade pallet outfield fence", "wiffle ball and bat", "four homemade fields", "garden beyond the fence"],
+      categories: ["Pallet and lumber dealers", "Hardware, home improvement and building supply", "Fencing companies", "Baseball and softball leagues and sporting goods"] },
+    "charity-stripe": { game: "Charity Stripe", hooks: ["basketball hoop", "free-throw line (charity stripe)", "swamp and gator scene"],
+      categories: ["Youth basketball leagues and rec centers", "Sporting goods stores", "Gyms and fitness studios", "Car dealers and local youth-sports sponsors"] },
+    "penalty-kicks": { game: "Penalty Kicks", hooks: ["soccer goal", "soccer ball", "goose goalie", "pasture"],
+      categories: ["Youth soccer clubs and leagues", "Sporting goods stores", "Sports medicine and physical therapy", "Local banks and credit unions that sponsor youth teams"] },
+    "swamp-golf": { game: "Swamp Golf", hooks: ["mini golf holes", "cup and flag", "water hazard", "swamp and gators"],
+      categories: ["Golf courses, driving ranges and mini golf", "Golf shops and club fitters", "Golf cart dealers", "Landscaping and turf companies"] },
+    "homestead-defender": { game: "Homestead Defender (Pyrenees Guard)", hooks: ["Great Pyrenees guardian dogs", "red barn", "goats, chickens and ducks", "night sky"],
+      categories: ["Vets and animal hospitals", "Feed and farm supply stores", "Livestock guardian breeders and dog trainers", "Farm fencing and barn builders"] },
+    "barn-cat": { game: "Barncat Calm", hooks: ["barn cat Socks", "hay bales and holes", "sleepy snakes", "calm music"],
+      categories: ["Vets and cat clinics", "Pet supply and pet food stores", "Hay and feed dealers", "Yoga, wellness and music studios"] },
+    "critter-match": { game: "Critter Match", hooks: ["matching critters to names and facts", "farm animals"],
+      categories: ["Libraries and bookstores", "Tutoring, STEM and learning centers", "Schools and homeschool groups", "Petting zoos and animal encounters"] }
   },
   featuredByGame: {
     "charity-stripe": "wild-oak"

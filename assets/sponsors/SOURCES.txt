@@ -6,3 +6,17 @@ Logos are the businesses' property and are used here only as sponsor credit plac
 Local Postal: https://localpostal.com/cdn/shop/files/Untitled_design_1.png (header logo, alt "Local Postal", from https://localpostal.com/), Dec 9, 2026. Address 542103 US Hwy 1, Callahan, FL 32011.
 Callahan Feed: site logo https://img1.wsimg.com/isteam/ip/0aed43c8-f4c9-4772-97e9-2206236be28a/farm%20logo%20black.png (from https://www.callahanfeed.com/) is cut off on both sides of "CALLAHAN" and the tagline, so a text wordmark is used. Address 618367 Dr M.L.K. Jr. Ave, Callahan, FL 32011.
 Fact sources for the picker card lines: see assets/players/FACT-SOURCES.txt
+
+v16 (Dec 10, 2026): Feed the Farm (Evade Elon) Local GOATs, feed stores.
+Standard Feed & Seed: 1236 Kings Rd, Jacksonville, FL 32204, (904) 355-5575. Site https://www.standardfeedandseed.com/ (in business since 1946; Facebook https://www.facebook.com/153844027814238).
+  Logo: https://www.standardfeedandseed.com/cdn/shop/files/SfLogo.pdf.jpg?v=1753446337 (the site's own og:image, 1020x418), saved as standard-feed-seed.jpg (resized to 720 wide).
+North Florida Feed & Farm Supply: 9123 W Beaver St, Jacksonville, FL 32220, (904) 783-4327. Site https://northfloridafeed.com/ (formerly Circle K Feed & Fertilizer). Facebook https://www.facebook.com/NorthFloridaFeed
+  Logo: their Facebook page profile picture, via https://graph.facebook.com/NorthFloridaFeed/picture?type=large&width=720&height=720 (720x720), saved as north-florida-feed.jpg (560x560).
+  Their own site only has a farm-scene header banner, not a logo.
+Callahan Feed: already a Local GOAT (v14); its games list now also includes "evade-elon".
+Logos are the businesses' property and are used here only as sponsor credit placements.
+
+v16: Sweet As Cyn Coffee House & Donuts (Michael: "Sweet as Cyn Can Be"). 542432 US Hwy 1, Callahan, FL 32011, (904) 879-6698. Site https://sweetascyn.net/
+  (Nassau County Chamber listing: https://business.nassaucountyflchamber.com/member-directory/Details/sweet-as-cyn-coffee-house-and-donuts-2913060).
+  Logo: https://img1.wsimg.com/isteam/ip/4840c722-cc03-4c10-8563-322066810808/Sweet%20As%20Cyn%20%20final.jpg (their site's logo, 2560x2560),
+  cropped to the logo and resized, saved as sweet-as-cyn.jpg. Paired with Sophie.
