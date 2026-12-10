@@ -87,8 +87,14 @@ window.FRIENDS_OF_THE_FARM = {
     "critter-match": { game: "Critter Match", hooks: ["matching critters to names and facts", "farm animals"],
       categories: ["Libraries and bookstores", "Tutoring, STEM and learning centers", "Schools and homeschool groups", "Petting zoos and animal encounters"] }
   },
+  /* v17 (Michael, Dec 10, 2026): each sports game features a different Local GOAT, matching its starting critter
+     (DEFAULTS in players.js). Evade Elon / Feed the Farm keeps its three feed stores, none highlighted. */
   featuredByGame: {
-    "charity-stripe": "wild-oak"
+    "charity-stripe": "wild-oak",       /* Bunny */
+    "penalty-kicks": "five-and-why",    /* Betty */
+    "swamp-golf": "sweet-as-cyn",       /* Sophie */
+    "pigskin-toss": "callahan-pro",     /* Goat */
+    "wiffle-derby": "local-postal"      /* Gus */
   },
   featuredDefault: "critters-on-call",
   rotateOthers: false,

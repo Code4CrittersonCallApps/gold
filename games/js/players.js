@@ -120,10 +120,15 @@
     if (!SOPHIE_GATE) return true;
     try { return localStorage.getItem(SOPHIE_KEY) === "1"; } catch (e) { return false; }
   }
-  function isLocked(id) { return id === "sophie" && !sophieUnlocked(); }
+  /* v17: a game whose starting critter is Sophie (mini golf) always lets you play Sophie, so the default is never locked. */
+  function isLocked(id) { return id === "sophie" && !sophieUnlocked() && DEFAULTS[pageGameEarly()] !== "sophie"; }
 
 
-  var DEFAULTS = { "charity-stripe": "bunny", /* Wild Oak's critter (Charity Stripe's featured partner) */ "pigskin-toss": "bunny", "wiffle-derby": "gus", "barn-cat": "betty",
+  /* v17 (Michael, Dec 10, 2026): each game opens on its own critter. Each is that game's featured partner's critter
+     (featuredByGame in friends-config.js), so the starting critter and the featured sponsor match. */
+  var DEFAULTS = { "charity-stripe": "bunny", /* Bunny x Wild Oak */ "penalty-kicks": "betty", /* Betty x 5&Why */
+    "swamp-golf": "sophie", /* Sophie x Sweet As Cyn */ "pigskin-toss": "goat", /* Goat x Callahan Pro */
+    "wiffle-derby": "gus", /* Gus x Local Postal */ "barn-cat": "betty",
     "evade-elon": "spicy", "homestead-defender": "betty" };
 
   var imgCache = {};
@@ -139,12 +144,16 @@
     return c.img;
   }
 
-  function getStored() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
   function pageGame() {
     var m = location.pathname.match(/\/([a-z-]+)\.html/); var g = m ? m[1] : "";
     return g === "homestead-defender" ? "homestead-defender" : g;
   }
-  var currentId = (function () { var s = getStored(); var id = BY_ID[s] ? s : (DEFAULTS[pageGame()] || "betty"); return isLocked(id) ? "betty" : id; })();
+  /* v17: a pick is remembered per game (gold-player-v1:<game>), so picking a critter in one game no longer makes every
+     game open on it. The old shared key gold-player-v1 is no longer read. */
+  function storeKey() { var g = pageGame(); return g ? STORE + ":" + g : STORE; }
+  function getStored() { try { return localStorage.getItem(storeKey()); } catch (e) { return null; } }
+  function gameDefault() { return DEFAULTS[pageGame()] || "betty"; }
+  var currentId = (function () { var s = getStored(); var id = BY_ID[s] ? s : gameDefault(); return (isLocked(id) && id !== gameDefault()) ? gameDefault() : id; })();
   var listeners = [];
 
   /* ---------- jersey bust (200 x 290 design units) ---------- */
@@ -675,7 +684,7 @@
   function select(id, store) {
     if (!BY_ID[id] || isLocked(id)) return;
     currentId = id;
-    if (store) { try { localStorage.setItem(STORE, id); } catch (e) {} }
+    if (store) { try { localStorage.setItem(storeKey(), id); } catch (e) {} }
     renderCard();
     listeners.forEach(function (f) { f(BY_ID[id]); });
   }
