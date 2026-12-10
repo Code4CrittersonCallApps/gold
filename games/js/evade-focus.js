@@ -85,6 +85,8 @@
     var me = st.me, e = st.elon;
     st.hearts -= 1; st.bumps += 1; st.streak = 0; me.inv = 2.2;
     e.mode = "rest"; e.timer = 6.5;
+    var ax = e.x - me.x, ay = e.y - me.y, an = Math.hypot(ax, ay) || 1;     /* Elon waddles back a few steps */
+    e.x = Math.max(30, Math.min(W - 30, e.x + ax / an * 45)); e.y = Math.max(60, Math.min(H - 60, e.y + ay / an * 45));
     say("Oops! Elon bumped you", me.x, me.y - 34);
     renderHud();
     if (st.hearts <= 0) finish(true);
@@ -137,7 +139,8 @@
       if (e.timer <= 0) { e.mode = "wander"; e.cool = rnd(2, 4); pickWander(); }
     }
     e.nod = Math.max(0, e.nod - dt);
-    if (me.inv <= 0 && dist(e, me) < ELON_R * 0.55 + PLAYER_R * 0.55 + 5) bump();   /* forgiving hitbox: smaller than the drawing */
+    /* forgiving hitbox (smaller than the drawing). A resting Elon never bumps: he is napping. */
+    if (me.inv <= 0 && e.mode !== "rest" && dist(e, me) < ELON_R * 0.55 + PLAYER_R * 0.55 + 5) bump();
 
     /* critters */
     st.crit.forEach(function (c) {
