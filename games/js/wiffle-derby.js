@@ -168,7 +168,7 @@
       drawGoosePitcher(e, gx, GROUND, gs, g.ball && g.ball.mode === "pitch");
       if (gs > 0.8) {
         e.fillStyle = field.id === "critterglades" ? "#f6e7c8" : "#2f4a24"; e.textAlign = "center";
-        e.font = "700 6px 'DM Sans', sans-serif"; e.fillText("PITCHER", gx - 2 * gs, GROUND - 50 * gs);
+        e.font = "700 6px 'DM Sans', sans-serif"; e.fillText("EMILIO", gx - 2 * gs, GROUND - 50 * gs); /* v22: the Canada goose pitcher is Emilio */
       }
     }
     /* batter: the chosen animal player, in jersey */

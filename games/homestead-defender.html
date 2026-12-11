@@ -66,7 +66,7 @@
 <script src="js/homestead-defender.js?v=4"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v21", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v22", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;

@@ -47,18 +47,18 @@
       </div>
       <p class="game-hint" id="hint">Tap (or Space) when the ball reaches the plate. Perfect timing = long ball.</p>
       <!-- v21: the pitcher is a Canada goose -->
-      <p class="goose-fact" id="pitcher-fact"><b>Your pitcher: a Canada goose.</b> Did you know? Canada geese mate for life and fly in V formation to save energy.</p>
+      <p class="goose-fact" id="pitcher-fact"><b>Your pitcher: Emilio the Canada goose.</b> Did you know? Canada geese mate for life and fly in V formation to save energy.</p>
     </div>
   </main>
 </div>
 <script src="js/gold-play.js?v=5"></script>
 <script src="js/friends-config.js?v=10"></script>
 <script src="js/players.js?v=20"></script>
-<script src="js/wiffle-derby.js?v=5"></script>
+<script src="js/wiffle-derby.js?v=6"></script>
 <script src="js/name-animal.js?v=3"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v21", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v22", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;

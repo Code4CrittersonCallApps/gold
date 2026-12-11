@@ -99,7 +99,7 @@
       e.fillStyle = "#6b4b2e"; e.fillRect(236, 112, 4, 40); e.fillRect(300, 112, 4, 40);
       e.fillStyle = "#f6f0e1"; e.fillRect(226, 100, 88, 26); e.strokeStyle = "#c9a227"; e.lineWidth = 2; e.strokeRect(226, 100, 88, 26);
       e.fillStyle = "#1f4d2b"; e.font = "700 10px Fraunces, Georgia, serif"; e.textAlign = "center"; e.textBaseline = "middle";
-      e.fillText("WILBUR\u2019S DINER", 270, 109); e.font = "600 7px 'DM Sans', sans-serif"; e.fillText("leftovers welcome", 270, 119);
+      e.fillText("SWINE & DINE", 270, 109); /* v22: Wilbur\u2019s restaurant renamed from "Wilbur\u2019s Diner" */ e.font = "600 7px 'DM Sans', sans-serif"; e.fillText("leftovers welcome", 270, 119);
       /* mud puddle */
       e.fillStyle = "#7a5a3a"; e.beginPath(); e.ellipse(80, 236, 54, 12, 0, 0, Math.PI * 2); e.fill();
       e.fillStyle = "rgba(255,255,255,0.12)"; e.beginPath(); e.ellipse(70, 233, 22, 4, 0, 0, Math.PI * 2); e.fill();
