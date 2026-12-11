@@ -9,7 +9,10 @@
 (function (global) {
   var GREEN = "#1f4d2b", GOLD = "#c9a227", CREAM = "#f6f0e1";
   var STORE = "gold-player-v1";
-  var PHOTO_DIR = "../assets/players/", LOGO_DIR = "../assets/sponsors/", BRAND_DIR = "../assets/brand/";
+  /* v21: the hub (index.html) loads this file too, for the sponsor strip at the bottom of #games. Paths are relative to the page. */
+  var HUB = !/\/games\//.test(location.pathname);
+  var ASSET_ROOT = HUB ? "" : "../";
+  var PHOTO_DIR = ASSET_ROOT + "assets/players/", LOGO_DIR = ASSET_ROOT + "assets/sponsors/", BRAND_DIR = ASSET_ROOT + "assets/brand/";
 
   /* ---------- Partners in three tiers (config: games/js/friends-config.js) ---------- */
   function pageGameEarly() { var m = location.pathname.match(/\/([a-z-]+)\.html/); return m ? m[1] : ""; }
@@ -64,10 +67,9 @@
   function critterNames(pid) {
     return (CRITTERS_OF_PARTNER[pid] || []).filter(function (cid) { return BY_ID[cid]; }).map(function (cid) { return BY_ID[cid].name; });
   }
-  function tileCaption(pid) {
-    var names = critterNames(pid);
-    return names.length ? names.join(" & ") + " \u00d7 " + LOGOS[pid].name : "";
-  }
+  /* v21 (Michael, Dec 10, 2026): sponsor tiles in the bottom strip show only the sponsor's logo and name.
+     The old caption ("Gus \u00d7 Local Postal") is gone; critter names stay inside the gameplay (player card, jersey, court board). */
+  function tileCaption(pid) { return ""; }
 
   /* Michael's own brands (Dec 9, 2026): real logo files only.
      Sheehan Homestead emblem (Sophie and friends in the gold ring), cropped from the Gold membership card art.
@@ -715,6 +717,16 @@
     return lg.src ? '<span class="sb-plate"><img class="sb-logo" src="' + partnerSrc(lg) + '" alt="' + lg.name + ' logo" /></span>'
       : '<span class="sb-plate sb-plate-word"><b>' + (lg.wordmark || [lg.name]).join("<br>") + "</b></span>";
   }
+  /* v21: open sponsor slot. Tappable: opens an email to Sheehan Homestead with the subject "Sponsor a Gold game". */
+  var SPONSOR_MAIL = "mailto:sheehanhomestead@gmail.com?subject=" + encodeURIComponent("Sponsor a Gold game") +
+    "&body=" + encodeURIComponent("Hi Michael,\n\nI'd like to put our brand on a Gold game.\n\nBusiness name:\nGame we'd like to sponsor:\n\nThanks!");
+  function openSlot() {
+    return '<a class="sr-tile sr-open" href="' + SPONSOR_MAIL + '" aria-label="Your brand here. Sponsor a Gold game: email Sheehan Homestead, or text or call 914-263-1311">' +
+      '<span class="sr-open-kicker">Sponsor slot</span>' +
+      '<span class="sr-open-q" aria-hidden="true">?</span>' +
+      '<span class="sr-open-text">Your brand here</span>' +
+      '<span class="sr-open-sub">Email us \u00b7 or text or call 914-263-1311</span></a>';
+  }
   function tile(lg, cls, label) {
     var inner = (label ? '<span class="sb-label">' + label + "</span>" : "") + plate(lg) + '<span class="sb-name">' + lg.name + (lg.url ? '&nbsp;<i aria-hidden="true">\u2197</i>' : "") + "</span>";
     return lg.url
@@ -745,7 +757,22 @@
       var inner = '<span class="lg-kicker">Today\u2019s Local GOAT</span><b>' + String(g.name).replace(/[<>&]/g, "") + "</b>";
       html += g.url ? '<a class="local-goat" href="' + g.url + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="local-goat">' + inner + "</div>";
     }
+    /* v21: open "Your brand here" slot at the end of the bottom sponsor strip */
+    html += '<div class="sr-tier sr-tier-open"><div class="sr-grid sr-cols-1">' + openSlot() + "</div></div>";
     rowEl.innerHTML = html;
+  }
+  /* v21: hub (#games) sponsor strip. Every partner across all games, grouped by tier, plus the open slot.
+     No critter names on the tiles. */
+  function renderHub() {
+    var host = document.getElementById("hub-sponsors"); if (!host) return;
+    host.className = "sponsor-row hub-sponsors"; host.setAttribute("aria-label", "Sponsors and Local GOATs");
+    var html = TIERS.map(function (t) {
+      var ids = Object.keys(LOGOS).filter(function (k) { return LOGOS[k].tier === t.id; });
+      if (!ids.length) return "";
+      return '<div class="sr-tier sr-tier-' + t.id + '"><p class="sr-title">' + t.heading + '</p><div class="sr-grid sr-cols-' + (t.cols || 2) + '">' +
+        ids.map(function (k) { return tile(LOGOS[k], "sr-tile", ""); }).join("") + "</div></div>";
+    }).join("");
+    host.innerHTML = html + '<div class="sr-tier sr-tier-open"><div class="sr-grid sr-cols-1">' + openSlot() + "</div></div>";
   }
   function step(d) {
     var i = ROSTER.findIndex(function (q) { return q.id === currentId; });
@@ -759,6 +786,7 @@
     listeners.forEach(function (f) { f(BY_ID[id]); });
   }
   function mount() {
+    if (HUB) { renderHub(); return; }
     var shell = document.querySelector(".game-shell"); if (!shell) return;
     var noCard = document.body.hasAttribute("data-no-player-card");
     if (!noCard) {

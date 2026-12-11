@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=13" />
+<link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body>
 <div class="app">
@@ -103,6 +103,8 @@
           <p>Ten games, grouped by the kind of local business that sponsors each one.</p>
         </div>
         <div id="games-list"></div>
+        <!-- v21: sponsor strip at the bottom of the games hub (rendered by games/js/players.js from games/js/friends-config.js) -->
+        <section id="hub-sponsors" class="sponsor-row hub-sponsors" aria-label="Sponsors and Local GOATs"></section>
         <details class="fine">
           <summary>How Farm Stars work</summary>
           <p>Beat a game's goal in one run and you always earn a Farm Star. No luck involved. Your stars are saved on this device.</p>
@@ -342,7 +344,7 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v20", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v21", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
@@ -353,6 +355,8 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script src="js/gold-config.js?v=16"></script>
+<script src="games/js/friends-config.js?v=10"></script>
+<script src="games/js/players.js?v=20"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";

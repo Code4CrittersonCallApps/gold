@@ -373,3 +373,34 @@ body.sheet-open { overflow: hidden; }
 .games-cat-title { margin: 0; font-family: var(--display, Georgia, serif); font-size: 1.05rem; color: var(--gold, #c9a227); }
 .games-cat-blurb { margin: 0.1rem 0 0; font-size: 0.74rem; letter-spacing: 0.04em; color: var(--muted, #b7b2a5); }
 .door-lane { display: inline-block; align-self: flex-start; margin-top: 0.35rem; padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid rgba(201,162,39,0.45); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em; color: #f3dc8a; }
+
+/* v21: hub (#games) sponsor strip at the bottom, same look as the games' partner row */
+.hub-sponsors { margin: 1rem 0 0.8rem; padding: 0.7rem 0.7rem 0.6rem; border-radius: 0.9rem; border: 1px solid rgba(201,162,39,0.5); background: linear-gradient(180deg, #122c1a, #0a1a10); }
+.hub-sponsors .sr-tier + .sr-tier { margin-top: 0.7rem; }
+.hub-sponsors .sr-title { margin: 0 0 0.5rem; text-align: center; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #f3dc8a; }
+.hub-sponsors .sr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.hub-sponsors .sr-tile { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.55rem 0.4rem; border-radius: 0.7rem; background: #f6f0e1; color: #1f4d2b; text-decoration: none; text-align: center; border: 1.5px solid transparent; min-height: 6.4rem; justify-content: center; }
+.hub-sponsors .sb-plate { display: flex; background: transparent; padding: 0; }
+.hub-sponsors .sb-logo { height: 2.6rem; max-width: 6.5rem; width: auto; object-fit: contain; }
+.hub-sponsors .sb-plate-word { display: flex; min-width: 4.4rem; height: 2.6rem; align-items: center; justify-content: center; }
+.hub-sponsors .sb-plate-word b { font-family: var(--display, Georgia, serif); color: #1f4d2b; font-size: 0.95rem; line-height: 1; letter-spacing: 0.06em; text-align: center; border-bottom: 2px solid #c9a227; padding-bottom: 1px; }
+.hub-sponsors .sb-name { font-size: 0.72rem; font-weight: 700; line-height: 1.15; color: #1f4d2b; }
+.hub-sponsors .sb-name i { font-style: normal; color: #c9a227; font-size: 0.8em; }
+.hub-sponsors .sr-grid.sr-cols-3 { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.hub-sponsors .sr-cols-3 .sr-tile { min-height: 4.8rem; padding: 0.45rem 0.25rem; }
+.hub-sponsors .sr-cols-3 .sb-logo { height: 2.1rem; max-width: 4.6rem; }
+.hub-sponsors .sr-cols-3 .sb-name { font-size: 0.62rem; }
+.hub-sponsors a.sr-tile:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
+
+/* v21: open sponsor slot ("Your brand here") at the end of the bottom sponsor strip, on the games and the hub */
+.sr-tier-open { margin-top: 0.6rem; }
+.sr-grid.sr-cols-1 { grid-template-columns: 1fr; }
+.hub-sponsors .sr-tile.sr-open { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.8rem; min-height: 4.2rem; padding: 0.6rem 0.9rem;
+  background: #0b0b0b; color: #f6f0e1; border: 1px dashed rgba(201,162,39,0.85); border-radius: 0.7rem;
+  box-shadow: inset 0 0 0 3px #0b0b0b, inset 0 0 0 4px rgba(201,162,39,0.25); }
+.sr-open-kicker { flex-basis: 100%; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #c9a227; }
+.sr-open-q { font-family: var(--display, Georgia, serif); font-weight: 700; font-size: 2.3rem; line-height: 1; color: #f3dc8a; }
+.sr-open-text { font-family: var(--display, Georgia, serif); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; color: #f6f0e1; }
+.sr-open-sub { flex-basis: 100%; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(246,240,225,0.72); }
+a.sr-open:hover { border-color: #f3dc8a; }
+a.sr-open:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }

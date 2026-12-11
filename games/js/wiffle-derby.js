@@ -75,6 +75,42 @@
       }
     }
   }
+  /* Canada goose pitcher, side view facing left. (x, y) = feet on the ground. */
+  function drawGoosePitcher(e, x, y, s, pitching) {
+    e.save(); e.translate(x, y); e.scale(s, s);
+    var BODY = "#8a7a63", BODY_DK = "#6e604d", BREAST = "#b3a48c", BLACK = "#161616", STRAP = "#f7f5ef";
+    e.lineCap = "round"; e.lineJoin = "round";
+    /* shadow */
+    e.fillStyle = "rgba(0,0,0,0.18)"; e.beginPath(); e.ellipse(0, 1, 17, 3, 0, 0, 6.3); e.fill();
+    /* legs and feet */
+    e.strokeStyle = BLACK; e.lineWidth = 2; e.beginPath(); e.moveTo(-2, -8); e.lineTo(-3, -1); e.moveTo(4, -8); e.lineTo(4, -1); e.stroke();
+    e.lineWidth = 1.6; e.beginPath(); e.moveTo(-3, -1); e.lineTo(-8, -0.5); e.moveTo(4, -1); e.lineTo(-1, -0.5); e.stroke();
+    /* tail */
+    e.fillStyle = "#3a332a"; e.beginPath(); e.moveTo(10, -20); e.quadraticCurveTo(20, -24, 22, -21); e.quadraticCurveTo(18, -15, 11, -13); e.closePath(); e.fill();
+    /* body */
+    e.fillStyle = BODY; e.beginPath(); e.ellipse(1, -16, 15, 9, -0.08, 0, 6.3); e.fill();
+    /* breast / underside, lighter */
+    e.fillStyle = BREAST; e.beginPath(); e.ellipse(-6, -13, 7, 5.5, 0.2, 0, 6.3); e.fill();
+    /* folded wing with feather lines */
+    e.fillStyle = BODY_DK; e.beginPath(); e.ellipse(3, -17, 10, 5.5, -0.12, 0, 6.3); e.fill();
+    e.strokeStyle = "rgba(240,232,214,0.45)"; e.lineWidth = 0.8;
+    for (var i = 0; i < 3; i++) { e.beginPath(); e.moveTo(-3 + i * 4, -19.5); e.quadraticCurveTo(2 + i * 4, -16, 8 + i * 3.2, -15.5); e.stroke(); }
+    /* neck: long, slightly S-curved, black */
+    e.strokeStyle = BLACK; e.lineWidth = 4.6; e.beginPath(); e.moveTo(-8, -20); e.quadraticCurveTo(-12, -30, -9, -38); e.stroke();
+    /* head */
+    e.fillStyle = BLACK; e.beginPath(); e.ellipse(-9.5, -40, 5.2, 4.2, -0.15, 0, 6.3); e.fill();
+    /* bill */
+    e.beginPath(); e.moveTo(-14, -41.5); e.lineTo(-20, -39.8); e.lineTo(-14, -38); e.closePath(); e.fill();
+    /* white chinstrap: band from under the eye, down the cheek, across the throat */
+    e.strokeStyle = STRAP; e.lineWidth = 2; e.beginPath(); e.moveTo(-12.6, -41.2); e.quadraticCurveTo(-10.5, -36.2, -6.2, -38.2); e.stroke();
+    /* eye */
+    e.fillStyle = "#e8e2d4"; e.beginPath(); e.arc(-11, -41.3, 0.9, 0, 6.3); e.fill();
+    e.fillStyle = "#000"; e.beginPath(); e.arc(-11.1, -41.3, 0.5, 0, 6.3); e.fill();
+    /* wing lifts a little on the pitch, holding a wiffle ball ready */
+    e.fillStyle = "#fff"; e.beginPath(); e.arc(-12.5, pitching ? -19 : -17.5, 2.4, 0, 6.3); e.fill();
+    e.fillStyle = "#bbb"; e.beginPath(); e.arc(-13.2, pitching ? -19.4 : -17.9, 0.5, 0, 6.3); e.fill();
+    e.restore();
+  }
   function draw() {
     var e = ctx;
     var FX = FENCE_X(), FT = FENCE_TOP();
@@ -123,8 +159,18 @@
     e.fillStyle = field.id === "critterglades" ? "#f6e7c8" : "#3f2f1c"; e.textAlign = "center";
     e.font = "bold 8px 'DM Sans', sans-serif"; e.fillText(field.name.toUpperCase(), lx, FT - 8);
     e.font = "700 7px 'DM Sans', sans-serif"; e.fillText(field.dist + " FT", lx, FT - 18);
-    /* pitcher: a helper with a bucket of wiffle balls */
-    if (W - (FENCE_X() + FENCE_W) > 36) { e.font = "26px serif"; e.textAlign = "center"; e.fillText("\ud83e\uddd1\u200d\ud83c\udf3e", W - 30, GROUND - 22); e.font = "14px serif"; e.fillText("\ud83e\udea3", W - 12, GROUND - 6); }
+    /* v21: pitcher: a Canada goose (black head and neck, white chinstrap, brown-gray body), facing the batter.
+       Drawn in canvas strokes like the other critters. It stands past the pallet fence; on the deepest field the strip past
+       the fence is narrow, so the goose is scaled down to fit. */
+    var right = FENCE_X() + FENCE_W, gap = W - right;
+    if (gap > 24) {
+      var gs = Math.min(1, gap / 40), gx = right + gap / 2 + 2 * gs;
+      drawGoosePitcher(e, gx, GROUND, gs, g.ball && g.ball.mode === "pitch");
+      if (gs > 0.8) {
+        e.fillStyle = field.id === "critterglades" ? "#f6e7c8" : "#2f4a24"; e.textAlign = "center";
+        e.font = "700 6px 'DM Sans', sans-serif"; e.fillText("PITCHER", gx - 2 * gs, GROUND - 50 * gs);
+      }
+    }
     /* batter: the chosen animal player, in jersey */
     e.save(); e.translate(PLATE - 26, GROUND);
     e.fillStyle = "#2b2b2b"; e.fillRect(-6, -14, 5, 14); e.fillRect(1, -14, 5, 14);

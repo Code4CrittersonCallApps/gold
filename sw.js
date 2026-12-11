@@ -4,12 +4,12 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v20";
+var VERSION = "gold-v21";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
   "./",
-  "css/styles.css?v=13",
+  "css/styles.css?v=14",
   "css/fonts.css?v=1",
   "fonts/dmsans-normal-latin.woff2",
   "fonts/dmsans-italic-latin.woff2",
@@ -35,10 +35,10 @@ var SHELL_URLS = [
   "games/penalty-kicks.html",
   "games/swamp-golf.html",
   "games/feed-wilbur.html",
-  "games/css/play.css?v=g16",
+  "games/css/play.css?v=g17",
   "games/js/gold-play.js?v=5",
-  "games/js/friends-config.js?v=9",
-  "games/js/players.js?v=19",
+  "games/js/friends-config.js?v=10",
+  "games/js/players.js?v=20",
   "games/js/homestead-defender.js?v=4",
   "games/js/barn-calm.js?v=3",
   "games/js/calm-audio.js?v=calm1",
@@ -51,7 +51,7 @@ var SHELL_URLS = [
   "games/js/name-animal.js?v=3",
   "games/js/pigskin-toss.js?v=3",
   "games/js/feed-wilbur.js?v=1",
-  "games/js/wiffle-derby.js?v=4",
+  "games/js/wiffle-derby.js?v=5",
   "games/js/critter-match.js?v=4",
   "games/assets/betty.png",
   "games/assets/gus.png",

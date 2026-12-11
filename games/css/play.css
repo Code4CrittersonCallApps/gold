@@ -1285,3 +1285,19 @@ canvas.elon-mascot { display: block; width: 7rem; height: 7rem; margin: 0 auto 0
 .nope-row { display: flex; justify-content: center; margin: 0.55rem 0 0.2rem; }
 .nope-btn { min-width: 12rem; }
 .food-learn { margin: 0.35rem auto 0; max-width: 22rem; padding: 0.45rem 0.7rem; border-radius: 0.7rem; background: rgba(6,20,11,0.55); border: 1px solid rgba(201,162,39,0.3); font-size: 0.8rem; line-height: 1.4; text-align: center; color: #f6f0e1; }
+
+/* v21: open sponsor slot ("Your brand here") at the end of the bottom sponsor strip, on the games and the hub */
+.sr-tier-open { margin-top: 0.6rem; }
+.sr-grid.sr-cols-1 { grid-template-columns: 1fr; }
+.sr-tile.sr-open { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.8rem; min-height: 4.2rem; padding: 0.6rem 0.9rem;
+  background: #0b0b0b; color: #f6f0e1; border: 1px dashed rgba(201,162,39,0.85); border-radius: 0.7rem;
+  box-shadow: inset 0 0 0 3px #0b0b0b, inset 0 0 0 4px rgba(201,162,39,0.25); }
+.sr-open-kicker { flex-basis: 100%; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #c9a227; }
+.sr-open-q { font-family: var(--display, Georgia, serif); font-weight: 700; font-size: 2.3rem; line-height: 1; color: #f3dc8a; }
+.sr-open-text { font-family: var(--display, Georgia, serif); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; color: #f6f0e1; }
+.sr-open-sub { flex-basis: 100%; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(246,240,225,0.72); }
+a.sr-open:hover { border-color: #f3dc8a; }
+a.sr-open:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
+/* v21: Wiffle Derby pitcher fact */
+.goose-fact { margin: 0.45rem auto 0; max-width: 22rem; padding: 0.45rem 0.7rem; border-radius: 0.7rem; background: rgba(6,20,11,0.55); border: 1px solid rgba(201,162,39,0.3); font-size: 0.8rem; line-height: 1.4; text-align: center; color: #f6f0e1; }
+.goose-fact b { color: #f3dc8a; }

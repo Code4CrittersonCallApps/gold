@@ -8,7 +8,7 @@
 <title>Critter Match · Gold</title>
 <link rel="icon" type="image/png" href="../assets/brand/sheehan-homestead-emblem.png?v=2" />
 <link rel="stylesheet" href="../css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/play.css?v=g16" />
+<link rel="stylesheet" href="css/play.css?v=g17" />
 </head>
 <body data-no-player-card>
 <div class="app">
@@ -65,12 +65,12 @@
   </main>
 </div>
 <script src="js/gold-play.js?v=5"></script>
-<script src="js/friends-config.js?v=9"></script>
-<script src="js/players.js?v=19"></script>
+<script src="js/friends-config.js?v=10"></script>
+<script src="js/players.js?v=20"></script>
 <script src="js/critter-match.js?v=4"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v20", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v21", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
