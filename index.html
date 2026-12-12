@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=15" />
+<link rel="stylesheet" href="css/styles.css?v=24" />
 </head>
 <body>
 <div class="app">
@@ -55,8 +55,8 @@
         <a class="door" href="#games" data-nav="games">
           <span class="door-emoji" aria-hidden="true">🎮</span>
           <span class="door-body">
-            <span class="door-tag">10 games</span><span class="door-title">Games</span>
-            <span class="door-desc">Feed Wilbur, Feed the Farm, five sports games, Pyrenees Guard, Barncat and Critter Match.</span>
+            <span class="door-tag">11 games</span><span class="door-title">Games</span>
+            <span class="door-desc">Feed Wilbur, Feed the Farm, five sports games, Hunter Shogun, Pyrenees Guard, Barncat and Critter Match.</span>
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -84,15 +84,6 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
-        <section class="mascot-card" id="mascot-card" aria-label="Meet Hunter Shogun, mascot of Native Irish">
-          <div class="mascot-art" id="mascot-art" role="img" aria-label="Hunter Shogun, a red Shiba Inu with a golden halo, in a Native Irish jersey"></div>
-          <div class="mascot-body">
-            <span class="door-tag">Meet the mascot</span>
-            <h2 class="mascot-name">Hunter Shogun</h2>
-            <p class="mascot-role">Shiba Inu · Guardian Angel · mascot of Native Irish (aka Sheehan Townstead)</p>
-            <p class="mascot-copy">Shibas are proud, nimble and loyal, and a little bit cat-like. Hunter Shogun is aloof until he chooses you. When he picks you, you're family.</p>
-          </div>
-        </section>
         <div class="btn-row">
           <button class="btn btn-outline btn-block" type="button" id="share-home" data-gate>Share Gold with a friend</button>
           <button class="btn btn-primary btn-block" type="button" data-contact="Book a service">See services &amp; book</button>
@@ -109,7 +100,7 @@
         <div class="section-head">
           <a class="back-up" href="#home" data-nav="home">← Home</a>
           <h2>Gold games</h2>
-          <p>Ten games, grouped by the kind of local business that sponsors each one.</p>
+          <p>Eleven games, grouped by the kind of local business that sponsors each one.</p>
         </div>
         <div id="games-list"></div>
         <!-- v21: sponsor strip at the bottom of the games hub (rendered by games/js/players.js from games/js/friends-config.js) -->
@@ -376,7 +367,7 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v23", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v24", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
@@ -386,9 +377,9 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (r) { r.update(); }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=16"></script>
-<script src="games/js/friends-config.js?v=11"></script>
-<script src="games/js/players.js?v=21"></script>
+<script src="js/gold-config.js?v=24"></script>
+<script src="games/js/friends-config.js?v=24"></script>
+<script src="games/js/players.js?v=24"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -523,7 +514,7 @@ if ("serviceWorker" in navigator) {
   (function renderStars() {
     var el = document.getElementById("farm-stars");
     if (!el) return;
-    var names = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Calm", "evade-elon": "Evade Elon", "charity-stripe": "Charity Stripe", "penalty-kicks": "Penalty Kicks", "swamp-golf": "Swamp Golf", "pigskin-toss": "Pigskin Toss", "wiffle-derby": "Wiffle Derby", "critter-match": "Critter Match" };
+    var names = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Calm", "evade-elon": "Evade Elon", "charity-stripe": "Charity Stripe", "penalty-kicks": "Penalty Kicks", "swamp-golf": "Swamp Golf", "pigskin-toss": "Pigskin Toss", "wiffle-derby": "Wiffle Derby", "critter-match": "Critter Match", "hunter-shogun": "Hunter Shogun" };
     var stars = {};
     try { stars = JSON.parse(localStorage.getItem("gold_farm_stars_v1") || "{}") || {}; } catch (e) {}
     var parts = Object.keys(names).filter(function (k) { return stars[k] && stars[k].count; })
@@ -686,18 +677,6 @@ if ("serviceWorker" in navigator) {
     requireParent(function () { el.click(); });
   }, true);
   syncGrownBtn();
-  /* v23: Hunter Shogun mascot card on Home: the same drawn bust as the player cards (halo included, Native Irish jersey). */
-  (function mascot() {
-    var host = document.getElementById("mascot-art");
-    if (!host || !window.GoldPlayers) return;
-    function paint() {
-      var cv = GoldPlayers.bust("hunter", 200, paint); cv.className = "mascot-bust";
-      host.innerHTML = ""; host.appendChild(cv);
-    }
-    paint();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(paint, 80); });
-    window.addEventListener("load", function () { setTimeout(paint, 300); });
-  })();
   var firstOpen = false;
   try { firstOpen = !localStorage.getItem(GATE_SEEN); } catch (e) {}
   if (firstOpen) {

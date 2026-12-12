@@ -58,7 +58,7 @@ window.FRIENDS_OF_THE_FARM = {
       /* pig-safe version of their food: shelled and unsalted (vets say no shells and no salty food for pigs) */
       leftovers: [{ e: "\uD83E\uDD5C", name: "Plain peanuts (shelled, no salt)" }] },
     /* v23 (Michael, Dec 12, 2026): Native Irish is also called Sheehan Townstead; Hunter Shogun the Shiba Inu is its mascot. */
-    "native-irish": { tier: "goat", name: "Native Irish", aka: "Sheehan Townstead", src: null, url: null, wordmark: ["NATIVE", "IRISH"], critters: ["mrna", "hunter"], games: ["sports"] },
+    "native-irish": { tier: "goat", name: "Native Irish", aka: "Sheehan Townstead", src: null, url: null, wordmark: ["NATIVE", "IRISH"], critters: ["mrna", "hunter"], games: ["sports", "hunter-shogun"] },
     /* 5&Why (Northeast Florida community hub). Logo from their own site 5andwhy.com (Dec 9, 2026). */
     "five-and-why": { tier: "goat", name: "5&Why", src: "five-and-why.png", url: "https://5andwhy.com/", critters: ["betty"], games: ["sports"] },
     /* Local Postal (shipping hub, 542103 US Hwy 1, Callahan FL 32011). Logo from their own site localpostal.com (Dec 9, 2026). */
@@ -98,6 +98,8 @@ window.FRIENDS_OF_THE_FARM = {
       leftovers: [{ e: "\uD83E\uDD6C", name: "Lettuce and veggie trimmings" }, { e: "\uD83C\uDF5E", name: "Day-old bread crusts" }] } */
   },
   targetSponsors: {
+    "hunter-shogun": { game: "Hunter Shogun: Townhouse Patrol", hooks: ["a Shiba Inu running a townhouse", "treats, squeaky toys and a food bowl", "sunbeam naps", "vacuum, bath time and rain puddles"],
+      categories: ["Pet stores and pet food", "Vets and groomers", "Home services, cleaning and townhouse communities", "Realtors and home builders"] },
     "evade-elon": { game: "Evade Elon: Feed the Farm", hooks: ["feed bucket and treats", "goats, bunny, rooster", "pasture and split-rail fence", "Muscovy duck"],
       categories: ["Feed, seed and farm supply stores", "Tractor, equipment and livestock-supply dealers", "Local farms and nurseries", "Vets and animal health"] },
     "feed-wilbur": { game: "Feed Wilbur", hooks: ["Wilbur the marketing pig", "leftovers tossed into his trough", "each food shows the partner it came from", "pig-safe food lesson (what pigs should not eat)"],
@@ -122,6 +124,7 @@ window.FRIENDS_OF_THE_FARM = {
   /* v17 (Michael, Dec 10, 2026): each sports game features a different Local GOAT, matching its starting critter
      (DEFAULTS in players.js). Evade Elon / Feed the Farm keeps its three feed stores, none highlighted. */
   featuredByGame: {
+    "hunter-shogun": "native-irish", /* v24: Hunter Shogun is the Native Irish mascot */
     "charity-stripe": "wild-oak",       /* Bunny */
     "penalty-kicks": "five-and-why",    /* Betty */
     "swamp-golf": "sweet-as-cyn",       /* Sophie */

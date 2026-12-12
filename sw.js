@@ -4,18 +4,18 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v23";
+var VERSION = "gold-v24";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
   "./",
-  "css/styles.css?v=15",
+  "css/styles.css?v=24",
   "css/fonts.css?v=1",
   "fonts/dmsans-normal-latin.woff2",
   "fonts/dmsans-italic-latin.woff2",
   "fonts/fraunces-normal-latin.woff2",
   "fonts/fraunces-italic-latin.woff2",
-  "js/gold-config.js?v=16",
+  "js/gold-config.js?v=24",
   "manifest.webmanifest",
   "assets/pyrenees-logo.png",
   "assets/gold-card.jpg",
@@ -35,10 +35,11 @@ var SHELL_URLS = [
   "games/penalty-kicks.html",
   "games/swamp-golf.html",
   "games/feed-wilbur.html",
-  "games/css/play.css?v=g18",
-  "games/js/gold-play.js?v=5",
-  "games/js/friends-config.js?v=11",
-  "games/js/players.js?v=21",
+  "games/hunter-shogun.html",
+  "games/css/play.css?v=g24",
+  "games/js/gold-play.js?v=24",
+  "games/js/friends-config.js?v=24",
+  "games/js/players.js?v=24",
   "games/js/homestead-defender.js?v=4",
   "games/js/barn-calm.js?v=3",
   "games/js/calm-audio.js?v=calm1",
@@ -51,8 +52,10 @@ var SHELL_URLS = [
   "games/js/name-animal.js?v=3",
   "games/js/pigskin-toss.js?v=3",
   "games/js/feed-wilbur.js?v=2",
+  "games/js/hunter-shogun.js?v=24",
   "games/js/wiffle-derby.js?v=6",
   "games/js/critter-match.js?v=4",
+  "games/assets/hunter-shogun.png",
   "games/assets/betty.png",
   "games/assets/gus.png",
   "games/assets/sophie.png",

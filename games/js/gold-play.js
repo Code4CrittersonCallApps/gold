@@ -17,7 +17,7 @@
     "Toulouse geese are big gray geese with a loud honk.",
     "Nigerian Dwarf goats are small and love to climb."
   ];
-  var NAMES = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Defender", "evade-elon": "Evade Elon", "critter-match": "Critter Match" };
+  var NAMES = { "pyrenees-guard": "Homestead Defender", "barn-cat": "Barncat Defender", "evade-elon": "Evade Elon", "critter-match": "Critter Match", "hunter-shogun": "Hunter Shogun" };
 
   function getBest(key) {
     try { var v = parseInt(localStorage.getItem(key), 10); return isNaN(v) ? 0 : v; } catch (e) { return 0; }

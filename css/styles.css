@@ -363,14 +363,6 @@ body.sheet-open { overflow: hidden; }
 .adults-list { margin: 0 0 0.7rem; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.45; color: var(--fg); }
 .adults-list li { margin-bottom: 0.25rem; }
 #adults-sheet .btn { margin-top: 0.45rem; }
-/* v23: Hunter Shogun mascot card (Home) */
-.mascot-card { display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 0.9rem; margin: 0.2rem 0 0.7rem; border-radius: 0.9rem; border: 1px solid var(--gold-ring); background: linear-gradient(135deg, rgba(201,162,39,0.14), var(--surface) 60%); }
-.mascot-art { flex: 0 0 auto; width: 6.4rem; }
-.mascot-bust { display: block; width: 100%; height: auto; }
-.mascot-body { min-width: 0; }
-.mascot-name { font-size: 1.15rem; color: var(--gold); margin: 0.1rem 0 0; }
-.mascot-role { font-size: 0.7rem; color: var(--muted); margin: 0.15rem 0 0.35rem; line-height: 1.35; }
-.mascot-copy { font-size: 0.8rem; line-height: 1.45; color: var(--fg); margin: 0; }
 .gate { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,9,7,0.82); }
 .gate[hidden] { display: none !important; }
 .gate-panel { width: min(24rem, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.4rem 1.2rem 1.1rem; text-align: center; }

@@ -1304,3 +1304,8 @@ a.sr-open:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
 
 /* v23: Native Irish aka line under the sponsor name */
 .sr-tile .sb-aka { font-size: 0.6rem; font-weight: 600; color: #6b5a1e; line-height: 1.1; margin-top: -0.15rem; }
+
+/* v24: Hunter Shogun: Townhouse Patrol */
+canvas.hunter-portrait { display: block; width: 7rem; height: 8rem; margin: 0 auto 0.1rem; }
+.hs-controls { justify-content: center; }
+.hs-controls .btn { min-width: 8rem; touch-action: manipulation; }

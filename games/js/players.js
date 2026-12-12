@@ -26,7 +26,6 @@
   /* a partner shows in this game when its games list has "*", this game's id, or a group (such as "sports") that includes it */
   function partnerHere(pid) {
     var lg = LOGOS[pid]; if (!lg) return false;
-    if (HUB) return true; /* v23: the hub mascot card wears its sponsor jersey */
     var list = lg.games || ["*"];
     for (var i = 0; i < list.length; i++) {
       var g = list[i];

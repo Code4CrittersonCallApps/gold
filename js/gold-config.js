@@ -124,6 +124,18 @@ window.GOLD_GAMES = [
     category: "sports", lane: "Hardware, lumber & fencing"
   },
   {
+    id: "hunter-shogun",
+    title: "Hunter Shogun: Townhouse Patrol",
+    problem: "Shiba game",
+    solves: "A day in the life of a cat-like Shiba in a townhouse",
+    note: "Run Hunter Shogun around the townhouse: bark off squirrels and sneaky raccoons, grab treats, catch the zoomies and nap in the sunbeam. 600 for a Farm Star.",
+    href: "hunter-shogun.html",
+    thumb: "games/assets/hunter-shogun.png",
+    tone: "focus",
+    status: "live",
+    category: "animals", lane: "Pet stores, vets & home services"
+  },
+  {
     id: "critter-match",
     title: "Critter Match",
     problem: "Matching lesson",
