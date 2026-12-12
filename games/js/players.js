@@ -26,6 +26,7 @@
   /* a partner shows in this game when its games list has "*", this game's id, or a group (such as "sports") that includes it */
   function partnerHere(pid) {
     var lg = LOGOS[pid]; if (!lg) return false;
+    if (HUB) return true; /* v23: the hub mascot card wears its sponsor jersey */
     var list = lg.games || ["*"];
     for (var i = 0; i < list.length; i++) {
       var g = list[i];
@@ -62,6 +63,7 @@
   function friendLine(cid) {
     var pid = PARTNER_OF_CRITTER[cid]; if (!pid || !LOGOS[pid]) return "";
     var c = BY_ID[cid], who = c.name === "Goat" ? "The Goat" : c.name;
+    if (c.mascotOf === pid) return "Mascot of " + LOGOS[pid].name + (LOGOS[pid].aka ? " \u00b7 aka " + LOGOS[pid].aka : "");
     return who + "\u2019s friend: " + LOGOS[pid].name;
   }
   function critterNames(pid) {
@@ -91,7 +93,8 @@
     spicy: "The Serama is the smallest chicken breed in the world. It comes from Malaysia.",
     elon: "Muscovy ducks come from Central and South America, and wild ones nest in holes in trees.",
     peanut: "Peanuts are legumes, not true nuts. The flowers bloom above ground, then the peanuts grow underground.",
-    wilbur: "Pigs have very few sweat glands, so they roll in mud to cool off. The mud also helps stop sunburn."
+    wilbur: "Pigs have very few sweat glands, so they roll in mud to cool off. The mud also helps stop sunburn.",
+    hunter: "Shiba Inus are the smallest of Japan\u2019s native dog breeds, and they groom themselves so much they\u2019re known for being as clean as cats."
   };
   /* v19 (Michael, Dec 10, 2026): a short player bio on every critter card: what kind of animal it is, in one or two lines.
      Shown with the "Did you know?" fact under the card. Sources: assets/players/FACT-SOURCES.txt. */
@@ -105,7 +108,8 @@
     spicy: "Spicy is a frizzle Serama rooster. Frizzle means his feathers curl outward instead of lying flat.",
     elon: "Elon is a Muscovy duck. Most farm ducks come from wild mallards, but Muscovies come from a different wild duck.",
     peanut: "Peanut isn\u2019t an animal at all! He\u2019s a boiled peanut, a favorite Southern snack and our team mascot.",
-    wilbur: "Wilbur is a farm pig and our marketing pig. Pigs are omnivores, so they eat plants and lots of other foods."
+    wilbur: "Wilbur is a farm pig and our marketing pig. Pigs are omnivores, so they eat plants and lots of other foods.",
+    hunter: "Hunter Shogun is a Shiba Inu, a small, fox-like dog from Japan. Shibas are proud, selective and a little cat-like: aloof until they choose you. When Hunter Shogun picks you, you\u2019re family. He\u2019s the mascot of Native Irish, and he watches over the team from above."
   };
 
   /* jersey.top: small line on the chest (null for team jerseys). jersey.lines: the main credit. */
@@ -128,7 +132,11 @@
       jersey: { lines: ["KRACKERS", "BOILED PEANUTS"] }, logo: "krackers" },
     /* v19: Wilbur, the marketing pig (Michael, Dec 10, 2026). Drawn in code like Spicy, Elon and Peanut; no photo of him on the box or Drive yet.
        Real Wilbur: just under a year old, about 100 lb, pen next to the goats (MORNING_FEED_SOP). */
-    { id: "wilbur", name: "Wilbur", role: "Marketing pig", breed: "Farm pig", fact: FACTS.wilbur, photo: null, glyph: "W", num: 10, jersey: { lines: [] }, house: "sheehan", art: "pig" }
+    { id: "wilbur", name: "Wilbur", role: "Marketing pig", breed: "Farm pig", fact: FACTS.wilbur, photo: null, glyph: "W", num: 10, jersey: { lines: [] }, house: "sheehan", art: "pig" },
+    /* v23 (Michael, Dec 12, 2026): Hunter Shogun, a red/sesame Shiba Inu (his brother's dog, passed away), mascot of Native Irish
+       (aka Sheehan Townstead). Drawn in code like the others, with Sophie's halo. Dark jersey wordmark = Native Irish. */
+    { id: "hunter", name: "Hunter Shogun", role: "Guardian Angel", breed: "Shiba Inu", halo: true, mascotOf: "native-irish", fact: FACTS.hunter, photo: null, glyph: "H", num: 11,
+      jersey: { lines: ["NATIVE", "IRISH"] }, logo: "native-irish", art: "shiba" }
   ];
   ROSTER.forEach(function (p) { p.bio = BIOS[p.id] || ""; });
   var BY_ID = {}; ROSTER.forEach(function (p) { BY_ID[p.id] = p; });
@@ -443,7 +451,103 @@
     c.strokeStyle = "#7a3540"; c.lineWidth = 2.6; c.beginPath(); c.arc(0, 26, 14, 0.35, Math.PI - 0.35); c.stroke();
     c.restore();
   }
-  var ART = { muscovy: drawMuscovy, serama: drawSerama, peanut: drawPeanut, pig: drawPig };
+  /* v23: Hunter Shogun, a red/sesame Shiba Inu (Michael's brother's dog). Flat illustrated style to match the others, front view:
+     warm cinnamon coat with darker sable shading on the forehead and ears, cream cheeks / muzzle / chin / chest (urajiro),
+     pale "four-eyes" brow spots, erect triangular ears, dark almond eyes, black nose, a calm closed-mouth look,
+     and a thick curled tail showing behind his shoulder. The halo is added by the card (p.halo). */
+  function drawShiba(c, cx, cy, r) {
+    c.save();
+    artBg(c, cx, cy, r, "#fbf1dc", "#e0bd8c");
+    c.translate(cx, cy + r * 0.02); c.scale(r / 100, r / 100);
+    c.lineJoin = "round"; c.lineCap = "round";
+    var RED = "#cf8744", RED2 = "#e39d58", SABLE = "#8f4d22", CREAM = "#f8eedb", CREAM2 = "#efdcb8", EDGE = "#7d4220";
+    /* tail: thick, fluffy, curled up over the back, seen behind his right shoulder */
+    (function () {
+      var tx = 66, ty = 64;
+      c.beginPath();
+      c.moveTo(tx - 22, ty + 14); c.bezierCurveTo(tx - 30, ty - 10, tx - 16, ty - 30, tx + 4, ty - 32);
+      c.lineTo(tx + 10, ty - 40); c.lineTo(tx + 16, ty - 30); c.lineTo(tx + 28, ty - 34); c.lineTo(tx + 28, ty - 20);
+      c.bezierCurveTo(tx + 40, ty - 6, tx + 34, ty + 22, tx + 12, ty + 30); c.closePath();
+      c.fillStyle = RED; c.fill(); c.strokeStyle = EDGE; c.lineWidth = 2.4; c.stroke();
+      c.beginPath(); c.moveTo(tx - 12, ty + 10); c.bezierCurveTo(tx - 20, ty - 8, tx - 8, ty - 20, tx + 6, ty - 20);
+      c.strokeStyle = CREAM; c.lineWidth = 8; c.stroke();
+      c.strokeStyle = "rgba(125,66,32,0.4)"; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(tx + 18, ty - 18); c.quadraticCurveTo(tx + 24, ty, tx + 14, ty + 18); c.stroke();
+    })();
+    /* shoulders and chest */
+    c.beginPath(); c.ellipse(0, 112, 74, 50, 0, 0, 6.2832); c.fillStyle = RED; c.fill(); c.strokeStyle = EDGE; c.lineWidth = 2.4; c.stroke();
+    c.save(); c.beginPath(); c.ellipse(0, 112, 74, 50, 0, 0, 6.2832); c.clip();
+    c.fillStyle = "rgba(143,77,34,0.5)"; c.beginPath(); c.ellipse(-58, 100, 20, 42, 0.3, 0, 6.2832); c.fill(); c.beginPath(); c.ellipse(58, 100, 20, 42, -0.3, 0, 6.2832); c.fill();
+    c.restore();
+    /* cream chest bib with soft fur points */
+    c.beginPath(); c.moveTo(-30, 52); c.quadraticCurveTo(-40, 74, -26, 92); c.lineTo(-18, 84); c.lineTo(-10, 100); c.lineTo(0, 88); c.lineTo(10, 100); c.lineTo(18, 84); c.lineTo(26, 92);
+    c.quadraticCurveTo(40, 74, 30, 52); c.closePath(); c.fillStyle = CREAM; c.fill();
+    /* ears: erect triangles, sable at the back, fluffy cream inside */
+    [-1, 1].forEach(function (sx) {
+      c.save(); c.scale(sx, 1);
+      c.beginPath(); c.moveTo(18, -46); c.quadraticCurveTo(26, -80, 50, -90); c.quadraticCurveTo(62, -62, 58, -28); c.closePath();
+      c.fillStyle = RED; c.fill(); c.strokeStyle = EDGE; c.lineWidth = 2.4; c.stroke();
+      c.beginPath(); c.moveTo(30, -48); c.quadraticCurveTo(38, -72, 49, -80); c.quadraticCurveTo(54, -62, 51, -42); c.closePath();
+      c.fillStyle = CREAM2; c.fill();
+      c.beginPath(); c.moveTo(34, -54); c.quadraticCurveTo(40, -70, 47, -76); c.quadraticCurveTo(48, -62, 46, -52); c.closePath();
+      c.fillStyle = "#e4a98c"; c.fill();
+      c.beginPath(); c.moveTo(50, -90); c.quadraticCurveTo(62, -62, 58, -28); c.lineTo(52, -36); c.quadraticCurveTo(56, -62, 50, -90); c.closePath(); c.fillStyle = SABLE; c.fill();
+      c.restore();
+    });
+    /* head: wide Shiba face with cheek tufts */
+    function head() {
+      c.beginPath();
+      c.moveTo(0, -62);
+      c.bezierCurveTo(34, -62, 58, -40, 62, -6);
+      c.lineTo(68, 8); c.lineTo(58, 12); c.lineTo(64, 28); c.lineTo(50, 28); c.lineTo(52, 42);
+      c.bezierCurveTo(40, 58, 18, 66, 0, 66);
+      c.bezierCurveTo(-18, 66, -40, 58, -52, 42);
+      c.lineTo(-50, 28); c.lineTo(-64, 28); c.lineTo(-58, 12); c.lineTo(-68, 8); c.lineTo(-62, -6);
+      c.bezierCurveTo(-58, -40, -34, -62, 0, -62);
+      c.closePath();
+    }
+    head();
+    var hg = c.createRadialGradient(-10, -40, 8, 0, -6, 76); hg.addColorStop(0, RED2); hg.addColorStop(1, RED);
+    c.fillStyle = hg; c.fill();
+    c.save(); head(); c.clip();
+    /* sable shading over the forehead and down the nose bridge */
+    var sg = c.createLinearGradient(0, -62, 0, 0); sg.addColorStop(0, "rgba(143,77,34,0.6)"); sg.addColorStop(1, "rgba(143,77,34,0)");
+    c.fillStyle = sg; c.fillRect(-70, -64, 140, 66);
+    c.fillStyle = "rgba(143,77,34,0.28)"; c.beginPath(); c.moveTo(-5, -50); c.lineTo(5, -50); c.lineTo(9, -8); c.lineTo(-9, -8); c.closePath(); c.fill();
+    /* cream cheeks, muzzle and chin (urajiro) */
+    c.beginPath(); c.moveTo(-70, 4); c.quadraticCurveTo(-48, -4, -26, 0); c.quadraticCurveTo(-12, -6, 0, -4); c.quadraticCurveTo(12, -6, 26, 0); c.quadraticCurveTo(48, -4, 70, 4);
+    c.lineTo(70, 80); c.lineTo(-70, 80); c.closePath(); c.fillStyle = CREAM; c.fill();
+    /* cheek fur edge scallops */
+    c.strokeStyle = "rgba(143,77,34,0.35)"; c.lineWidth = 1.8;
+    [[-54, 14, -44, 24], [-48, 30, -38, 40], [54, 14, 44, 24], [48, 30, 38, 40]].forEach(function (f) { c.beginPath(); c.moveTo(f[0], f[1]); c.quadraticCurveTo((f[0] + f[2]) / 2 + 4, (f[1] + f[3]) / 2 - 3, f[2], f[3]); c.stroke(); });
+    c.restore();
+    head(); c.strokeStyle = EDGE; c.lineWidth = 2.6; c.stroke();
+    /* pale brow spots */
+    [-1, 1].forEach(function (sx) {
+      c.beginPath(); c.ellipse(sx * 26, -27, 8, 4.6, sx * 0.2, 0, 6.2832); c.fillStyle = "#f1d7a6"; c.fill();
+    });
+    /* eyes: dark almond, calm and a little aloof */
+    [-1, 1].forEach(function (sx) {
+      c.save(); c.translate(sx * 26, -11); c.rotate(sx * -0.2);
+      c.beginPath(); c.ellipse(0, 0, 7.2, 5.4, 0, 0, 6.2832); c.fillStyle = "#1c120d"; c.fill();
+      c.beginPath(); c.arc(2 * sx, -1.8, 1.9, 0, 6.2832); c.fillStyle = "#fff"; c.fill();
+      c.beginPath(); c.arc(-2 * sx, 1.6, 0.9, 0, 6.2832); c.fillStyle = "rgba(255,255,255,0.7)"; c.fill();
+      c.restore();
+    });
+    /* muzzle */
+    c.beginPath(); c.ellipse(0, 24, 25, 19, 0, 0, 6.2832); c.fillStyle = "#fcf6e8"; c.fill();
+    /* nose */
+    c.beginPath(); c.moveTo(-9, 9); c.quadraticCurveTo(0, 3, 9, 9); c.quadraticCurveTo(8, 18, 0, 19); c.quadraticCurveTo(-8, 18, -9, 9); c.closePath(); c.fillStyle = "#1a1210"; c.fill();
+    c.beginPath(); c.ellipse(-3, 9, 3, 1.5, -0.2, 0, 6.2832); c.fillStyle = "rgba(255,255,255,0.55)"; c.fill();
+    /* mouth: soft, closed, gently smiling */
+    c.strokeStyle = "#3a231a"; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(0, 19); c.lineTo(0, 27); c.moveTo(-14, 31); c.quadraticCurveTo(-7, 35, 0, 27); c.quadraticCurveTo(7, 35, 14, 31); c.stroke();
+    /* whisker dots */
+    c.fillStyle = "rgba(125,66,32,0.4)";
+    [[-16, 22], [-12, 26], [-18, 27], [16, 22], [12, 26], [18, 27]].forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], 1.1, 0, 6.2832); c.fill(); });
+    c.restore();
+  }
+  var ART = { muscovy: drawMuscovy, serama: drawSerama, peanut: drawPeanut, pig: drawPig, shiba: drawShiba };
 
   /* Clean text wordmark for a sponsor with no confirmed logo file (Native Irish). */
   function wordmark(c, lg, x, y, w, h, color) {
@@ -728,7 +832,7 @@
       '<span class="sr-open-sub">Email us \u00b7 or text or call 914-263-1311</span></a>';
   }
   function tile(lg, cls, label) {
-    var inner = (label ? '<span class="sb-label">' + label + "</span>" : "") + plate(lg) + '<span class="sb-name">' + lg.name + (lg.url ? '&nbsp;<i aria-hidden="true">\u2197</i>' : "") + "</span>";
+    var inner = (label ? '<span class="sb-label">' + label + "</span>" : "") + plate(lg) + '<span class="sb-name">' + lg.name + (lg.url ? '&nbsp;<i aria-hidden="true">\u2197</i>' : "") + "</span>" + (lg.aka ? '<span class="sb-aka">aka ' + lg.aka + "</span>" : "");
     return lg.url
       ? '<a class="' + cls + '" href="' + lg.url + '" target="_blank" rel="noopener sponsored" aria-label="' + lg.name + ' website (opens in a new tab)">' + inner + "</a>"
       : '<div class="' + cls + '">' + inner + "</div>";

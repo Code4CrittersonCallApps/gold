@@ -57,7 +57,8 @@ window.FRIENDS_OF_THE_FARM = {
     "krackers": { tier: "goat", name: "Krackers Boiled Peanuts", src: "krackers-boiled-peanuts.jpg", url: "https://krackers-boiled-peanuts.square.site/", critters: ["peanut"], games: ["sports", "food"],
       /* pig-safe version of their food: shelled and unsalted (vets say no shells and no salty food for pigs) */
       leftovers: [{ e: "\uD83E\uDD5C", name: "Plain peanuts (shelled, no salt)" }] },
-    "native-irish": { tier: "goat", name: "Native Irish", src: null, url: null, wordmark: ["NATIVE", "IRISH"], critters: ["mrna"], games: ["sports"] },
+    /* v23 (Michael, Dec 12, 2026): Native Irish is also called Sheehan Townstead; Hunter Shogun the Shiba Inu is its mascot. */
+    "native-irish": { tier: "goat", name: "Native Irish", aka: "Sheehan Townstead", src: null, url: null, wordmark: ["NATIVE", "IRISH"], critters: ["mrna", "hunter"], games: ["sports"] },
     /* 5&Why (Northeast Florida community hub). Logo from their own site 5andwhy.com (Dec 9, 2026). */
     "five-and-why": { tier: "goat", name: "5&Why", src: "five-and-why.png", url: "https://5andwhy.com/", critters: ["betty"], games: ["sports"] },
     /* Local Postal (shipping hub, 542103 US Hwy 1, Callahan FL 32011). Logo from their own site localpostal.com (Dec 9, 2026). */

@@ -354,8 +354,23 @@ body.sheet-open { overflow: hidden; }
 .contact-sheet-sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.55rem; line-height: 1.4; }
 
 /* Parent gate (v8) */
-.grownup-btn { margin-left: auto; flex: none; border: 1px solid var(--gold-ring); background: transparent; color: var(--gold); font: inherit; font-size: 0.78rem; font-weight: 600; border-radius: 99px; padding: 0.35rem 0.7rem; cursor: pointer; }
-.grownup-btn.is-open { background: var(--gold-soft); }
+/* v23: subtle, grayed-out Adults button: kids stay on the games, adults know where to tap */
+.grownup-btn { margin-left: auto; flex: none; border: 1px solid rgba(168,159,140,0.28); background: transparent; color: var(--subtle); font: inherit; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; border-radius: 99px; padding: 0.4rem 0.8rem; cursor: pointer; opacity: 0.8; }
+.grownup-btn:hover, .grownup-btn:focus-visible { color: var(--muted); border-color: rgba(168,159,140,0.5); opacity: 1; outline: none; }
+.grownup-btn.is-open { color: var(--muted); }
+.adults-card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.9rem; padding: 0.85rem 0.9rem; margin-bottom: 0.55rem; }
+.adults-kicker { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.4rem; }
+.adults-list { margin: 0 0 0.7rem; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.45; color: var(--fg); }
+.adults-list li { margin-bottom: 0.25rem; }
+#adults-sheet .btn { margin-top: 0.45rem; }
+/* v23: Hunter Shogun mascot card (Home) */
+.mascot-card { display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 0.9rem; margin: 0.2rem 0 0.7rem; border-radius: 0.9rem; border: 1px solid var(--gold-ring); background: linear-gradient(135deg, rgba(201,162,39,0.14), var(--surface) 60%); }
+.mascot-art { flex: 0 0 auto; width: 6.4rem; }
+.mascot-bust { display: block; width: 100%; height: auto; }
+.mascot-body { min-width: 0; }
+.mascot-name { font-size: 1.15rem; color: var(--gold); margin: 0.1rem 0 0; }
+.mascot-role { font-size: 0.7rem; color: var(--muted); margin: 0.15rem 0 0.35rem; line-height: 1.35; }
+.mascot-copy { font-size: 0.8rem; line-height: 1.45; color: var(--fg); margin: 0; }
 .gate { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,9,7,0.82); }
 .gate[hidden] { display: none !important; }
 .gate-panel { width: min(24rem, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.4rem 1.2rem 1.1rem; text-align: center; }
@@ -404,3 +419,5 @@ body.sheet-open { overflow: hidden; }
 .sr-open-sub { flex-basis: 100%; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(246,240,225,0.72); }
 a.sr-open:hover { border-color: #f3dc8a; }
 a.sr-open:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
+
+.hub-sponsors .sb-aka { display: block; font-size: 0.6rem; font-weight: 600; color: #6b5a1e; line-height: 1.1; margin-top: -0.15rem; }

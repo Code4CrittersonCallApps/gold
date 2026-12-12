@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=14" />
+<link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
 <div class="app">
@@ -30,7 +30,7 @@
           <span class="brand-sub">Sheehan Homestead · Metro Jacksonville</span>
         </span>
       </a>
-      <button type="button" class="grownup-btn" id="grownup-btn" aria-label="Grown-ups area">🔒 Grown-ups</button>
+      <button type="button" class="grownup-btn" id="grownup-btn" aria-label="Adults area: tutoring, membership and schedule">Adults</button>
     </div>
   </header>
 
@@ -84,6 +84,15 @@
           </span>
           <svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
+        <section class="mascot-card" id="mascot-card" aria-label="Meet Hunter Shogun, mascot of Native Irish">
+          <div class="mascot-art" id="mascot-art" role="img" aria-label="Hunter Shogun, a red Shiba Inu with a golden halo, in a Native Irish jersey"></div>
+          <div class="mascot-body">
+            <span class="door-tag">Meet the mascot</span>
+            <h2 class="mascot-name">Hunter Shogun</h2>
+            <p class="mascot-role">Shiba Inu · Guardian Angel · mascot of Native Irish (aka Sheehan Townstead)</p>
+            <p class="mascot-copy">Shibas are proud, nimble and loyal, and a little bit cat-like. Hunter Shogun is aloof until he chooses you. When he picks you, you're family.</p>
+          </div>
+        </section>
         <div class="btn-row">
           <button class="btn btn-outline btn-block" type="button" id="share-home" data-gate>Share Gold with a friend</button>
           <button class="btn btn-primary btn-block" type="button" data-contact="Book a service">See services &amp; book</button>
@@ -280,6 +289,29 @@
   </main>
 
 
+  <div class="contact-sheet" id="adults-sheet" hidden>
+    <button type="button" class="contact-sheet-backdrop" id="adults-close-bg" aria-label="Close"></button>
+    <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="adults-title">
+      <div class="contact-sheet-grab"></div>
+      <h2 id="adults-title">For adults</h2>
+      <p class="contact-sheet-sub">Tutoring, what Gold includes, and what's on the calendar.</p>
+      <a class="door" id="adults-tutoring" href="https://sheehanhomestead.com/booking-help" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">✏️</span><span class="door-body"><span class="door-tag">Tutoring</span><span class="door-title">Tutoring</span><span class="door-desc">Ask about or book STEM on Call tutoring. Gold members get about 40% off.</span></span><svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <div class="adults-card">
+        <p class="adults-kicker">Gold membership includes</p>
+        <ul class="adults-list">
+          <li>$25 each: STEM Kit, Farm Tour Petting Zoo Ticket, Thrift Gift and Farm Gift</li>
+          <li>About 40% off summer camp, mobile petting zoos and tutoring</li>
+          <li>Access to the video game prototype and other early perks</li>
+          <li>A gift wheel spin every month (Stead Spin)</li>
+        </ul>
+        <a class="btn btn-primary btn-block" id="adults-join" href="https://pay.sheehanhomestead.com/GoldMembership" target="_blank" rel="noopener">Join Gold membership</a>
+      </div>
+      <a class="door" id="adults-schedule" href="https://sheehanhomestead.com/services" target="_blank" rel="noopener"><span class="door-emoji" aria-hidden="true">📅</span><span class="door-body"><span class="door-tag">Schedule</span><span class="door-title">Schedule &amp; calendar</span><span class="door-desc">Daily farm tours, Santa on the Farm (Dec 20), winter camp, homeschool classes and events.</span></span><svg class="door-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <button class="btn btn-outline btn-block" type="button" id="adults-contact" data-contact="Gold membership or tutoring question">Message us</button>
+      <button class="btn btn-ghost btn-block" type="button" id="adults-lock">Lock grown-up mode</button>
+      <button class="btn btn-ghost btn-block" type="button" id="adults-close">Close</button>
+    </div>
+  </div>
   <div class="contact-sheet" id="contact-sheet" hidden>
     <button type="button" class="contact-sheet-backdrop" id="contact-close-bg" aria-label="Close"></button>
     <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="contact-sheet-title">
@@ -344,7 +376,7 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v22", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v23", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
@@ -355,8 +387,8 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script src="js/gold-config.js?v=16"></script>
-<script src="games/js/friends-config.js?v=10"></script>
-<script src="games/js/players.js?v=20"></script>
+<script src="games/js/friends-config.js?v=11"></script>
+<script src="games/js/players.js?v=21"></script>
 <script>
 (function () {
   var PLAY = "https://code4crittersoncallapps.github.io/critters-play/";
@@ -576,7 +608,7 @@ if ("serviceWorker" in navigator) {
   }
   function syncGrownBtn() {
     var on = isParent();
-    grownBtn.textContent = on ? "🔓 Grown-ups · lock" : "🔒 Grown-ups";
+    grownBtn.textContent = "Adults";
     grownBtn.classList.toggle("is-open", on);
   }
   function newQuestion() {
@@ -631,9 +663,19 @@ if ("serviceWorker" in navigator) {
     closeGate();
   });
   document.getElementById("gate-adult").addEventListener("click", function () { openCheck(null); });
-  grownBtn.addEventListener("click", function () {
-    if (isParent()) { setParent(false); toast("Locked · kids' side"); var h = (location.hash || "").replace(/^#/, ""); if (GATED_PANELS[h]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); } }
-    else openCheck(null);
+  /* v23: the header "Adults" button (subtle gray). Grown-up check first, then the Adults sheet:
+     tutoring, what Gold includes, the schedule, and a lock button for grown-up mode. */
+  var adultsSheet = document.getElementById("adults-sheet");
+  function openAdults() { adultsSheet.hidden = false; document.body.classList.add("sheet-open"); }
+  function closeAdults() { adultsSheet.hidden = true; document.body.classList.remove("sheet-open"); }
+  grownBtn.addEventListener("click", function () { requireParent(openAdults); });
+  document.getElementById("adults-close").addEventListener("click", closeAdults);
+  document.getElementById("adults-close-bg").addEventListener("click", closeAdults);
+  document.getElementById("adults-contact").addEventListener("click", closeAdults);
+  document.getElementById("adults-lock").addEventListener("click", function () {
+    setParent(false); closeAdults(); toast("Locked · kids' side");
+    var h = (location.hash || "").replace(/^#/, "");
+    if (GATED_PANELS[h]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); }
   });
   /* Capture-phase guard: any gated control asks for the grown-up check first, then runs as if tapped again. */
   document.addEventListener("click", function (e) {
@@ -644,6 +686,18 @@ if ("serviceWorker" in navigator) {
     requireParent(function () { el.click(); });
   }, true);
   syncGrownBtn();
+  /* v23: Hunter Shogun mascot card on Home: the same drawn bust as the player cards (halo included, Native Irish jersey). */
+  (function mascot() {
+    var host = document.getElementById("mascot-art");
+    if (!host || !window.GoldPlayers) return;
+    function paint() {
+      var cv = GoldPlayers.bust("hunter", 200, paint); cv.className = "mascot-bust";
+      host.innerHTML = ""; host.appendChild(cv);
+    }
+    paint();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(paint, 80); });
+    window.addEventListener("load", function () { setTimeout(paint, 300); });
+  })();
   var firstOpen = false;
   try { firstOpen = !localStorage.getItem(GATE_SEEN); } catch (e) {}
   if (firstOpen) {

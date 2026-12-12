@@ -1301,3 +1301,6 @@ a.sr-open:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
 /* v21: Wiffle Derby pitcher fact */
 .goose-fact { margin: 0.45rem auto 0; max-width: 22rem; padding: 0.45rem 0.7rem; border-radius: 0.7rem; background: rgba(6,20,11,0.55); border: 1px solid rgba(201,162,39,0.3); font-size: 0.8rem; line-height: 1.4; text-align: center; color: #f6f0e1; }
 .goose-fact b { color: #f3dc8a; }
+
+/* v23: Native Irish aka line under the sponsor name */
+.sr-tile .sb-aka { font-size: 0.6rem; font-weight: 600; color: #6b5a1e; line-height: 1.1; margin-top: -0.15rem; }
