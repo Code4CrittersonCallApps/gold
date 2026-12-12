@@ -110,6 +110,7 @@ function home(){
  tile("#/g68","🛠️","Grades 6–8","Engineering & Farm STEM challenges","Ann-Marie's STEM units","band-d")+
  tile("#/sat","🎓","High School + SAT","Timed SAT Reading/Writing + Math","Digital SAT style","band-e")+
  tile("#/adult","🚛","Adults: Test Prep","CDL · HVAC EPA 608 · FL Police CJBAT","Written exams","band-f")+
+ tile("#/lang","🌍","Languages","Spanish · Latin · Italian · Pre-K to 12th","Flashcards · Match · Builder","band-g")+
  tile("#/posse","🎪","On-Call Posse","Crew checklist + talent bundle pricer","Event talent","band-g")+
  '</div>'+foot();
 }
@@ -118,10 +119,12 @@ function prek(){bandPage("Pre-K & K","Letters, sounds and life skills — tap to
  tile("#/alpha","🔤","ABC Sound Match","Which letter does it start with?","FL B.E.S.T. ELA.K.F","band-a"),
  tile("#/letters","🅰️","Big & Little Letters","Match Aa, Bb, Cc…","Letter recognition","band-a"),
  tile("#/life","👟","Practical Life","Buttons, zippers, tie your shoes","Montessori-inspired","band-a"),
+ tile("#/lang/es/prek","🌍","Languages","Spanish · Latin · Italian","Tap to practice","band-a"),
  tile("#/grammar/prek","🔺","Shape Grammar","Goat, hen & bunny sentences","9 shapes","band-a")])}
 function g13(){bandPage("Grades 1–3","Read the classics. Master the math.",[
  tile("#/fables","🐢","Aesop's Fables","Read + comprehension check","FL B.E.S.T. Reading","band-b"),
  tile("#/math","➕","Math Drills","Add, subtract, multiply, x + 3 = 7","Arithmetic → algebra","band-b"),
+ tile("#/lang/es/g13","🌍","Languages","Spanish · Latin · Italian","Tap to practice","band-b"),
  tile("#/grammar/g13","🔺","Shape Grammar","Pig, tortoise & Sophie sentences","9 shapes","band-b")])}
 function g36(){bandPage("Grades 3–6","Two Magnum Opus capstones plus real-life skills.",[
  tile("#/circuit","💡","Circuit Lab","4th-Grade Magnum Opus: light the bulb","FL Science: closed circuits","band-c"),
@@ -129,6 +132,7 @@ function g36(){bandPage("Grades 3–6","Two Magnum Opus capstones plus real-life
  tile("#/checkbook","💵","Checkbook Balancer","Deposits, checks, running balance","Financial literacy","band-c"),
  tile("#/history","🏛️","Ancient World Quiz","Sumer, Egypt, Greece, Rome, Native Americans","FL Social Studies","band-c"),
  tile("#/plants","🌿","Chlorophyll Check","Photosynthesis quick quiz","FL Science: plants","band-c"),
+ tile("#/lang/es/g36","🌍","Languages","Spanish · Latin · Italian","Tap to practice","band-c"),
  tile("#/grammar/g36","🔺","Shape Grammar","Circuits, Nile & chlorophyll sentences","9 shapes","band-c")])}
 function adult(){bandPage("Adults: Written-Test Prep","Careers with a written exam at the door. Practice until you pass.",[
  tile("#/cdl","🚛","CDL General Knowledge","Florida CDL written test practice","Pass 80%","band-f"),
@@ -304,7 +308,7 @@ var PROJ=[
  {id:"solar",e:"☀️",t:"Solar Oven",tr:"STEM Engineering",g:"Reach the highest temperature using sunlight only.",m:"Pizza box, foil, plastic wrap, black paper, thermometer, tape",u:"°F reached",hi:1}];
 var EDP=["Ask — define the problem & limits","Imagine — brainstorm 3 ideas","Plan — sketch & list materials","Create — build version 1","Test — record results","Improve — redesign & retest"];
 function g68list(){var P=LS.get("proj",{});
- V.innerHTML='<h2>Grades 6–8 · Engineering & Farm STEM</h2><p style="margin:0 0 12px;color:#6b6b62">Ann-Marie\'s hands-on STEM Engineering + Farm STEM units. Pick a challenge, follow the design process, log your tests.</p><div class="tiles">'+PROJ.map(function(p){var s=P[p.id]||{};var n=(s.steps||[]).filter(Boolean).length;return tile("#/proj/"+p.id,p.e,p.t,p.tr+" · "+n+"/6 steps",s.best!=null?"Best: "+s.best+" "+p.u:"Not started","band-d")}).join("")+tile("#/grammar/g68","🔺","Shape Grammar","Bridge, filter & catapult sentences","9 shapes","band-d")+'</div>'+foot()}
+ V.innerHTML='<h2>Grades 6–8 · Engineering & Farm STEM</h2><p style="margin:0 0 12px;color:#6b6b62">Ann-Marie\'s hands-on STEM Engineering + Farm STEM units. Pick a challenge, follow the design process, log your tests.</p><div class="tiles">'+PROJ.map(function(p){var s=P[p.id]||{};var n=(s.steps||[]).filter(Boolean).length;return tile("#/proj/"+p.id,p.e,p.t,p.tr+" · "+n+"/6 steps",s.best!=null?"Best: "+s.best+" "+p.u:"Not started","band-d")}).join("")+tile("#/lang/es/g68","🌍","Languages","Spanish · Latin · Italian","Tap to practice","band-d")+tile("#/grammar/g68","🔺","Shape Grammar","Bridge, filter & catapult sentences","9 shapes","band-d")+'</div>'+foot()}
 function proj(id){var p=PROJ.filter(function(x){return x.id===id})[0];if(!p){g68list();return}var P=LS.get("proj",{});var s=P[id]||{steps:[],trials:[],best:null};
  function save(){P[id]=s;LS.set("proj",P)}
  function draw(){var n=s.steps.filter(Boolean).length;
@@ -335,6 +339,142 @@ function posse(){var S=LS.get("posse",{hrs:{},m:30,crew:{}});function save(){LS.
   $("#q").onclick=function(){var txt="Sheehan Homestead On-Call Posse — Event Entertainment Quote\n"+lines.map(function(l){return "• "+l}).join("\n")+"\nTotal: $"+client.toLocaleString()+"\nBackground-checked, insured talent. Book: https://sheehanhomestead.com/booking-help";if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast("📋 Quote copied")},function(){toast("Copy blocked — long-press to copy")});else toast("Copy not supported")};
  }draw()}
 
+
+/* ---------- LANGUAGES (v2): Spanish · Latin · Italian ---------- */
+var LG={
+ es:{n:"Spanish",f:"🇪🇸",v:"es-ES",c:"#c0392b"},
+ la:{n:"Latin",f:"🏛️",v:"it-IT",c:"#6b4fa0"},
+ it:{n:"Italian",f:"🇮🇹",v:"it-IT",c:"#1e7a46"}};
+var LGORDER=["es","la","it"];
+var LB={
+ prek:{n:"Pre-K & K",lv:"a",cls:"band-a"},
+ g13:{n:"Grades 1–3",lv:"a",cls:"band-b"},
+ g36:{n:"Grades 3–6",lv:"m",cls:"band-c"},
+ g68:{n:"Grades 6–8",lv:"m",cls:"band-d"},
+ hs:{n:"High School",lv:"h",cls:"band-e"}};
+var LBORDER=["prek","g13","g36","g68","hs"];
+var LVL={a:"Basic words & greetings",m:"Grammar, sentences & Latin roots",h:"Conversation, reading & SAT root vocabulary"};
+/* vocab: [target, english, emoji] */
+var LV={
+ a:{
+  es:[["hola","hello","👋"],["adiós","goodbye","🚪"],["gracias","thank you","🙏"],["por favor","please","🤲"],["sí","yes","✅"],["no","no","❌"],["buenos días","good morning","🌅"],["rojo","red","🔴"],["azul","blue","🔵"],["uno","one","1️⃣"],["dos","two","2️⃣"],["tres","three","3️⃣"],["gato","cat","🐱"],["perro","dog","🐶"],["cabra","goat","🐐"],["sol","sun","☀️"],["agua","water","💧"],["mamá","mom","👩"]],
+  la:[["salvē","hello","👋"],["valē","goodbye","🚪"],["grātiās","thank you","🙏"],["ita","yes","✅"],["minimē","no","❌"],["ruber","red","🔴"],["caeruleus","blue","🔵"],["ūnus","one","1️⃣"],["duo","two","2️⃣"],["trēs","three","3️⃣"],["fēlēs","cat","🐱"],["canis","dog","🐶"],["capra","goat","🐐"],["sōl","sun","☀️"],["aqua","water","💧"],["māter","mother","👩"],["lūna","moon","🌙"],["puella","girl","👧"]],
+  it:[["ciao","hello / bye","👋"],["arrivederci","goodbye","🚪"],["grazie","thank you","🙏"],["per favore","please","🤲"],["sì","yes","✅"],["no","no","❌"],["buongiorno","good morning","🌅"],["rosso","red","🔴"],["blu","blue","🔵"],["uno","one","1️⃣"],["due","two","2️⃣"],["tre","three","3️⃣"],["gatto","cat","🐱"],["cane","dog","🐶"],["capra","goat","🐐"],["sole","sun","☀️"],["acqua","water","💧"],["mamma","mom","👩"]]},
+ m:{
+  es:[["la escuela","the school","🏫"],["el libro","the book","📚"],["la maestra","the teacher","👩‍🏫"],["el amigo","the friend","🧑‍🤝‍🧑"],["la familia","the family","👨‍👩‍👧"],["la casa","the house","🏠"],["comer","to eat","🍽️"],["beber","to drink","🥤"],["hablar","to speak","🗣️"],["escribir","to write","✍️"],["grande","big","🐘"],["pequeño","small","🐭"],["feliz","happy","😊"],["rápido","fast","⚡"],["hoy","today","📅"],["mañana","tomorrow","⏭️"],["¿cómo estás?","how are you?","🙂"],["mucho gusto","nice to meet you","🤝"]],
+  la:[["schola","school","🏫"],["liber","book","📚"],["magistra","teacher (female)","👩‍🏫"],["amīcus","friend","🧑‍🤝‍🧑"],["familia","family","👨‍👩‍👧"],["casa","house","🏠"],["edō","I eat","🍽️"],["bibō","I drink","🥤"],["dīcō","I say","🗣️"],["scrībō","I write","✍️"],["magnus","big","🐘"],["parvus","small","🐭"],["laetus","happy","😊"],["celer","fast","⚡"],["hodiē","today","📅"],["crās","tomorrow","⏭️"],["puer","boy","👦"],["rēx","king","👑"]],
+  it:[["la scuola","the school","🏫"],["il libro","the book","📚"],["la maestra","the teacher","👩‍🏫"],["l'amico","the friend","🧑‍🤝‍🧑"],["la famiglia","the family","👨‍👩‍👧"],["la casa","the house","🏠"],["mangiare","to eat","🍽️"],["bere","to drink","🥤"],["parlare","to speak","🗣️"],["scrivere","to write","✍️"],["grande","big","🐘"],["piccolo","small","🐭"],["felice","happy","😊"],["veloce","fast","⚡"],["oggi","today","📅"],["domani","tomorrow","⏭️"],["come stai?","how are you?","🙂"],["piacere","nice to meet you","🤝"]]},
+ h:{
+  es:[["el aeropuerto","the airport","✈️"],["la cuenta, por favor","the check, please","🧾"],["¿cuánto cuesta?","how much does it cost?","💵"],["el trabajo","the job / work","💼"],["la universidad","the university","🎓"],["aunque","although","🔀"],["sin embargo","however","🔁"],["por lo tanto","therefore","➡️"],["desarrollar","to develop","📈"],["lograr","to achieve","🏆"],["la investigación","the research","🔬"],["el medio ambiente","the environment","🌎"],["la ciudadanía","citizenship","🗳️"],["aprovechar","to take advantage of","🎯"],["el desafío","the challenge","🧗"],["disponible","available","🟢"]],
+  la:[["rēs pūblica","the republic / state","🏛️"],["senātus","senate","🏛️"],["imperium","command / empire","👑"],["bellum","war","⚔️"],["pāx","peace","🕊️"],["iūstitia","justice","⚖️"],["lēx","law","📜"],["cīvis","citizen","🗳️"],["virtūs","courage / virtue","💪"],["fātum","fate","🌠"],["glōria","glory","🏆"],["fidēs","faith / trust","🤝"],["tempus","time","⏳"],["vēritās","truth","🔎"],["sapientia","wisdom","🦉"],["lībertās","freedom","🗽"]],
+  it:[["l'aeroporto","the airport","✈️"],["il conto, per favore","the check, please","🧾"],["quanto costa?","how much does it cost?","💵"],["il lavoro","the job / work","💼"],["l'università","the university","🎓"],["sebbene","although","🔀"],["tuttavia","however","🔁"],["quindi","therefore","➡️"],["sviluppare","to develop","📈"],["riuscire","to succeed","🏆"],["la ricerca","the research","🔬"],["l'ambiente","the environment","🌎"],["la cittadinanza","citizenship","🗳️"],["approfittare","to take advantage of","🎯"],["la sfida","the challenge","🧗"],["disponibile","available","🟢"]]}};
+/* builder: {p: phrase, e: english, w: [chips in correct order]} */
+var LB_BUILD={
+ a:{
+  es:[{p:"Buenos días",e:"Good morning",w:["Buenos","días"]},{p:"Gracias por la ayuda",e:"Thanks for the help",w:["Gracias","por","la","ayuda"]},{p:"Yo tengo un gato",e:"I have a cat",w:["Yo","tengo","un","gato"]},{p:"Me gusta el sol",e:"I like the sun",w:["Me","gusta","el","sol"]}],
+  la:[{p:"Salvē, amīce!",e:"Hello, friend!",w:["Salvē,","amīce!"]},{p:"Capra est alba",e:"The goat is white",w:["Capra","est","alba"]},{p:"Canis currit",e:"The dog runs",w:["Canis","currit"]},{p:"Puella aquam portat",e:"The girl carries water",w:["Puella","aquam","portat"]}],
+  it:[{p:"Buongiorno",e:"Good morning",w:["Buongiorno"]},{p:"Grazie per l'aiuto",e:"Thanks for the help",w:["Grazie","per","l'aiuto"]},{p:"Io ho un gatto",e:"I have a cat",w:["Io","ho","un","gatto"]},{p:"Mi piace il sole",e:"I like the sun",w:["Mi","piace","il","sole"]}]},
+ m:{
+  es:[{p:"La cabra come hierba.",e:"The goat eats grass.",w:["La","cabra","come","hierba."]},{p:"Mi hermano es más alto que yo.",e:"My brother is taller than me.",w:["Mi","hermano","es","más","alto","que","yo."]},{p:"Nosotros vamos a la escuela.",e:"We go to school.",w:["Nosotros","vamos","a","la","escuela."]},{p:"Ella escribe una carta.",e:"She writes a letter.",w:["Ella","escribe","una","carta."]}],
+  la:[{p:"Puella rosam portat.",e:"The girl carries a rose.",w:["Puella","rosam","portat."]},{p:"Agricola equum videt.",e:"The farmer sees the horse.",w:["Agricola","equum","videt."]},{p:"Puerī in hortō lūdunt.",e:"The boys play in the garden.",w:["Puerī","in","hortō","lūdunt."]},{p:"Magistra librum legit.",e:"The teacher reads a book.",w:["Magistra","librum","legit."]}],
+  it:[{p:"La capra mangia l'erba.",e:"The goat eats the grass.",w:["La","capra","mangia","l'erba."]},{p:"Mio fratello è più alto di me.",e:"My brother is taller than me.",w:["Mio","fratello","è","più","alto","di","me."]},{p:"Noi andiamo a scuola.",e:"We go to school.",w:["Noi","andiamo","a","scuola."]},{p:"Lei scrive una lettera.",e:"She writes a letter.",w:["Lei","scrive","una","lettera."]}]},
+ h:{
+  es:[{p:"Aunque llovía, seguimos trabajando.",e:"Although it was raining, we kept working.",w:["Aunque","llovía,","seguimos","trabajando."]},{p:"Si tuviera tiempo, estudiaría italiano.",e:"If I had time, I would study Italian.",w:["Si","tuviera","tiempo,","estudiaría","italiano."]},{p:"La investigación fue publicada ayer.",e:"The research was published yesterday.",w:["La","investigación","fue","publicada","ayer."]}],
+  la:[{p:"Senātus populusque Rōmānus",e:"The Senate and the People of Rome",w:["Senātus","populusque","Rōmānus"]},{p:"Vēnī, vīdī, vīcī.",e:"I came, I saw, I conquered.",w:["Vēnī,","vīdī,","vīcī."]},{p:"Gallia est omnis dīvīsa in partēs trēs.",e:"All Gaul is divided into three parts.",w:["Gallia","est","omnis","dīvīsa","in","partēs","trēs."]}],
+  it:[{p:"Sebbene piovesse, abbiamo continuato a lavorare.",e:"Although it was raining, we kept working.",w:["Sebbene","piovesse,","abbiamo","continuato","a","lavorare."]},{p:"Se avessi tempo, studierei lo spagnolo.",e:"If I had time, I would study Spanish.",w:["Se","avessi","tempo,","studierei","lo","spagnolo."]},{p:"La ricerca è stata pubblicata ieri.",e:"The research was published yesterday.",w:["La","ricerca","è","stata","pubblicata","ieri."]}]}};
+/* Latin roots shared by all three languages: [root, meaning, word, word meaning] */
+var ROOTS={
+ a:[["aqu","water","aquarium","a tank of water for fish"],["sol","sun","solar","powered by the sun"],["lun","moon","lunar","about the moon"],["stell","star","constellation","a group of stars"],["terra","earth","terrain","the land"],["port","carry","transport","to carry from place to place"]],
+ m:[["scrib / script","write","describe","to write about"],["dict","say","dictate","to say aloud for writing"],["aud","hear","audience","people who listen"],["vid / vis","see","visible","able to be seen"],["rupt","break","interrupt","to break in"],["port","carry","export","to carry out of a country"],["bene","good / well","benefit","a good result"],["mal","bad","malfunction","to work badly"],["aqua","water","aquatic","living in water"],["terra","earth / land","territory","land that is owned"]],
+ h:[["bene","good / well","benevolent","kind, wishing good"],["male","bad","malevolent","wishing harm"],["ver","true","veracity","truthfulness"],["cred","believe","credulous","quick to believe"],["luc","light","lucid","clear, easy to understand"],["magn","great / large","magnanimous","generous, big-hearted"],["loqu / loc","speak","loquacious","very talkative"],["omni","all","omniscient","all-knowing"],["temp","time","temporal","relating to time"],["voc","call / voice","vociferous","loud, calling out"],["nov","new","novice","a beginner"],["greg","flock / group","gregarious","sociable, likes groups"]]};
+function sayAs(t,v){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){var u=new SpeechSynthesisUtterance(t.replace(/[¡!¿?.,]/g,""));u.rate=.8;u.lang=v;speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}}
+function lgHead(lang,band){var L=LG[lang];return '<div class="chips">'+LGORDER.map(function(k){return '<a class="chip'+(k===lang?" on":"")+'" style="text-decoration:none" href="#/lang/'+k+'/'+band+'">'+LG[k].f+' '+LG[k].n+'</a>'}).join("")+'</div><div class="chips">'+LBORDER.map(function(b){return '<a class="chip sm2'+(b===band?" on":"")+'" style="text-decoration:none;font-size:.8rem;padding:6px 11px" href="#/lang/'+lang+'/'+b+'">'+LB[b].n+'</a>'}).join("")+'</div>'}
+function langHome(arg){
+ var L=LG[arg]?arg:LS.get("lglang","es");
+ var h='<h2>🌍 Languages</h2><p style="margin:0 0 10px;color:#6b6b62">Spanish, Latin & Italian · Pre-K through 12th grade</p><div class="chips">'+LGORDER.map(function(k,i){return '<button class="chip'+(k===L?" on":"")+'" data-lg="'+k+'">'+(i+1)+'. '+LG[k].f+' '+LG[k].n+'</button>'}).join("")+'</div><div class="tiles">'+LBORDER.map(function(b){return tile("#/lang/"+L+"/"+b,LG[L].f,LB[b].n,LG[L].n+" · "+LVL[LB[b].lv],"Flashcards · Match · Builder · Quiz",LB[b].cls)}).join("")+'</div>'+foot();
+ V.innerHTML=h;$$("[data-lg]").forEach(function(b){b.onclick=function(){LS.set("lglang",b.dataset.lg);langHome(b.dataset.lg)}})}
+function langLang(lang,band){
+ if(!LG[lang]){langHome();return} if(!LB[band])band="prek"; LS.set("lglang",lang);
+ var lv=LB[band].lv,L=LG[lang],bk=LS.get("best:lq:"+lang+":"+lv,0);
+ V.innerHTML='<h2>'+L.f+' '+L.n+' · '+LB[band].n+'</h2><p style="margin:0 0 10px;color:#6b6b62">'+LVL[lv]+'</p>'+lgHead(lang,band)+'<div class="tiles">'+
+  tile("#/lang/"+lang+"/"+band+"/cards","🃏","Flashcards","Tap to flip · hear it · mark known",LV[lv][lang].length+" cards",LB[band].cls)+
+  tile("#/lang/"+lang+"/"+band+"/match","🧩","Match Game","Pair "+L.n+" words with English","6 pairs",LB[band].cls)+
+  tile("#/lang/"+lang+"/"+band+"/build","🧱","Phrase Builder","Tap words in order to build it",LB_BUILD[lv][lang].length+" phrases",LB[band].cls)+
+  tile("#/lang/"+lang+"/"+band+"/roots","🌱","Latin Roots","Root → meaning → English word",ROOTS[lv].length+" roots",LB[band].cls)+
+  tile("#/lang/"+lang+"/"+band+"/quiz","❓","Quick Quiz",L.n+" → English"+(lv==="a"?"":" + roots"),bk?"Best "+bk+"%":"8 questions",LB[band].cls)+
+  '</div><div class="row" style="margin-top:12px"><a class="btn alt sm" style="text-decoration:none" href="#/lang/'+lang+'">← All grades</a></div>'+foot();}
+function langCards(lang,band){
+ var lv=LB[band].lv,cards=LV[lv][lang],i=0,flip=false,known=LS.get("known:"+lang+":"+lv,{});
+ function draw(){var c=cards[i],k=Object.keys(known).filter(function(x){return known[x]}).length;
+  V.innerHTML='<h2>🃏 '+LG[lang].f+' '+LG[lang].n+' Flashcards</h2><div class="stat"><span>'+LB[band].n+'</span><span>⭐ '+k+' / '+cards.length+' known</span></div><div class="bar" style="margin-bottom:10px"><i style="width:'+Math.round(k/cards.length*100)+'%"></i></div>'+
+   '<button class="fc'+(flip?" fl":"")+'" id="fc"><span class="fce">'+(flip?"":c[2])+'</span><span class="fcw">'+(flip?esc(c[1]):esc(c[0]))+'</span><small>'+(flip?"English":LG[lang].n)+" · tap to flip"+'</small></button>'+
+   '<div class="row" style="margin-top:10px;justify-content:center"><button class="btn alt" id="hear">🔊 Hear</button><button class="btn alt" id="prev">←</button><span style="font-weight:700">'+(i+1)+'/'+cards.length+'</span><button class="btn alt" id="next">→</button></div>'+
+   '<div class="row" style="margin-top:10px"><button class="btn" id="know" style="flex:1">'+(known[i]?"✅ Known":"I know this")+'</button><a class="btn alt" style="text-decoration:none" href="#/lang/'+lang+'/'+band+'">Done</a></div>'+foot();
+  $("#fc").onclick=function(){flip=!flip;draw()};
+  $("#hear").onclick=function(){sayAs(c[0],LG[lang].v)};
+  $("#prev").onclick=function(){i=(i-1+cards.length)%cards.length;flip=false;draw()};
+  $("#next").onclick=function(){i=(i+1)%cards.length;flip=false;draw()};
+  $("#know").onclick=function(){known[i]=!known[i];LS.set("known:"+lang+":"+lv,known);if(known[i]){toast("⭐ Known!");i=(i+1)%cards.length;flip=false}draw()};
+ }draw()}
+function langMatch(lang,band){
+ var lv=LB[band].lv,round=0;
+ function start(){var set=shuffle(LV[lv][lang]).slice(0,6),sel=null,done=0,miss=0,t0=Date.now();
+  var tiles=shuffle(set.map(function(c,i){return {i:i,t:c[0],s:"t"}}).concat(set.map(function(c,i){return {i:i,t:c[1],s:"e"}})));
+  function draw(fin){V.innerHTML='<h2>🧩 Match · '+LG[lang].f+' '+LG[lang].n+'</h2><div class="stat"><span>'+done+' / 6 pairs</span><span>Misses: '+miss+'</span></div>'+
+   '<div class="match">'+tiles.map(function(x,j){return '<button class="mt '+(x.s==="t"?"tg":"en")+(x.d?" d":"")+(sel===j?" sel":"")+'" data-j="'+j+'">'+esc(x.t)+'</button>'}).join("")+'</div>'+
+   (fin?'<div class="expl" style="background:#e7f7ee"><b>🏆 All matched!</b> '+miss+' miss'+(miss===1?"":"es")+'.</div><div class="row" style="margin-top:10px"><button class="btn" id="again">New round</button><a class="btn alt" style="text-decoration:none" href="#/lang/'+lang+'/'+band+'">Back</a></div>':'<p style="color:#6b6b62;font-size:.88rem;text-align:center">Tap a '+LG[lang].n+' word, then its English meaning.</p>')+foot();
+   $$(".mt").forEach(function(b){b.onclick=function(){var j=+b.dataset.j;if(tiles[j].d)return;
+    if(sel===null){sel=j;draw();return}
+    if(sel===j){sel=null;draw();return}
+    var a=tiles[sel],c=tiles[j];
+    if(a.i===c.i&&a.s!==c.s){a.d=c.d=1;done++;sel=null;if(c.s==="t")sayAs(c.t,LG[lang].v);draw(done===6)}
+    else{miss++;var s1=sel;sel=null;var x=$$(".mt")[s1],y=$$(".mt")[j];if(x)x.classList.add("bad");if(y)y.classList.add("bad");setTimeout(function(){draw()},450)}}});
+   var ag=$("#again");if(ag)ag.onclick=start}
+  draw()}
+ start()}
+function langBuild(lang,band){
+ var lv=LB[band].lv,items=LB_BUILD[lv][lang],i=0,score=0;
+ function drawItem(){var it=items[i],pool=shuffle(it.w.map(function(w,k){return {w:w,k:k}})),built=[],checked=false;
+  function draw(){V.innerHTML='<h2>🧱 Phrase Builder · '+LG[lang].f+' '+LG[lang].n+'</h2><div class="card"><div class="stat"><span>'+(i+1)+' / '+items.length+'</span><span>✅ '+score+'</span></div><div class="expl" style="margin-top:0">English: <b>'+esc(it.e)+'</b></div>'+
+   '<div class="slot">'+(built.length?built.map(function(b,j){return '<button class="tok in" data-out="'+j+'">'+esc(pool[b].w)+'</button>'}).join(""):'<span style="color:#9a9a90">Tap words below…</span>')+'</div>'+
+   '<div class="pool">'+pool.map(function(p,j){return '<button class="tok'+(built.indexOf(j)>=0?" used":"")+'" data-in="'+j+'" '+(built.indexOf(j)>=0?"disabled":"")+'>'+esc(p.w)+'</button>'}).join("")+'</div>'+
+   '<div id="fb"></div><div class="row" style="margin-top:10px"><button class="btn alt sm" id="undo">↺ Undo</button><button class="btn alt sm" id="hear">🔊 Hear it</button><button class="btn" id="chk" style="flex:1" '+(built.length===it.w.length?"":"disabled")+'>Check</button></div></div>'+foot();
+   $$("[data-in]").forEach(function(b){b.onclick=function(){built.push(+b.dataset.in);draw()}});
+   $$("[data-out]").forEach(function(b){b.onclick=function(){built.splice(+b.dataset.out,1);draw()}});
+   $("#undo").onclick=function(){built.pop();draw()};
+   $("#hear").onclick=function(){sayAs(it.p,LG[lang].v)};
+   $("#chk").onclick=function(){var ok=built.every(function(b,j){return pool[b].k===j});var good=ok&&!checked;
+    if(ok){if(good)score++;sayAs(it.p,LG[lang].v);$("#fb").innerHTML='<div class="expl" style="background:#e7f7ee">✅ <b>'+esc(it.p)+'</b></div><button class="btn" id="nx" style="width:100%;margin-top:8px">'+(i+1<items.length?"Next phrase →":"Finish")+'</button>';$("#nx").onclick=function(){i++;if(i<items.length)drawItem();else{var pct=Math.round(score/items.length*100);V.innerHTML='<h2>🧱 Phrase Builder</h2><div class="card" style="text-align:center"><div class="big">'+(pct>=80?"🏆":"👍")+'</div><h1>'+score+' / '+items.length+' first try</h1><div class="row" style="justify-content:center"><button class="btn" id="again">Again</button><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="#/lang/'+lang+'/'+band+'">Back</a></div></div>'+foot();$("#again").onclick=function(){i=0;score=0;drawItem()}}};$(".stat").innerHTML='<span>'+(i+1)+' / '+items.length+'</span><span>✅ '+score+'</span>'}
+    else{checked=true;$("#fb").innerHTML='<div class="expl" style="background:#fdeceb">❌ Not quite — tap a word in your line to move it back, or ↺ Undo.</div>'}};
+  }draw()}
+ drawItem()}
+function langRoots(lang,band){
+ var lv=LB[band].lv,R=ROOTS[lv],i=0,score=0,mode=0;
+ function draw(){if(mode===0){V.innerHTML='<h2>🌱 Latin Roots</h2><p style="margin:0 0 10px;color:#6b6b62">Latin, Spanish and Italian all grew from the same roots. Learn the root, unlock the English word.</p><div class="grid4 rgrid">'+R.map(function(r){return '<div class="rc"><b>'+r[0]+'</b><span>= '+r[1]+'</span><small>'+r[2]+' → '+r[3]+'</small></div>'}).join("")+'</div><button class="btn" id="go" style="width:100%;margin-top:12px">Quiz me on roots →</button><div class="row" style="margin-top:10px"><a class="btn alt sm" style="text-decoration:none" href="#/lang/'+(lang||"la")+'/'+band+'">← Back</a></div>'+foot();$("#go").onclick=function(){mode=1;draw()};return}
+  if(i>=R.length){var pct=Math.round(score/R.length*100),best=LS.get("best:roots:"+lv,0);if(pct>best)LS.set("best:roots:"+lv,pct);V.innerHTML='<h2>🌱 Latin Roots</h2><div class="card" style="text-align:center"><div class="big">'+(pct>=80?"🏆":"📚")+'</div><h1>'+pct+'%</h1><p>'+score+' / '+R.length+'</p><div class="row" style="justify-content:center"><button class="btn" id="again">Review & retry</button></div></div>'+foot();$("#again").onclick=function(){i=0;score=0;mode=0;draw()};return}
+  var r=R[i],askMean=i%2===0,opts;
+  if(askMean)opts=shuffle([r[1]].concat(shuffle(R.filter(function(x){return x!==r})).slice(0,3).map(function(x){return x[1]})));
+  else opts=shuffle([r[3]].concat(shuffle(R.filter(function(x){return x!==r})).slice(0,3).map(function(x){return x[3]})));
+  var ans=askMean?r[1]:r[3];
+  V.innerHTML='<h2>🌱 Latin Roots Quiz</h2><div class="card"><div class="stat"><span>'+(i+1)+' / '+R.length+'</span><span>✅ '+score+'</span></div>'+(askMean?'<h3>What does the Latin root <span style="color:#6b4fa0">'+r[0]+'</span> mean?</h3>':'<div class="big" style="font-size:2rem">'+r[2]+'</div><h3>What does <b>'+r[2]+'</b> mean? (root: '+r[0]+')</h3>')+'<div class="opts">'+opts.map(function(o){return '<button class="opt" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div><div id="ex"></div></div>'+foot();
+  var answered=false;$$("[data-o]").forEach(function(b){b.onclick=function(){if(answered)return;answered=true;var ok=b.dataset.o===ans;if(ok){score++;b.classList.add("ok")}else{b.classList.add("bad");$$("[data-o]").forEach(function(x){if(x.dataset.o===ans)x.classList.add("ok")})}
+   $("#ex").innerHTML='<div class="expl">'+(ok?"✅ ":"❌ ")+r[0]+' = '+r[1]+' · '+r[2]+' = '+r[3]+'</div><button class="btn" id="nx" style="width:100%;margin-top:8px">'+(i+1<R.length?"Next →":"See score")+'</button>';$("#nx").onclick=function(){i++;draw()}}});
+ }draw()}
+function langQuiz(lang,band){
+ var lv=LB[band].lv,V_=LV[lv][lang],qs=shuffle(V_).slice(0,lv==="a"?8:6).map(function(c){
+  var toEn=Math.random()<.6,opts;
+  if(toEn)opts=shuffle([c[1]].concat(shuffle(V_.filter(function(x){return x!==c})).slice(0,3).map(function(x){return x[1]})));
+  else opts=shuffle([c[0]].concat(shuffle(V_.filter(function(x){return x!==c})).slice(0,3).map(function(x){return x[0]})));
+  return {q:(toEn?LG[lang].n+": <b>"+esc(c[0])+"</b> means…":"How do you say <b>"+esc(c[1])+"</b> in "+LG[lang].n+"?"),a:opts.map(esc),c:opts.indexOf(toEn?c[1]:c[0]),x:c[0]+" = "+c[1],tag:LG[lang].n+" vocabulary"}});
+ if(lv!=="a"){shuffle(ROOTS[lv]).slice(0,2).forEach(function(r){var opts=shuffle([r[1]].concat(shuffle(ROOTS[lv].filter(function(x){return x!==r})).slice(0,3).map(function(x){return x[1]})));qs.push({q:"The Latin root <b>"+r[0]+"</b> means…",a:opts,c:opts.indexOf(r[1]),x:r[0]+" = "+r[1]+" → "+r[2]+" ("+r[3]+")",tag:"Latin roots"})})}
+ quiz({key:"lq:"+lang+":"+lv,title:"❓ "+LG[lang].f+" "+LG[lang].n+" Quiz · "+LB[band].n,qs:qs,back:"#/lang/"+lang+"/"+band})}
+function langRoute(a,b,c){if(!a){langHome();return}
+ if(!LG[a]){langHome();return}
+ if(!b){langHome(a);return}
+ if(!LB[b])b="prek";
+ if(!c){langLang(a,b);return}
+ if(c==="cards")langCards(a,b);else if(c==="match")langMatch(a,b);else if(c==="build")langBuild(a,b);else if(c==="roots")langRoots(a,b);else if(c==="quiz")langQuiz(a,b);else langLang(a,b)}
+
 /* ---------- ROUTER ---------- */
 var R={home:[home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:[letters,"prek"],life:[life,"prek"],g13:[g13],fables:[fables,"g13"],math:[math,"g13"],g36:[g36],
  circuit:[circuit,"g36"],essay:[essay,"g36"],checkbook:[checkbook,"g36"],
@@ -346,15 +486,17 @@ var R={home:[home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:
  cdl:[function(){quiz({key:"cdl",title:"🚛 CDL General Knowledge",qs:CDL,pass:80,back:"#/adult"})},"adult"],
  epa:[function(){quiz({key:"epa",title:"❄️ EPA 608 Core",qs:EPA,pass:72,back:"#/adult"})},"adult"],
  cjbat:[function(){quiz({key:"cjbat",title:"🚓 FL Police CJBAT Practice",qs:CJBAT,back:"#/adult"})},"adult"],
- posse:[posse]};
+ posse:[posse],
+ lang:[function(a,b,c){langRoute(a,b,c)},1]};
 var parentOf=null;
 function route(){clearTimers();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
- var parts=(location.hash||"#/home").replace(/^#\/?/,"").split("/"),name=parts[0]||"home",arg=parts[1];
+ var parts=(location.hash||"#/home").replace(/^#\/?/,"").split("/"),name=parts[0]||"home",arg=parts[1],b=parts[2],c=parts[3];
  var r=R[name]||R.home;if(!R[name])name="home";
  parentOf=name==="home"?null:(arg!==undefined&&(name==="fables")?"fables":(typeof r[1]==="string"?r[1]:"home"));
+ if(name==="lang"){if(!arg)parentOf="home";else if(!b)parentOf="lang";else if(!c)parentOf="lang/"+arg;else parentOf="lang/"+arg+"/"+b}
  if(name==="grammar")parentOf=arg?({prek:"prek",g13:"g13",g36:"g36",g68:"g68",hs:"home"}[arg]||"home"):"home";
  backBtn.classList.toggle("on",!!parentOf);
- r[0](arg);window.scrollTo(0,0)}
+ if(name==="lang"){r[0](arg,b,c)}else{r[0](arg)}window.scrollTo(0,0)}
 backBtn.onclick=function(){location.hash="#/"+(parentOf||"home")};
 window.addEventListener("hashchange",route);
 route();
