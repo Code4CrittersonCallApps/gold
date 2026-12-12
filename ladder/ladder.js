@@ -155,7 +155,7 @@
     return head("Programming credit", "Placeholder: pick how the flat credit is used.", back("hub", skinName())) +
       '<div class="toggle" data-toggle="credit"><button type="button" data-v="farm" class="' + (farm ? "is-on" : "") + '">Farm credit</button><button type="button" data-v="mobile" class="' + (!farm ? "is-on" : "") + '">Mobile credit</button></div>' +
       '<div class="card" style="margin-top:0.5rem"><div class="kick">' + (farm ? "Farm" : "Mobile") + " credit</div><h3>" + blank("$___") + " flat credit</h3><p>" +
-      (farm ? "Use it on farm visits, homeschool classes or field trips at the homestead." : "Use it when we bring the animals to you: a backyard or co-op visit.") + "</p></div>" +
+      (farm ? "Use it on farm visits, homeschool classes or field trips at the homestead." : "Use it when we bring the animals to you: a home, party or co-op visit.") + "</p></div>" +
       tile({ href: farm ? BOOK + "homeschool-bundle" : BOOK + "mini-petting-zoo", emoji: farm ? "🏡" : "🚚", tag: "Book", title: farm ? "Book a farm class" : "Book a mobile visit", note: "Opens the booking form." });
   };
   V.herd = function () {
