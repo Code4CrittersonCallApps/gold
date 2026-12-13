@@ -4,12 +4,12 @@
    Bump VERSION whenever the shell list changes. Old caches are deleted on activate.
    HTML: network-first (so updates show up right away), cached copy only when offline.
    CSS/JS/images: stale-while-revalidate, keyed by full URL, so ?v= cache-busting still works. */
-var VERSION = "gold-v24-qa1212";
+var VERSION = "gold-v25-ptutor";
 var SHELL = VERSION + "-shell";
 var RUNTIME = VERSION + "-runtime";
 var SHELL_URLS = [
   "./",
-  "css/styles.css?v=24",
+  "css/styles.css?v=25",
   "css/fonts.css?v=1",
   "fonts/dmsans-normal-latin.woff2",
   "fonts/dmsans-italic-latin.woff2",
@@ -36,8 +36,8 @@ var SHELL_URLS = [
   "games/swamp-golf.html",
   "games/feed-wilbur.html",
   "games/hunter-shogun.html",
-  "games/css/play.css?v=g24",
-  "games/js/gold-play.js?v=24",
+  "games/css/play.css?v=g25",
+  "games/js/gold-play.js?v=25",
   "games/js/friends-config.js?v=24",
   "games/js/players.js?v=24",
   "games/js/homestead-defender.js?v=4",
@@ -49,7 +49,7 @@ var SHELL_URLS = [
   "games/js/penalty-kicks.js?v=1",
   "games/js/swamp-golf.js?v=1",
   "games/js/charity-stripe.js?v=6",
-  "games/js/name-animal.js?v=3",
+  "games/js/name-animal.js?v=4",
   "games/js/pigskin-toss.js?v=3",
   "games/js/feed-wilbur.js?v=2",
   "games/js/hunter-shogun.js?v=24",

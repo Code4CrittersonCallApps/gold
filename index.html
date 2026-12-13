@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="Gold" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="stylesheet" href="css/fonts.css?v=1" />
-<link rel="stylesheet" href="css/styles.css?v=24" />
+<link rel="stylesheet" href="css/styles.css?v=25" />
 </head>
 <body>
 <div class="app">
@@ -88,6 +88,7 @@
           <button class="btn btn-outline btn-block" type="button" id="share-home" data-gate>Share Gold with a friend</button>
           <button class="btn btn-primary btn-block" type="button" data-contact="Book a service">See services &amp; book</button>
         </div>
+        <button type="button" class="ptutor-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Parent Tutoring</span><small>grown-ups</small></button>
         <p class="footer-tiny">Sheehan Homestead · Critters on Call · In Critters We Trust<br />
           <a href="tel:9142631311" data-gate>914-263-1311</a> ·
           <a href="https://www.sheehanhomestead.com" target="_blank" rel="noopener" data-gate>sheehanhomestead.com</a> ·
@@ -110,6 +111,7 @@
           <p>Beat a game's goal in one run and you always earn a Farm Star. No luck involved. Your stars are saved on this device.</p>
         </details>
         <p class="footer-tiny" id="farm-stars"></p>
+        <button type="button" class="ptutor-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Parent Tutoring</span><small>grown-ups</small></button>
         <p class="footer-tiny"><a href="https://code4crittersoncallapps.github.io/critters-play/" target="_blank" rel="noopener" data-gate>Grown-ups: more games in the free Critters Play arcade</a></p>
       </section>
 
@@ -303,6 +305,29 @@
       <button class="btn btn-ghost btn-block" type="button" id="adults-close">Close</button>
     </div>
   </div>
+  <div class="contact-sheet" id="tutor-sheet" hidden>
+    <button type="button" class="contact-sheet-backdrop" id="tutor-close-bg" aria-label="Close"></button>
+    <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="tutor-title">
+      <div class="contact-sheet-grab"></div>
+      <h2 id="tutor-title">Parent Tutoring</h2>
+      <p class="contact-sheet-sub">STEM, reading and math tutoring with Michael Sheehan of Sheehan Homestead, built on the STEM on Call lessons your child already knows.</p>
+      <div class="adults-card">
+        <ul class="ptutor-list">
+          <li><b>1-on-1 sessions</b> matched to your child's grade and pace</li>
+          <li><b>Small-group sessions</b> for friends, siblings and homeschool pods</li>
+          <li><b>Step Up For Students (EMA)</b> option available. Ask us how to use scholarship funds</li>
+          <li>Gold members save about 40% on tutoring</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="https://sheehanhomestead.com/booking-help" target="_blank" rel="noopener">Book or ask about tutoring</a>
+      </div>
+      <a class="btn btn-outline btn-block" href="https://sheehanhomestead.com" target="_blank" rel="noopener">sheehanhomestead.com</a>
+      <a class="btn btn-outline btn-block" href="tel:+19142631311">Call 914-263-1311</a>
+      <a class="btn btn-outline btn-block" href="sms:+19142631311?&body=Hi%2C%20I%27d%20like%20to%20ask%20about%20tutoring.">Text us about tutoring</a>
+      <a class="btn btn-ghost btn-block" href="https://code4crittersoncallapps.github.io/gold/stem/" target="_blank" rel="noopener">Open STEM on Call (learning app)</a>
+      <button class="btn btn-ghost btn-block" type="button" id="tutor-lock">Lock grown-up mode</button>
+      <button class="btn btn-ghost btn-block" type="button" id="tutor-close">Close</button>
+    </div>
+  </div>
   <div class="contact-sheet" id="contact-sheet" hidden>
     <button type="button" class="contact-sheet-backdrop" id="contact-close-bg" aria-label="Close"></button>
     <div class="contact-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="contact-sheet-title">
@@ -354,8 +379,8 @@
     </div>
     <form id="gate-check" hidden autocomplete="off">
       <h2>Grown-ups only</h2>
-      <p class="gate-sub">This part of Gold is for grown-ups.</p>
-      <label class="gate-q" for="gate-answer" id="gate-q">Grown-ups: enter the year you were born.</label>
+      <p class="gate-sub">This part of Gold is for grown-ups. Solve this to continue.</p>
+      <label class="gate-q" for="gate-answer" id="gate-q">Grown-ups: solve this to continue.</label>
       <input class="field" id="gate-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" />
       <p class="gate-err" id="gate-err" role="alert" hidden>Please ask a grown-up to help with this part.</p>
       <button class="btn btn-primary btn-block" type="submit" id="gate-ok">Continue</button>
@@ -367,7 +392,7 @@
 
 <script>
 if ("serviceWorker" in navigator) {
-  var SWV = "gold-v24", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
+  var SWV = "gold-v25", goldHadController = !!navigator.serviceWorker.controller, goldReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (!goldHadController || goldReloaded) return; /* first install: nothing stale to replace */
     goldReloaded = true;
@@ -602,18 +627,17 @@ if ("serviceWorker" in navigator) {
     grownBtn.textContent = "Adults";
     grownBtn.classList.toggle("is-open", on);
   }
+  var gateExpect = 0;
   function newQuestion() {
-    gateQ.textContent = "Grown-ups: enter the year you were born.";
+    var a = 12 + Math.floor(Math.random() * 8), b = 4 + Math.floor(Math.random() * 6), c = 11 + Math.floor(Math.random() * 29);
+    gateExpect = a * b + c;
+    gateQ.textContent = a + " × " + b + " + " + c + " = ?";
     gateAns.value = "";
   }
-  /* Pass only when the entered birth year makes the person 18 or older in the current year.
-     Nothing about the year is stored; only the existing 15-minute session flag is set. */
+  /* v25: grown-up check is a short math problem (kids 6-10 cannot do it quickly, adults can); nothing is stored except the 15-minute session flag. */
   function passesBirthYear(raw) {
-    var y = parseInt(String(raw || "").trim(), 10);
-    var now = new Date().getFullYear();
-    if (!/^\d{4}$/.test(String(raw || "").trim())) return false;
-    if (y < 1900 || y > now) return false;
-    return (now - y) >= 18;
+    var s = String(raw || "").trim();
+    return /^\d{1,4}$/.test(s) && parseInt(s, 10) === gateExpect;
   }
   function closeGate() { gateEl.hidden = true; document.body.classList.remove("sheet-open"); gateNext = null; }
   function openCheck(next) {
@@ -668,9 +692,21 @@ if ("serviceWorker" in navigator) {
     var h = (location.hash || "").replace(/^#/, "");
     if (GATED_PANELS[h]) { history.replaceState(null, "", location.pathname + location.search + "#home"); showPanel("home"); }
   });
+  var tutorSheet = document.getElementById("tutor-sheet");
+  function openTutor() { tutorSheet.hidden = false; document.body.classList.add("sheet-open"); }
+  function closeTutor() { tutorSheet.hidden = true; document.body.classList.remove("sheet-open"); }
+  document.querySelectorAll("[data-ptutor]").forEach(function (b) { b.addEventListener("click", function () { requireParent(openTutor); }); });
+  document.getElementById("tutor-close").addEventListener("click", closeTutor);
+  document.getElementById("tutor-close-bg").addEventListener("click", closeTutor);
+  document.getElementById("tutor-lock").addEventListener("click", function () { setParent(false); closeTutor(); toast("Locked · kids' side"); });
   /* Capture-phase guard: any gated control asks for the grown-up check first, then runs as if tapped again. */
   document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest && e.target.closest("[data-gate],[data-contact],[data-nav='perks'],[data-nav='wheels']");
+    if (!el && e.target && e.target.closest) {
+      var xa = e.target.closest("a[href]");
+      var xh = xa ? (xa.getAttribute("href") || "") : "";
+      if (xa && /^(https?:|mailto:|tel:|sms:|whatsapp:)/i.test(xh) && xh.indexOf(location.origin + "/gold/") !== 0) el = xa;
+    }
     if (!el || isParent()) return;
     e.preventDefault();
     e.stopPropagation();

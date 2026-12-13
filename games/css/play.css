@@ -1309,3 +1309,11 @@ a.sr-open:focus-visible { outline: 2px solid #c9a227; outline-offset: 2px; }
 canvas.hunter-portrait { display: block; width: 7rem; height: 8rem; margin: 0 auto 0.1rem; }
 .hs-controls { justify-content: center; }
 .hs-controls .btn { min-width: 8rem; touch-action: manipulation; }
+
+/* v25: grown-up claim (muted lock) */
+.pc-btn { margin: 0; padding: 0.4rem 0.7rem; border-radius: 99px; border: 1px dashed rgba(168,159,140,0.4); background: transparent; color: #a89f8c; font: inherit; font-size: 0.78rem; cursor: pointer; min-height: 2.75rem; }
+.pc-body { margin-top: 0.4rem; font-size: 0.82rem; line-height: 1.5; }
+.pc-body a { color: #f3dc8a; text-decoration: underline; }
+.pc-in { width: 4.5rem; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid rgba(255,248,230,0.3); background: rgba(0,0,0,0.3); color: #f5f0e6; font: inherit; }
+.pc-go { padding: 0.45rem 0.8rem; border-radius: 0.5rem; border: 0; background: #c9a227; color: #14120f; font: inherit; font-weight: 700; min-height: 2.75rem; }
+.pc-err { color: #e88a7a; }

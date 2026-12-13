@@ -23,14 +23,11 @@
   function setParent() {
     try { sessionStorage.setItem(PARENT_UNTIL, String(Date.now() + PARENT_MS)); } catch (e) {}
   }
-  /* Same rule as the Gold hub: a 4-digit birth year that makes the person 18+ this year. The year is not stored. */
+  /* v25: same short math check as the Gold hub (replaces the birth-year entry). Nothing typed is stored. */
+  var gateExpect = 0;
   function passesBirthYear(raw) {
     var s = String(raw || "").trim();
-    var y = parseInt(s, 10);
-    var now = new Date().getFullYear();
-    if (!/^\d{4}$/.test(s)) return false;
-    if (y < 1900 || y > now) return false;
-    return (now - y) >= 18;
+    return /^\d{1,4}$/.test(s) && parseInt(s, 10) === gateExpect;
   }
 
   /* Pages other than Charity Stripe don't carry the markup; build the same gate + panel here. */
@@ -39,7 +36,7 @@
     holder.innerHTML = `<div class="na-sheet" id="na-gate" hidden>
   <form class="na-card na-gate-card" id="na-gate-form" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="na-gate-title">
     <h2 id="na-gate-title">Grown-ups only</h2>
-    <label class="na-gate-q" for="na-gate-answer">Grown-ups: enter the year you were born.</label>
+    <label class="na-gate-q" for="na-gate-answer">Grown-ups: solve this to continue.</label>
     <input class="na-input" id="na-gate-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" />
     <p class="na-err" id="na-gate-err" role="alert" hidden>Please ask a grown-up to help with this part.</p>
     <button class="na-btn na-btn-primary" type="submit">Continue</button>
@@ -71,6 +68,9 @@
 
   function lockScroll(on) { document.body.classList.toggle("na-open", on); }
   function openGate() {
+    var x = 12 + Math.floor(Math.random() * 8), y = 4 + Math.floor(Math.random() * 6), z = 11 + Math.floor(Math.random() * 29);
+    gateExpect = x * y + z;
+    var q = document.querySelector("label.na-gate-q"); if (q) q.textContent = "Grown-ups: " + x + " \u00d7 " + y + " + " + z + " = ?";
     $("na-gate-answer").value = "";
     $("na-gate-err").hidden = true;
     gate.hidden = false; panel.hidden = true; lockScroll(true);

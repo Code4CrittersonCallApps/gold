@@ -9,9 +9,11 @@ var tt;function toast(m){var t=document.getElementById("toast");t.textContent=m;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 var timers=[];function clearTimers(){timers.forEach(function(t){clearInterval(t)});timers=[]}
+var laters=[];function later(fn,ms){var id=setTimeout(fn,ms);laters.push(id);return id}function clearLaters(){laters.forEach(function(t){clearTimeout(t)});laters=[]}
 function say(t){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}}
+var LOCK='<svg class="lk" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 function money(n){return (n<0?"-$":"$")+Math.abs(n).toFixed(2)}
-function foot(){return '<div class="links"><a href="https://sheehanhomestead.com">🏡 Sheehan Homestead</a><a href="https://sheehanhomestead.com/services">🐐 Services</a><a href="https://code4crittersoncallapps.github.io/gold/?v=24">🏅 Gold App</a><a href="https://sheehanhomestead.com/booking-help">📅 Book Tutoring</a></div><p class="foot">STEM on Call · Sheehan Homestead · Northeast Florida / metro Jax</p>'}
+function foot(){return '<div class="gu"><button type="button" class="pt-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only">'+LOCK+'<span>Parent Tutoring</span><small>grown-ups</small></button></div><p class="foot">STEM on Call · Sheehan Homestead · Northeast Florida / metro Jax</p>'}
 function tile(href,em,title,sub,tag,cls){return '<a class="tile '+(cls||"")+'" href="'+href+'"><div><div class="em">'+em+'</div><b>'+title+'</b><small>'+sub+'</small></div>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</a>'}
 
 /* ---------- SHAPES (Montessori-inspired) ---------- */
@@ -77,8 +79,9 @@ function grammar(arg){
 }
 
 /* ---------- QUIZ ENGINE ---------- */
+function mixQ(q){if(q.a.some(function(o){return /(of the above|none of|all of|both |neither)/i.test(o)}))return q;var idx=shuffle(q.a.map(function(_,k){return k}));return {q:q.q,a:idx.map(function(k){return q.a[k]}),c:idx.indexOf(q.c),x:q.x,tag:q.tag,p:q.p}}
 function quiz(cfg){
- var qs=cfg.noShuffle?cfg.qs.slice():shuffle(cfg.qs),i=0,score=0,answered=false,left=cfg.timer||0,over=false;
+ var qs=(cfg.noShuffle?cfg.qs.slice():shuffle(cfg.qs)).map(mixQ),i=0,score=0,answered=false,left=cfg.timer||0,over=false;
  function finish(){over=true;clearTimers();var pct=Math.round(score/qs.length*100),best=LS.get("best:"+cfg.key,0);if(pct>best)LS.set("best:"+cfg.key,pct);
   V.innerHTML='<h2>'+cfg.title+'</h2><div class="card" style="text-align:center"><div class="big">'+(pct>=80?"🏆":pct>=60?"👍":"📚")+'</div><h1>'+pct+'%</h1><p>'+score+' of '+qs.length+' correct'+(cfg.timer&&left<=0?" · time ran out":"")+'</p><p style="color:#6b6b62">Best: '+Math.max(pct,best)+'%'+(cfg.pass?' · Passing target: '+cfg.pass+'%':'')+'</p><div class="row" style="justify-content:center"><button class="btn" id="again">Try Again</button><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="'+(cfg.back||"#/home")+'">Back</a></div></div>'+foot();
   $("#again").onclick=function(){quiz(cfg)}}
@@ -109,10 +112,8 @@ function home(){
  tile("#/g36","💡","Grades 3–6","Circuit Lab, Essay Writer, checkbook, history","Magnum Opus","band-c")+
  tile("#/g68","🛠️","Grades 6–8","Engineering & Farm STEM challenges","Ann-Marie's STEM units","band-d")+
  tile("#/sat","🎓","High School + SAT","Timed SAT Reading/Writing + Math","Digital SAT style","band-e")+
- tile("#/adult","🚛","Adults: Test Prep","CDL · HVAC EPA 608 · FL Police CJBAT","Written exams","band-f")+
  tile("#/lang","🌍","Languages","Spanish · Latin · Italian · Pre-K to 12th","Flashcards · Match · Builder","band-g")+
- tile("#/posse","🎪","On-Call Posse","Crew checklist + talent bundle pricer","Event talent","band-g")+
- '</div>'+foot();
+ '</div><h3 class="guh">For grown-ups</h3><div class="tiles">'+tile("#/adult","🚛","Test Prep for Adults","CDL · HVAC EPA 608 · FL Police CJBAT","Written exams","band-f muted")+tile("#/posse","🎪","On-Call Posse (staff)","Event crew + pricing tool","Grown-up check","band-f muted")+'</div>'+foot();
 }
 function bandPage(title,intro,tiles){V.innerHTML='<h2>'+title+'</h2><p style="margin:0 0 12px;color:#6b6b62">'+intro+'</p><div class="tiles">'+tiles.join("")+'</div>'+foot()}
 function prek(){bandPage("Pre-K & K","Letters, sounds and life skills — tap to play.",[
@@ -144,10 +145,10 @@ var ABC=[["A","🍎","apple"],["B","🐝","bee"],["C","🐄","cow"],["D","🐕",
 function alpha(){var streak=0,n=0;function next(){var it=ABC[rnd(0,ABC.length-1)],opts=shuffle([it[0]].concat(shuffle(ABC.filter(function(x){return x[0]!==it[0]})).slice(0,3).map(function(x){return x[0]})));
  V.innerHTML='<h2>ABC Sound Match</h2><div class="card"><div class="stat"><span>⭐ '+n+'</span><span>🔥 '+streak+'</span></div><div class="big">'+it[1]+'</div><h3 style="text-align:center">'+it[2]+'</h3><div class="row" style="justify-content:center;margin-bottom:10px"><button class="btn alt sm" id="hear">🔊 Hear it</button></div><p style="text-align:center;margin:0 0 10px">Which letter does it start with?</p><div class="grid4">'+opts.map(function(o){return '<button class="opt" data-l="'+o+'">'+o+o.toLowerCase()+'</button>'}).join("")+'</div></div>'+foot();
  $("#hear").onclick=function(){say(it[2]+". "+it[0]+" says "+it[2].slice(0,1))};
- $$("[data-l]").forEach(function(b){b.onclick=function(){if(b.dataset.l===it[0]){b.classList.add("ok");n++;streak++;toast("✅ "+it[0]+" is for "+it[2]+"!");say(it[0]+" is for "+it[2]);setTimeout(next,900)}else{b.classList.add("bad");streak=0}}})}next()}
+ $$("[data-l]").forEach(function(b){b.onclick=function(){if($(".opt.ok"))return;if(b.dataset.l===it[0]){b.classList.add("ok");n++;streak++;toast("✅ "+it[0]+" is for "+it[2]+"!");say(it[0]+" is for "+it[2]);later(next,900)}else{b.classList.add("bad");streak=0}}})}next()}
 function letters(){var n=0;function next(){var it=ABC[rnd(0,ABC.length-1)][0],opts=shuffle([it].concat(shuffle(ABC.filter(function(x){return x[0]!==it})).slice(0,3).map(function(x){return x[0]})));
  V.innerHTML='<h2>Big & Little Letters</h2><div class="card"><div class="stat"><span>⭐ '+n+'</span><span>Find the little letter</span></div><div class="big">'+it+'</div><div class="grid4">'+opts.map(function(o){return '<button class="opt" data-l="'+o+'">'+o.toLowerCase()+'</button>'}).join("")+'</div></div>'+foot();
- $$("[data-l]").forEach(function(b){b.onclick=function(){if(b.dataset.l===it){b.classList.add("ok");n++;say(it);setTimeout(next,700)}else b.classList.add("bad")}})}next()}
+ $$("[data-l]").forEach(function(b){b.onclick=function(){if($(".opt.ok"))return;if(b.dataset.l===it){b.classList.add("ok");n++;say(it);later(next,700)}else b.classList.add("bad")}})}next()}
 var LIFE=["Button and unbutton a shirt","Zip up a jacket","Fasten Velcro shoes","Tie shoes: bunny ears loop-swoop-pull","Put on a coat (the flip method)","Wash hands for 20 seconds","Pour water without spilling","Say goodbye to a parent calmly","Sit for circle time (10 minutes)","Clean up toys & put them back","Take turns and share","Know your full name & a parent's phone number"];
 function life(){var st=LS.get("life",{});function draw(){var n=LIFE.filter(function(x,i){return st[i]}).length;
  V.innerHTML='<h2>Practical Life</h2><div class="card"><div class="stat"><span>'+n+' / '+LIFE.length+' mastered</span><span>'+(n===LIFE.length?"🏅 Kindergarten ready!":"")+'</span></div><div class="bar"><i style="width:'+Math.round(n/LIFE.length*100)+'%"></i></div>'+LIFE.map(function(x,i){return '<label class="check"><input type="checkbox" data-i="'+i+'"'+(st[i]?" checked":"")+'/> '+x+'</label>'}).join("")+'</div><div class="card"><h3>👟 Shoe-tying in 4 steps</h3><ol style="margin:0;padding-left:20px;line-height:1.7"><li>Cross the laces into an X and tuck one under — pull tight.</li><li>Make two bunny ears (loops).</li><li>Cross the bunny ears, tuck one through the hole.</li><li>Pull both ears tight. Double-knot for the playground.</li></ol></div>'+foot();
@@ -188,7 +189,7 @@ function circuit(){var st={battery:0,wires:0,sw:0,bulb:0,on:0};
   if(st.sw){s+='<g id="swg" style="cursor:pointer"><rect x="290" y="92" width="60" height="76" fill="transparent"/><circle cx="320" cy="100" r="6" fill="#ccc"/><circle cx="320" cy="160" r="6" fill="#ccc"/>'+(st.on?'<line x1="320" y1="100" x2="320" y2="160" stroke="#eee" stroke-width="6" stroke-linecap="round"/>':'<line x1="320" y1="100" x2="348" y2="150" stroke="#eee" stroke-width="6" stroke-linecap="round"/>')+'<text x="300" y="134" fill="#fff" font-size="11" text-anchor="end">'+(st.on?"ON":"OFF")+'</text></g>'}else s+=slot(296,96,48,68,"switch");
   s+='</svg>';
   var msg=!all?"Tap the parts below to build your circuit.":!st.on?"Circuit built — but it's OPEN. Flip the switch!":"💡 Closed circuit! Electricity flows from the battery, through the wire and bulb, and back.";
-  V.innerHTML='<h2>💡 Circuit Lab <small style="font-size:.7rem;color:#c9a227">4th-Grade Magnum Opus</small></h2><div class="card circ">'+s+'<div class="expl"'+(lit?' style="background:#fff6c7"':'')+'>'+msg+'</div><div class="tray">'+
+  V.innerHTML='<h2>💡 Circuit Lab <small style="font-size:.7rem;color:#8f6a1b">4th-Grade Magnum Opus</small></h2><div class="card circ">'+s+'<div class="expl"'+(lit?' style="background:#fff6c7"':'')+'>'+msg+'</div><div class="tray">'+
    [["battery","🔋 Battery"],["wires","🧵 Copper Wires"],["sw","🔘 Switch"],["bulb","💡 Bulb"]].map(function(p){return '<button class="btn '+(st[p[0]]?"alt":"")+'" data-p="'+p[0]+'">'+(st[p[0]]?"✓ ":"+ ")+p[1]+'</button>'}).join("")+
    '</div><div class="row" style="margin-top:10px"><button class="btn gold" id="flip" '+(st.sw?"":"disabled")+' style="flex:1">'+(st.on?"Switch OFF":"Switch ON")+'</button><button class="btn alt" id="reset">Reset</button></div></div>'+
    (lit?'<div class="card"><h3>Why it works</h3><p style="margin:0">A circuit must be a <b>complete loop</b>. The switch closes the gap; electrons push through the wire, the thin filament in the bulb resists them and heats up until it glows. Open the switch → the loop breaks → the light goes out.</p><a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="#/plants">Next: Chlorophyll Check 🌿</a></div>':'')+foot();
@@ -203,7 +204,7 @@ var SECS=["Introduction","Body 1","Body 2","Body 3","Conclusion"];
 function essay(){var E=LS.get("essay",{step:1,topic:"",notes:[],map:{},drafts:{},final:""});function save(){LS.set("essay",E)}
  function stepbar(){return '<div class="steps">'+["1 Notes","2 Outline","3 Draft","4 Final"].map(function(l,i){return '<span class="'+(E.step===i+1?"on":"")+'">'+l+'</span>'}).join("")+'</div>'}
  function auto(){var n=E.notes.length;E.map={};E.notes.forEach(function(x,i){E.map[i]=i===0?0:(i===n-1&&n>2)?4:1+((i-1)%3)})}
- function draw(){var h='<h2>✍️ Essay Writer <small style="font-size:.7rem;color:#c9a227">5th-Grade Magnum Opus</small></h2>'+stepbar();
+ function draw(){var h='<h2>✍️ Essay Writer <small style="font-size:.7rem;color:#8f6a1b">5th-Grade Magnum Opus</small></h2>'+stepbar();
   if(E.step===1){h+='<div class="card"><h3>Step 1 · Shorthand notes</h3><p style="margin:0 0 8px;color:#6b6b62">Jot ideas in 1–2 words. No sentences yet.</p><input type="text" id="topic" placeholder="Essay topic (e.g. Why goats make great pets)" value="'+esc(E.topic)+'"/><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="note" placeholder="1–2 words…" maxlength="30"/><button class="btn" id="add">Add</button></div><div style="margin-top:8px">'+E.notes.map(function(n,i){return '<span class="note">'+esc(n)+'<button data-del="'+i+'">✕</button></span>'}).join("")+'</div></div><button class="btn" id="go" style="width:100%" '+(E.notes.length>=3&&E.topic?"":"disabled")+'>Build my outline → ('+E.notes.length+' notes, need 3+)</button>'}
   if(E.step===2){h+='<div class="card"><h3>Step 2 · Outline</h3><p style="margin:0 0 8px;color:#6b6b62">Auto-sorted. Move any note to a different paragraph.</p>'+E.notes.map(function(n,i){return '<div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="note" style="flex:none">'+esc(n)+'</span><select data-map="'+i+'">'+SECS.map(function(s,k){return '<option value="'+k+'"'+(E.map[i]==k?" selected":"")+'>'+s+'</option>'}).join("")+'</select></div>'}).join("")+'</div><div class="card"><b>'+esc(E.topic)+'</b><ol style="margin:6px 0 0;padding-left:20px">'+SECS.map(function(s,k){var ns=E.notes.filter(function(x,i){return E.map[i]==k});return ns.length?'<li>'+s+': '+ns.map(esc).join(", ")+'</li>':""}).join("")+'</ol></div><div class="row"><button class="btn alt" id="bk">← Notes</button><button class="btn" id="go" style="flex:1">Write rough draft →</button></div>'}
   if(E.step===3){h+='<p style="margin:0 0 10px;color:#6b6b62">Write each paragraph <b>once</b>, following its pinned outline points. Don\'t rewrite the whole essay — just follow the plan.</p>'+SECS.map(function(s,k){var ns=E.notes.filter(function(x,i){return E.map[i]==k});if(!ns.length)return"";return '<div class="card"><h3>'+s+'</h3><div class="pin">📌 '+ns.map(esc).join(" · ")+'</div><textarea data-d="'+k+'" placeholder="'+(k===0?"Hook + your main idea…":k===4?"Restate the main idea + final thought…":"Topic sentence + details + example…")+'">'+esc(E.drafts[k]||"")+'</textarea></div>'}).join("")+'<div class="row"><button class="btn alt" id="bk">← Outline</button><button class="btn" id="go" style="flex:1">Final polish →</button></div>'}
@@ -419,16 +420,16 @@ function langCards(lang,band){
 function langMatch(lang,band){
  var lv=LB[band].lv,round=0;
  function start(){var set=shuffle(LV[lv][lang]).slice(0,6),sel=null,done=0,miss=0,t0=Date.now();
-  var tiles=shuffle(set.map(function(c,i){return {i:i,t:c[0],s:"t"}}).concat(set.map(function(c,i){return {i:i,t:c[1],s:"e"}})));
+  var Lc=shuffle(set.map(function(c,i){return {i:i,t:c[0],s:"t"}})),Rc=shuffle(set.map(function(c,i){return {i:i,t:c[1],s:"e"}})),tiles=[];for(var k=0;k<Lc.length;k++){tiles.push(Lc[k]);tiles.push(Rc[k])}
   function draw(fin){V.innerHTML='<h2>🧩 Match · '+LG[lang].f+' '+LG[lang].n+'</h2><div class="stat"><span>'+done+' / 6 pairs</span><span>Misses: '+miss+'</span></div>'+
-   '<div class="match">'+tiles.map(function(x,j){return '<button class="mt '+(x.s==="t"?"tg":"en")+(x.d?" d":"")+(sel===j?" sel":"")+'" data-j="'+j+'">'+esc(x.t)+'</button>'}).join("")+'</div>'+
-   (fin?'<div class="expl" style="background:#e7f7ee"><b>🏆 All matched!</b> '+miss+' miss'+(miss===1?"":"es")+'.</div><div class="row" style="margin-top:10px"><button class="btn" id="again">New round</button><a class="btn alt" style="text-decoration:none" href="#/lang/'+lang+'/'+band+'">Back</a></div>':'<p style="color:#6b6b62;font-size:.88rem;text-align:center">Tap a '+LG[lang].n+' word, then its English meaning.</p>')+foot();
+   (fin?'':'<p class="mhint">Tap a '+LG[lang].n+' word, then its English meaning.</p>')+'<div class="mhead"><span>'+LG[lang].f+' '+LG[lang].n+'</span><span>🇺🇸 English</span></div><div class="match">'+tiles.map(function(x,j){return '<button class="mt '+(x.s==="t"?"tg":"en")+(x.d?" d":"")+(sel===j?" sel":"")+'" data-j="'+j+'">'+esc(x.t)+'</button>'}).join("")+'</div>'+
+   (fin?'<div class="expl" style="background:#e7f7ee"><b>🏆 All matched!</b> '+miss+' miss'+(miss===1?"":"es")+'.</div><div class="row" style="margin-top:10px"><button class="btn" id="again">New round</button><a class="btn alt" style="text-decoration:none" href="#/lang/'+lang+'/'+band+'">Back</a></div>':'')+foot();
    $$(".mt").forEach(function(b){b.onclick=function(){var j=+b.dataset.j;if(tiles[j].d)return;
     if(sel===null){sel=j;draw();return}
     if(sel===j){sel=null;draw();return}
     var a=tiles[sel],c=tiles[j];
     if(a.i===c.i&&a.s!==c.s){a.d=c.d=1;done++;sel=null;if(c.s==="t")sayAs(c.t,LG[lang].v);draw(done===6)}
-    else{miss++;var s1=sel;sel=null;var x=$$(".mt")[s1],y=$$(".mt")[j];if(x)x.classList.add("bad");if(y)y.classList.add("bad");setTimeout(function(){draw()},450)}}});
+    else{miss++;var s1=sel;sel=null;var x=$$(".mt")[s1],y=$$(".mt")[j];if(x)x.classList.add("bad");if(y)y.classList.add("bad");later(function(){draw()},450)}}});
    var ag=$("#again");if(ag)ag.onclick=start}
   draw()}
  start()}
@@ -475,6 +476,27 @@ function langRoute(a,b,c){if(!a){langHome();return}
  if(!c){langLang(a,b);return}
  if(c==="cards")langCards(a,b);else if(c==="match")langMatch(a,b);else if(c==="build")langBuild(a,b);else if(c==="roots")langRoots(a,b);else if(c==="quiz")langQuiz(a,b);else langLang(a,b)}
 
+
+/* ---------- PARENT GATE + PARENT TUTORING ---------- */
+var P_KEY="stem:parent_until",P_MS=15*60*1000,gateNext=null,gateAns=0;
+function isParent(){try{return Date.now()<parseInt(sessionStorage.getItem(P_KEY)||"0",10)}catch(e){return false}}
+function setParent(){try{sessionStorage.setItem(P_KEY,String(Date.now()+P_MS))}catch(e){}}
+function lockScroll(on){document.body.classList.toggle("sheet-open",on)}
+var gEl=document.getElementById("pgate"),gQ=document.getElementById("pg-q"),gIn=document.getElementById("pg-in"),gErr=document.getElementById("pg-err"),tEl=document.getElementById("ptutor");
+function newQ(){var a=rnd(12,19),b=rnd(4,9),c=rnd(11,39);gateAns=a*b+c;gQ.textContent=a+" × "+b+" + "+c+" = ?";gIn.value=""}
+function openGate(next){if(isParent()){if(next)next();return}gateNext=next||null;newQ();gErr.hidden=true;gEl.hidden=false;lockScroll(true);setTimeout(function(){try{gIn.focus()}catch(e){}},40)}
+function closeGate(){gEl.hidden=true;lockScroll(false);gateNext=null}
+function openTutor(){tEl.hidden=false;lockScroll(true);var c=document.getElementById("pt-close");if(c)c.focus()}
+function closeTutor(){tEl.hidden=true;lockScroll(false)}
+document.getElementById("pg-form").addEventListener("submit",function(e){e.preventDefault();
+ if(parseInt(gIn.value,10)===gateAns){setParent();var n=gateNext;closeGate();if(n)n()}else{gErr.hidden=false;newQ()}});
+document.getElementById("pg-cancel").addEventListener("click",function(){closeGate()});
+document.getElementById("pt-close").addEventListener("click",closeTutor);
+document.getElementById("pt-bg").addEventListener("click",closeTutor);
+document.getElementById("pt-lock").addEventListener("click",function(){try{sessionStorage.removeItem(P_KEY)}catch(e){}closeTutor();toast("Locked · back to the kids' side")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!gEl.hidden)closeGate();else if(!tEl.hidden)closeTutor()}});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ptutor]");if(b){e.preventDefault();openGate(openTutor)}});
+
 /* ---------- ROUTER ---------- */
 var R={home:[home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:[letters,"prek"],life:[life,"prek"],g13:[g13],fables:[fables,"g13"],math:[math,"g13"],g36:[g36],
  circuit:[circuit,"g36"],essay:[essay,"g36"],checkbook:[checkbook,"g36"],
@@ -489,9 +511,10 @@ var R={home:[home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:
  posse:[posse],
  lang:[function(a,b,c){langRoute(a,b,c)},1]};
 var parentOf=null;
-function route(){clearTimers();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+function route(){clearTimers();clearLaters();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
  var parts=(location.hash||"#/home").replace(/^#\/?/,"").split("/"),name=parts[0]||"home",arg=parts[1],b=parts[2],c=parts[3];
  var r=R[name]||R.home;if(!R[name])name="home";
+ if(name==="posse"&&!isParent()){history.replaceState(null,"",location.pathname+location.search+"#/home");openGate(function(){location.hash="#/posse"});parts=["home"];name="home";r=R.home;arg=undefined}
  parentOf=name==="home"?null:(arg!==undefined&&(name==="fables")?"fables":(typeof r[1]==="string"?r[1]:"home"));
  if(name==="lang"){if(!arg)parentOf="home";else if(!b)parentOf="lang";else if(!c)parentOf="lang/"+arg;else parentOf="lang/"+arg+"/"+b}
  if(name==="grammar")parentOf=arg?({prek:"prek",g13:"g13",g36:"g36",g68:"g68",hs:"home"}[arg]||"home"):"home";

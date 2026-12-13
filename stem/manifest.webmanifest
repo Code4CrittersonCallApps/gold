@@ -1,0 +1,37 @@
+{
+  "id": "/gold/stem/",
+  "name": "STEM on Call",
+  "short_name": "STEM on Call",
+  "description": "Pre-K to 12th grade shape grammar, reading, math, science, languages and test prep from Sheehan Homestead in metro Jacksonville, FL.",
+  "start_url": "/gold/stem/",
+  "scope": "/gold/stem/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#163828",
+  "background_color": "#F8F5EC",
+  "lang": "en-US",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "/gold/stem/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gold/stem/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gold/stem/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
