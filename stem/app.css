@@ -122,3 +122,8 @@ td input{padding:8px;font-size:.95rem}
 .pt-list li{margin-bottom:5px}
 .pt-fine{font-size:.82rem;color:#6b6b62;text-align:center;margin:12px 0 0}
 .pt-fine a{color:var(--g);font-weight:700}
+
+/* v4: kids/grown-up split */
+.gu+.gu{margin-top:8px}
+.alink{display:inline-block;background:none;border:0;padding:8px 10px;font:inherit;font-size:.82rem;font-weight:600;color:#6b6b62;text-decoration:underline;cursor:pointer}
+.alink:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

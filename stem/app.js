@@ -1,5 +1,6 @@
 (function(){
 "use strict";
+var ADULT=!!window.STEM_ADULT;
 var V=document.getElementById("view"), backBtn=document.getElementById("backBtn");
 var LS={get:function(k,d){try{var v=localStorage.getItem("stem:"+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem("stem:"+k,JSON.stringify(v))}catch(e){}}};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -13,7 +14,8 @@ var laters=[];function later(fn,ms){var id=setTimeout(fn,ms);laters.push(id);ret
 function say(t){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){var u=new SpeechSynthesisUtterance(t);u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}}
 var LOCK='<svg class="lk" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 function money(n){return (n<0?"-$":"$")+Math.abs(n).toFixed(2)}
-function foot(){return '<div class="gu"><button type="button" class="pt-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only">'+LOCK+'<span>Parent Tutoring</span><small>grown-ups</small></button></div><p class="foot">STEM on Call · Sheehan Homestead · Northeast Florida / metro Jax</p>'}
+function foot(){if(ADULT)return '<div class="gu"><a class="alink" href="../">Kids\' learning: STEM on Call &rarr;</a></div><p class="foot">Grown-Up Lab &middot; STEM on Call &middot; Sheehan Homestead &middot; Northeast Florida / metro Jax</p>';
+ return '<div class="gu"><button type="button" class="pt-btn" data-ptutor aria-label="Parent Tutoring, for grown-ups only">'+LOCK+'<span>Parent Tutoring</span><small>grown-ups</small></button></div><div class="gu"><button type="button" class="alink" data-adultlab aria-label="Grown-Up Lab, for grown-ups only">Grown-Up Lab (adults) &rarr;</button></div><p class="foot">STEM on Call &middot; Sheehan Homestead &middot; Northeast Florida / metro Jax</p>'}
 function tile(href,em,title,sub,tag,cls){return '<a class="tile '+(cls||"")+'" href="'+href+'"><div><div class="em">'+em+'</div><b>'+title+'</b><small>'+sub+'</small></div>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</a>'}
 
 /* ---------- SHAPES (Montessori-inspired) ---------- */
@@ -113,7 +115,7 @@ function home(){
  tile("#/g68","🛠️","Grades 6–8","Engineering & Farm STEM challenges","Ann-Marie's STEM units","band-d")+
  tile("#/sat","🎓","High School + SAT","Timed SAT Reading/Writing + Math","Digital SAT style","band-e")+
  tile("#/lang","🌍","Languages","Spanish · Latin · Italian · Pre-K to 12th","Flashcards · Match · Builder","band-g")+
- '</div><h3 class="guh">For grown-ups</h3><div class="tiles">'+tile("#/adult","🚛","Test Prep for Adults","CDL · HVAC EPA 608 · FL Police CJBAT","Written exams","band-f muted")+tile("#/posse","🎪","On-Call Posse (staff)","Event crew + pricing tool","Grown-up check","band-f muted")+'</div>'+foot();
+ '</div>'+foot();
 }
 function bandPage(title,intro,tiles){V.innerHTML='<h2>'+title+'</h2><p style="margin:0 0 12px;color:#6b6b62">'+intro+'</p><div class="tiles">'+tiles.join("")+'</div>'+foot()}
 function prek(){bandPage("Pre-K & K","Letters, sounds and life skills — tap to play.",[
@@ -135,10 +137,15 @@ function g36(){bandPage("Grades 3–6","Two Magnum Opus capstones plus real-life
  tile("#/plants","🌿","Chlorophyll Check","Photosynthesis quick quiz","FL Science: plants","band-c"),
  tile("#/lang/es/g36","🌍","Languages","Spanish · Latin · Italian","Tap to practice","band-c"),
  tile("#/grammar/g36","🔺","Shape Grammar","Circuits, Nile & chlorophyll sentences","9 shapes","band-c")])}
-function adult(){bandPage("Adults: Written-Test Prep","Careers with a written exam at the door. Practice until you pass.",[
- tile("#/cdl","🚛","CDL General Knowledge","Florida CDL written test practice","Pass 80%","band-f"),
- tile("#/epa","❄️","HVAC EPA 608 Core","Refrigerant rules & recovery","Pass 72%","band-f"),
- tile("#/cjbat","🚓","FL Police CJBAT","Reasoning, comprehension, orientation","Law enforcement entry","band-f")])}
+function adult(){V.innerHTML='<h1 style="margin-top:4px">Grown-Up Lab</h1><p style="margin:0 0 12px;color:#6b6b62">Adult STEM &amp; Business. Written-exam prep and business tools for grown-ups. Kids\' learning is on the main STEM on Call page.</p>'+
+ '<h3 class="guh">Written-test prep</h3><div class="tiles">'+
+ tile("#/cdl","🚛","CDL General Knowledge","Florida CDL written test practice","Pass 80%","band-f")+
+ tile("#/epa","❄️","HVAC EPA 608 Core","Refrigerant rules & recovery","Pass 72%","band-f")+
+ tile("#/cjbat","🚓","FL Police CJBAT","Reasoning, comprehension, orientation","Law enforcement entry","band-f")+
+ '</div><h3 class="guh">Business tools</h3><div class="tiles">'+
+ tile("cashflow-snake/","🐍","Outrun the Cash-Flow Snake","Adult STEM game: cash flow, runway & pricing","Business owners","band-f")+
+ tile("#/posse","🎪","On-Call Posse (staff)","Event crew + pricing tool","Grown-up check","band-f")+
+ '</div>'+foot()}
 
 /* ---------- PRE-K ---------- */
 var ABC=[["A","🍎","apple"],["B","🐝","bee"],["C","🐄","cow"],["D","🐕","dog"],["E","🥚","egg"],["F","🐟","fish"],["G","🐐","goat"],["H","🐴","horse"],["I","🦎","iguana"],["J","🧃","juice"],["K","🪁","kite"],["L","🍋","lemon"],["M","🐒","monkey"],["N","🪺","nest"],["O","🐙","octopus"],["P","🐷","pig"],["Q","👸","queen"],["R","🐇","rabbit"],["S","☀️","sun"],["T","🐢","turtle"],["U","☂️","umbrella"],["V","🎻","violin"],["W","🍉","watermelon"],["Y","🧶","yarn"],["Z","🦓","zebra"]];
@@ -482,23 +489,24 @@ var P_KEY="stem:parent_until",P_MS=15*60*1000,gateNext=null,gateAns=0;
 function isParent(){try{return Date.now()<parseInt(sessionStorage.getItem(P_KEY)||"0",10)}catch(e){return false}}
 function setParent(){try{sessionStorage.setItem(P_KEY,String(Date.now()+P_MS))}catch(e){}}
 function lockScroll(on){document.body.classList.toggle("sheet-open",on)}
+function on(id,ev,fn){var e=document.getElementById(id);if(e)e.addEventListener(ev,fn)}
 var gEl=document.getElementById("pgate"),gQ=document.getElementById("pg-q"),gIn=document.getElementById("pg-in"),gErr=document.getElementById("pg-err"),tEl=document.getElementById("ptutor");
 function newQ(){var a=rnd(12,19),b=rnd(4,9),c=rnd(11,39);gateAns=a*b+c;gQ.textContent=a+" × "+b+" + "+c+" = ?";gIn.value=""}
 function openGate(next){if(isParent()){if(next)next();return}gateNext=next||null;newQ();gErr.hidden=true;gEl.hidden=false;lockScroll(true);setTimeout(function(){try{gIn.focus()}catch(e){}},40)}
 function closeGate(){gEl.hidden=true;lockScroll(false);gateNext=null}
-function openTutor(){tEl.hidden=false;lockScroll(true);var c=document.getElementById("pt-close");if(c)c.focus()}
-function closeTutor(){tEl.hidden=true;lockScroll(false)}
+function openTutor(){if(!tEl)return;tEl.hidden=false;lockScroll(true);var c=document.getElementById("pt-close");if(c)c.focus()}
+function closeTutor(){if(tEl)tEl.hidden=true;lockScroll(false)}
 document.getElementById("pg-form").addEventListener("submit",function(e){e.preventDefault();
  if(parseInt(gIn.value,10)===gateAns){setParent();var n=gateNext;closeGate();if(n)n()}else{gErr.hidden=false;newQ()}});
 document.getElementById("pg-cancel").addEventListener("click",function(){closeGate()});
-document.getElementById("pt-close").addEventListener("click",closeTutor);
-document.getElementById("pt-bg").addEventListener("click",closeTutor);
-document.getElementById("pt-lock").addEventListener("click",function(){try{sessionStorage.removeItem(P_KEY)}catch(e){}closeTutor();toast("Locked · back to the kids' side")});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!gEl.hidden)closeGate();else if(!tEl.hidden)closeTutor()}});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ptutor]");if(b){e.preventDefault();openGate(openTutor)}});
+on("pt-close","click",closeTutor);
+on("pt-bg","click",closeTutor);
+on("pt-lock","click",function(){try{sessionStorage.removeItem(P_KEY)}catch(e){}closeTutor();toast("Locked · back to the kids' side")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!gEl.hidden)closeGate();else if(tEl&&!tEl.hidden)closeTutor()}});
+document.addEventListener("click",function(e){var al=e.target.closest&&e.target.closest("[data-adultlab]");if(al){e.preventDefault();openGate(function(){location.href="adult/"});return}var b=e.target.closest&&e.target.closest("[data-ptutor]");if(b){e.preventDefault();openGate(openTutor)}});
 
 /* ---------- ROUTER ---------- */
-var R={home:[home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:[letters,"prek"],life:[life,"prek"],g13:[g13],fables:[fables,"g13"],math:[math,"g13"],g36:[g36],
+var R={home:[ADULT?adult:home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:[letters,"prek"],life:[life,"prek"],g13:[g13],fables:[fables,"g13"],math:[math,"g13"],g36:[g36],
  circuit:[circuit,"g36"],essay:[essay,"g36"],checkbook:[checkbook,"g36"],
  history:[function(){quiz({key:"hist",title:"🏛️ Ancient World Quiz",qs:HIST,back:"#/g36"})},"g36"],
  plants:[function(){quiz({key:"plants",title:"🌿 Chlorophyll Check",qs:PLANTS,back:"#/g36"})},"g36"],
@@ -513,6 +521,9 @@ var R={home:[home],grammar:[grammar,1],prek:[prek],alpha:[alpha,"prek"],letters:
 var parentOf=null;
 function route(){clearTimers();clearLaters();try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
  var parts=(location.hash||"#/home").replace(/^#\/?/,"").split("/"),name=parts[0]||"home",arg=parts[1],b=parts[2],c=parts[3];
+ var ADULT_ROUTES={adult:1,cdl:1,epa:1,cjbat:1,posse:1};
+ if(!ADULT&&ADULT_ROUTES[name]){location.replace("adult/#/"+(name==="adult"?"home":parts.join("/")));return}
+ if(ADULT&&name!=="home"&&!ADULT_ROUTES[name]){location.replace("../#/"+parts.join("/"));return}
  var r=R[name]||R.home;if(!R[name])name="home";
  if(name==="posse"&&!isParent()){history.replaceState(null,"",location.pathname+location.search+"#/home");openGate(function(){location.hash="#/posse"});parts=["home"];name="home";r=R.home;arg=undefined}
  parentOf=name==="home"?null:(arg!==undefined&&(name==="fables")?"fables":(typeof r[1]==="string"?r[1]:"home"));

@@ -1,9 +1,9 @@
 /* STEM on Call service worker. Scope: /gold/stem/
    HTML network-first (updates show right away; cached copy only offline). CSS/JS/images stale-while-revalidate keyed by full URL, so ?v= cache-busting works.
    Bump VERSION when SHELL changes. */
-var VERSION = "stem-v3";
+var VERSION = "stem-v4";
 var SHELL = VERSION + "-shell", RUNTIME = VERSION + "-runtime";
-var SHELL_URLS = ["./", "app.css?v=3", "app.js?v=3", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
+var SHELL_URLS = ["./", "app.css?v=4", "app.js?v=4", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "../css/fonts.css?v=1", "../fonts/dmsans-normal-latin.woff2", "../fonts/dmsans-italic-latin.woff2", "../fonts/fraunces-normal-latin.woff2", "../fonts/fraunces-italic-latin.woff2",
   "../assets/brand/stem-on-call-badge.png", "../privacy/"];
 var SCOPE = self.registration.scope;
