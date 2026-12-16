@@ -45,9 +45,9 @@ window.FRIENDS_OF_THE_FARM = {
   },
   partners: {
     /* ---- Our Brands & On-Call Posse ---- */
-    "critters-on-call": { tier: "posse", name: "Critters on Call", src: "critters-on-call-plate.png", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["sports"] },
-    "stem-on-call": { tier: "posse", name: "STEM on Call", src: "stem-on-call-badge.png", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["sports"] },
-    "sheehan-homestead": { tier: "posse", name: "Sheehan Homestead", src: "sheehan-homestead-emblem.png?v=2", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["sports"] },
+    "critters-on-call": { tier: "posse", name: "Critters on Call", src: "critters-on-call-plate.png", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["*"] },
+    "stem-on-call": { tier: "posse", name: "STEM on Call", src: "stem-on-call-nocamp.png", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["*"] },
+    "sheehan-homestead": { tier: "posse", name: "Sheehan Homestead", src: "sheehan-homestead-emblem.png?v=2", dir: "brand", url: "https://sheehanhomestead.com", ours: true, critters: [], games: ["*"] },
 
     /* ---- Co-Sponsors (paid tier, none yet) ---- */
 

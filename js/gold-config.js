@@ -9,24 +9,13 @@ window.GOLD_HIDDEN = [];
 /* v19 (Michael, Dec 10, 2026): games grouped by sponsor category, so each game sells to the right kind of business.
    The hub shows one section per category, in this order. Each game has category + lane (the sponsor types it fits).
    The full sales notes per game are in friends-config.js (targetSponsors) and exports/gold-animals-2026-12/target-sponsors-by-game.txt. */
+/* v26 (Michael, Dec 16, 2026): Barncat Calm (the purr game with the barn cat) is the flagship, so its section comes first. */
 window.GOLD_CATEGORIES = [
-  { id: "food", title: "Food & feed games", blurb: "Restaurant, food and feed store partners" },
+  { id: "animals", title: "Animal care & learning games", blurb: "Vets, pet stores, tutors and learning partners" },
   { id: "sports", title: "Sports games", blurb: "Little-league style sponsor spots" },
-  { id: "animals", title: "Animal care & learning games", blurb: "Vets, pet stores, tutors and learning partners" }
+  { id: "food", title: "Food & feed games", blurb: "Restaurant, food and feed store partners" }
 ];
 window.GOLD_GAMES = [
-  {
-    id: "pyrenees",
-    title: "Pyrenees Guard",
-    problem: "Earn game",
-    solves: "For the kid who wants to earn something",
-    note: "Night watch with a big fluffy Pyr. Start with Betty, unlock Gus at 250 and Sophie at 500. Beat 400 for a Farm Star.",
-    href: "homestead-defender.html",
-    thumb: "games/assets/betty.png",
-    tone: "earn",
-    status: "live",
-    category: "animals", lane: "Vets & animal care"
-  },
   {
     id: "barn-cat",
     title: "Barncat Calm",
@@ -38,6 +27,18 @@ window.GOLD_GAMES = [
     tone: "calm",
     status: "live",
     category: "animals", lane: "Pet stores & wellness"
+  },
+  {
+    id: "pyrenees",
+    title: "Pyrenees Guard",
+    problem: "Earn game",
+    solves: "For the kid who wants to earn something",
+    note: "Night watch with a big fluffy Pyr. Start with Betty, unlock Gus at 250 and Sophie at 500. Beat 400 for a Farm Star.",
+    href: "homestead-defender.html",
+    thumb: "games/assets/betty.png",
+    tone: "earn",
+    status: "live",
+    category: "animals", lane: "Vets & animal care"
   },
   {
     id: "feed-wilbur",
@@ -80,7 +81,7 @@ window.GOLD_GAMES = [
     title: "Penalty Kicks",
     problem: "Soccer game",
     solves: "Soccer on the Swampstead pitch",
-    note: "Swipe up to kick past Goose, our critter goalie. 600 for a Farm Star.",
+    note: "Swipe up to kick past Goose and the Goat, our two critter goalies. 600 for a Farm Star.",
     href: "penalty-kicks.html",
     emoji: "⚽",
     tone: "give",

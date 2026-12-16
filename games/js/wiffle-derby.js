@@ -111,6 +111,83 @@
     e.fillStyle = "#bbb"; e.beginPath(); e.arc(-13.2, pitching ? -19.4 : -17.9, 0.5, 0, 6.3); e.fill();
     e.restore();
   }
+
+  /* ---------- v26 (Michael, Dec 16, 2026): each field gets its own funny look ---------- */
+  function wEmoji(e, ch, x, y, size) { e.save(); e.font = size + "px serif"; e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillText(ch, x, y); e.restore(); }
+  function wSign(e, x, y, w, l1, l2, tilt) {
+    e.save(); e.translate(x, y); e.rotate(tilt || 0);
+    e.fillStyle = "#6a4a2c"; e.fillRect(-w / 2 + 5, 6, 3.5, 26 - Math.min(0, y - 200)); e.fillRect(w / 2 - 8, 6, 3.5, 26);
+    e.fillStyle = "#c89a62"; e.fillRect(-w / 2, -14, w, 24); e.strokeStyle = "#6a4a2c"; e.lineWidth = 1.4; e.strokeRect(-w / 2, -14, w, 24);
+    e.fillStyle = "#3f2a18"; e.textAlign = "center"; e.textBaseline = "middle";
+    e.font = "800 6.5px 'DM Sans', sans-serif"; e.fillText(l1, 0, l2 ? -5.5 : -2);
+    if (l2) { e.font = "700 5.5px 'DM Sans', sans-serif"; e.fillText(l2, 0, 4); }
+    e.restore();
+  }
+  function wSunflower(e, x, base, h) {
+    e.strokeStyle = "#3f7a32"; e.lineWidth = 1.6; e.beginPath(); e.moveTo(x, base); e.lineTo(x, base - h); e.stroke();
+    e.fillStyle = "#f2c230"; for (var i = 0; i < 10; i++) { var a = i * 0.628; e.beginPath(); e.ellipse(x + Math.cos(a) * 5, base - h + Math.sin(a) * 5, 3, 1.6, a, 0, 6.3); e.fill(); }
+    e.fillStyle = "#6b4426"; e.beginPath(); e.arc(x, base - h, 3, 0, 6.3); e.fill();
+  }
+  function drawFieldArt(e, FX, FT, t) {
+    var id = field.id;
+    if (id === "pasture") {
+      /* sunny morning: smiling sun, rolling hills, hay bales, cows, butterflies */
+      e.fillStyle = "#ffd84d"; e.beginPath(); e.arc(318, 150, 13, 0, 6.3); e.fill();
+      e.strokeStyle = "#ffd84d"; e.lineWidth = 1.5; for (var i = 0; i < 10; i++) { var a = i * 0.628 + t * 0.2; e.beginPath(); e.moveTo(318 + Math.cos(a) * 16, 150 + Math.sin(a) * 16); e.lineTo(318 + Math.cos(a) * 20, 150 + Math.sin(a) * 20); e.stroke(); }
+      e.fillStyle = "#5a3a10"; e.beginPath(); e.arc(314, 148, 1.3, 0, 6.3); e.arc(322, 148, 1.3, 0, 6.3); e.fill();
+      e.strokeStyle = "#5a3a10"; e.lineWidth = 1; e.beginPath(); e.arc(318, 151, 5, 0.3, Math.PI - 0.3); e.stroke();
+      e.fillStyle = "#8fbf6a"; e.beginPath(); e.ellipse(60, GROUND - 60, 110, 26, 0, Math.PI, 0); e.ellipse(250, GROUND - 62, 130, 24, 0, Math.PI, 0); e.fill();
+      /* hay bales on the left, behind the batter */
+      [[14, 12], [36, 10]].forEach(function (b) { e.fillStyle = "#d9b45a"; e.beginPath(); e.arc(b[0], GROUND - b[1] + 2, b[1], 0, 6.3); e.fill(); e.strokeStyle = "#b08a34"; e.lineWidth = 1; e.beginPath(); e.arc(b[0], GROUND - b[1] + 2, b[1] * 0.55, 0, 6.3); e.stroke(); });
+      /* cows grazing in the outfield grass, left of the fence */
+      wEmoji(e, "\ud83d\udc04", FX - 62, GROUND + 2, 20); wEmoji(e, "\ud83d\udc2e", FX - 36, GROUND + 2, 15);
+      /* butterflies */
+      for (var k = 0; k < 3; k++) { var bx = 120 + k * 40 + Math.sin(t * 0.8 + k) * 14, by = 200 + k * 22 + Math.cos(t * 1.3 + k) * 8; wEmoji(e, "\ud83e\udd8b", bx, by, 11); }
+      wSign(e, 190, 128, 66, "WELCOME TO", "PASTURE LOT", -0.03);
+    } else if (id === "barnyard") {
+      /* late afternoon: red barn with a rooster on the roof, silo, pig in a puddle */
+      e.fillStyle = "rgba(255,236,170,0.9)"; e.beginPath(); e.arc(318, 128, 14, 0, 6.3); e.fill();
+      e.fillStyle = "#a8322a"; e.fillRect(6, GROUND - 118, 62, 58);
+      e.fillStyle = "#7d221c"; e.beginPath(); e.moveTo(1, GROUND - 116); e.lineTo(37, GROUND - 142); e.lineTo(73, GROUND - 116); e.closePath(); e.fill();
+      e.fillStyle = "#f3e6cc"; e.fillRect(27, GROUND - 90, 20, 30); e.strokeStyle = "#a8322a"; e.lineWidth = 1.6; e.beginPath(); e.moveTo(27, GROUND - 90); e.lineTo(47, GROUND - 60); e.moveTo(47, GROUND - 90); e.lineTo(27, GROUND - 60); e.stroke();
+      wEmoji(e, "\ud83d\udc13", 37, GROUND - 138 + Math.sin(t * 4) * 1.2, 15);
+      e.fillStyle = "#b9b3a6"; e.fillRect(76, GROUND - 126, 16, 66); e.fillStyle = "#8d877b"; e.beginPath(); e.ellipse(84, GROUND - 126, 8, 5, 0, Math.PI, 0); e.fill();
+      /* pig cooling off in a mud puddle in front of the barn */
+      e.fillStyle = "#6b4d33"; e.beginPath(); e.ellipse(22, GROUND - 2, 20, 5, 0, 0, 6.3); e.fill();
+      wEmoji(e, "\ud83d\udc37", 22, GROUND + 1, 17);
+      wEmoji(e, "\ud83d\udc07", FX - 30, GROUND + 1, 14);
+      e.fillStyle = "#3f2a18"; e.font = "800 6.5px 'DM Sans', sans-serif"; e.textAlign = "center"; if (Math.sin(t * 1.5) > -0.2) e.fillText("COCK-A-DOODLE-DOO!", 60, GROUND - 150);
+      wSign(e, 176, 190, 66, "BARNYARD", "NO PIGS ON BASES", 0.03);
+    } else if (id === "swampstead") {
+      /* golden hour: string lights, picnic table, donkey and bunny fans, laundry on a line */
+      e.fillStyle = "#ffcf7a"; e.beginPath(); e.arc(300, 190, 18, 0, 6.3); e.fill();
+      e.fillStyle = "#6e7f52"; e.beginPath(); e.ellipse(80, GROUND - 70, 120, 20, 0, Math.PI, 0); e.ellipse(270, GROUND - 72, 110, 18, 0, Math.PI, 0); e.fill();
+      /* string lights from the left edge to a pole near the fence */
+      e.strokeStyle = "#3a332a"; e.lineWidth = 1; e.beginPath(); e.moveTo(0, 120); e.quadraticCurveTo(FX / 2, 150, FX - 10, 118); e.stroke();
+      for (var j = 1; j < 9; j++) { var u = j / 9, lx = u * (FX - 10), ly = (1 - u) * (1 - u) * 120 + 2 * (1 - u) * u * 150 + u * u * 118; e.fillStyle = ["#ffe27a", "#f6a6a6", "#a6d8f6"][j % 3]; e.globalAlpha = 0.7 + 0.3 * Math.abs(Math.sin(t * 2 + j)); e.beginPath(); e.arc(lx, ly + 4, 2.6, 0, 6.3); e.fill(); } e.globalAlpha = 1;
+      e.fillStyle = "#5a4632"; e.fillRect(FX - 12, 116, 3, GROUND - 176);
+      /* picnic table */
+      e.fillStyle = "#8a5a34"; e.fillRect(6, GROUND - 16, 34, 3); e.fillRect(10, GROUND - 13, 2.5, 13); e.fillRect(33, GROUND - 13, 2.5, 13); e.fillRect(2, GROUND - 8, 42, 2.5);
+      wEmoji(e, "\ud83e\udd64", 23, GROUND - 17, 9);
+      wEmoji(e, "\ud83e\udd8c", FX - 50, GROUND + 2, 18); wEmoji(e, "\ud83d\udc07", FX - 26, GROUND + 1, 13);
+      wSign(e, 168, 196, 76, "SWAMPSTEAD YARD", "PICNIC AFTER HOMERS", -0.02);
+    } else if (id === "critterglades") {
+      /* swamp at dusk: add a fan boat with a waving gator, Spanish moss, fireflies and a bleacher of critter fans */
+      e.fillStyle = "rgba(196,206,176,0.55)"; for (var m = 0; m < 4; m++) { e.beginPath(); e.moveTo(238 + m * 3, 150); e.quadraticCurveTo(242 + m * 3, 162, 237 + m * 3, 174); e.lineWidth = 1.2; e.strokeStyle = "rgba(196,206,176,0.55)"; e.stroke(); }
+      /* fan boat on the marsh water */
+      var bob = Math.sin(t * 1.4) * 1.2;
+      e.fillStyle = "#8a8f86"; e.beginPath(); e.arc(300, 262 + bob, 9, 0, 6.3); e.strokeStyle = "#4a4f48"; e.lineWidth = 1; e.stroke();
+      e.fillStyle = "#6b5a3e"; e.beginPath(); e.moveTo(284, 268 + bob); e.lineTo(318, 268 + bob); e.lineTo(313, 274 + bob); e.lineTo(288, 274 + bob); e.closePath(); e.fill();
+      wEmoji(e, "\ud83d\udc0a", 297, 269 + bob, 13);
+      /* fireflies */
+      for (var f = 0; f < 10; f++) { var fx = 20 + f * 32 + Math.sin(t * 0.7 + f) * 8, fy = 214 + (f % 3) * 18 + Math.cos(t * 0.9 + f * 2) * 6; e.fillStyle = "rgba(230,255,120," + (0.35 + 0.65 * Math.abs(Math.sin(t * 2 + f))).toFixed(2) + ")"; e.beginPath(); e.arc(fx, fy, 1.7, 0, 6.3); e.fill(); }
+      /* bleacher with critter fans on the left */
+      e.fillStyle = "#4a3b52"; e.fillRect(2, GROUND - 34, 52, 4); e.fillRect(6, GROUND - 22, 48, 4); e.fillRect(4, GROUND - 30, 2.5, 30); e.fillRect(50, GROUND - 30, 2.5, 30);
+      ["\ud83d\udc10", "\ud83d\udc14", "\ud83e\udd86"].forEach(function (c, i) { wEmoji(e, c, 12 + i * 16, GROUND - 35 + Math.sin(t * 3 + i) * 1.2, 12); });
+      wEmoji(e, "\ud83d\udc38", 30, GROUND - 23 + Math.sin(t * 3 + 2) * 1.2, 11);
+      wSign(e, 120, 222, 78, "CRITTERGLADES", "GATORS BAT LAST", 0.02);
+    }
+  }
   function draw() {
     var e = ctx;
     var FX = FENCE_X(), FT = FENCE_TOP();
@@ -129,6 +206,7 @@
     e.fillStyle = field.ground; e.fillRect(0, GROUND, W, H - GROUND);
     e.fillStyle = "#b08a5a"; e.beginPath(); e.ellipse(PLATE, GROUND + 6, 40, 8, 0, 0, 6.3); e.fill(); /* infield dirt */
     e.fillStyle = "#fff"; e.beginPath(); e.moveTo(PLATE - 7, GROUND + 4); e.lineTo(PLATE + 7, GROUND + 4); e.lineTo(PLATE + 7, GROUND + 8); e.lineTo(PLATE, GROUND + 11); e.lineTo(PLATE - 7, GROUND + 8); e.fill();
+    drawFieldArt(e, FX, FT, g.t);
     /* beyond the fence */
     if (field.id !== "critterglades") {
       e.fillStyle = "#5b4630"; e.fillRect(FX + pw + 4, GROUND - 6, W - FX - pw, 10);

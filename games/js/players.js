@@ -24,8 +24,29 @@
   var PAGE_GAME = pageGameEarly();
   function partnerSrc(lg) { return lg && lg.src ? (lg.dir === "brand" ? BRAND_DIR : LOGO_DIR) + lg.src : null; }
   /* a partner shows in this game when its games list has "*", this game's id, or a group (such as "sports") that includes it */
+  /* v26 (Michael, Dec 16, 2026): by default only Michael's own brands (Critters on Call, STEM on Call, Sheehan Homestead) show.
+     Outside partners (Local GOATs such as Krackers Boiled Peanuts) show only on demand:
+       ?sponsor=all        shows every partner, as before
+       ?sponsor=<id>       shows every partner and features that one (e.g. ?sponsor=krackers)
+     A small "Show partner sponsors" link under the sponsor row toggles the same thing. Remembered for this browser tab only. */
+  var SPONSOR_MODE = (function () {
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("sponsor"); } catch (e) {}
+    if (q !== null) {
+      q = String(q).toLowerCase();
+      try { if (!q || q === "ours" || q === "off" || q === "default") sessionStorage.removeItem("gold-sponsor-show"); else sessionStorage.setItem("gold-sponsor-show", q); } catch (e) {}
+      return (!q || q === "ours" || q === "off" || q === "default") ? null : q;
+    }
+    try { return sessionStorage.getItem("gold-sponsor-show") || null; } catch (e) { return null; }
+  })();
+  var SHOW_PARTNERS = !!SPONSOR_MODE;
+  function outsideShown(pid) {
+    if (!SHOW_PARTNERS) return false;
+    return true;
+  }
   function partnerHere(pid) {
     var lg = LOGOS[pid]; if (!lg) return false;
+    if (!lg.ours && !outsideShown(pid)) return false;
     var list = lg.games || ["*"];
     for (var i = 0; i < list.length; i++) {
       var g = list[i];
@@ -42,7 +63,16 @@
     if (!partnerHere(pid)) return;
     (LOGOS[pid].critters || []).forEach(function (cid) { PARTNER_OF_CRITTER[cid] = pid; (CRITTERS_OF_PARTNER[pid] = CRITTERS_OF_PARTNER[pid] || []).push(cid); });
   });
+  /* v26: default featured brand rotates through our three brands, one per game. */
+  var OWN_ROTATION = {
+    "charity-stripe": "critters-on-call", "penalty-kicks": "stem-on-call", "swamp-golf": "sheehan-homestead",
+    "pigskin-toss": "critters-on-call", "wiffle-derby": "stem-on-call", "feed-wilbur": "sheehan-homestead",
+    "evade-elon": "critters-on-call", "hunter-shogun": "stem-on-call", "critter-match": "sheehan-homestead"
+  };
   function featuredId() {
+    if (SHOW_PARTNERS && SPONSOR_MODE !== "all" && LOGOS[SPONSOR_MODE]) return SPONSOR_MODE;
+    if (!SHOW_PARTNERS) { var o = OWN_ROTATION[PAGE_GAME] || "critters-on-call"; return LOGOS[o] ? o : null; }
+    if (SHOW_PARTNERS && SPONSOR_MODE === "all") { var d = OWN_ROTATION[PAGE_GAME] || "critters-on-call"; var fb = (FF.featuredByGame || {})[PAGE_GAME]; return fb && LOGOS[fb] ? fb : d; }
     var f = (FF.featuredByGame || {})[PAGE_GAME] || FF.featuredDefault;
     return f && LOGOS[f] ? f : null;
   }
@@ -77,7 +107,7 @@
      STEM on Call badge, from the STEM on Call brochure. Home-team players wear the Sheehan Homestead emblem. */
   var HOUSE = {
     "sheehan": { src: BRAND_DIR + "sheehan-homestead-emblem.png?v=2", name: "Sheehan Homestead" },
-    "stem": { src: BRAND_DIR + "stem-on-call-badge.png", name: "STEM on Call" }
+    "stem": { src: BRAND_DIR + "stem-on-call-nocamp.png", name: "STEM on Call" }
   };
 
   /* "Did you know?" line on the picker card (Dec 9, 2026). One short, checked fact per critter.
@@ -862,7 +892,14 @@
     }
     /* v21: open "Your brand here" slot at the end of the bottom sponsor strip */
     html += '<div class="sr-tier sr-tier-open"><div class="sr-grid sr-cols-1">' + openSlot() + "</div></div>";
-    rowEl.innerHTML = html;
+    rowEl.innerHTML = html + sponsorToggle();
+  }
+  /* v26: small grown-up link to show or hide partner sponsors (same as ?sponsor=all / ?sponsor=ours). */
+  function sponsorToggle() {
+    var u = new URL(location.href);
+    u.searchParams.set("sponsor", SHOW_PARTNERS ? "ours" : "all");
+    var label = SHOW_PARTNERS ? "Show only our brands" : "Show partner sponsors";
+    return '<p class="sr-toggle" style="text-align:center;margin:.6rem 0 0;font-size:.72rem;opacity:.75"><a href="' + u.pathname + u.search + u.hash + '" style="color:inherit">' + label + "</a></p>";
   }
   /* v21: hub (#games) sponsor strip. Every partner across all games, grouped by tier, plus the open slot.
      No critter names on the tiles. */
@@ -870,12 +907,12 @@
     var host = document.getElementById("hub-sponsors"); if (!host) return;
     host.className = "sponsor-row hub-sponsors"; host.setAttribute("aria-label", "Sponsors and Local GOATs");
     var html = TIERS.map(function (t) {
-      var ids = Object.keys(LOGOS).filter(function (k) { return LOGOS[k].tier === t.id; });
+      var ids = Object.keys(LOGOS).filter(function (k) { return LOGOS[k].tier === t.id && (LOGOS[k].ours || SHOW_PARTNERS); });
       if (!ids.length) return "";
       return '<div class="sr-tier sr-tier-' + t.id + '"><p class="sr-title">' + t.heading + '</p><div class="sr-grid sr-cols-' + (t.cols || 2) + '">' +
         ids.map(function (k) { return tile(LOGOS[k], "sr-tile", ""); }).join("") + "</div></div>";
     }).join("");
-    host.innerHTML = html + '<div class="sr-tier sr-tier-open"><div class="sr-grid sr-cols-1">' + openSlot() + "</div></div>";
+    host.innerHTML = html + '<div class="sr-tier sr-tier-open"><div class="sr-grid sr-cols-1">' + openSlot() + "</div></div>" + sponsorToggle();
   }
   function step(d) {
     var i = ROSTER.findIndex(function (q) { return q.id === currentId; });
