@@ -81,7 +81,7 @@ window.GOLD_GAMES = [
     title: "Penalty Kicks",
     problem: "Soccer game",
     solves: "Soccer on the Swampstead pitch",
-    note: "Swipe up to kick past Goose and the Goat, our two critter goalies. 600 for a Farm Star.",
+    note: "Swipe up to kick past Goose and the Goat, who take turns in goal. 600 for a Farm Star.",
     href: "penalty-kicks.html",
     emoji: "⚽",
     tone: "give",

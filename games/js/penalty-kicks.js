@@ -6,7 +6,10 @@
   var GOAL_L = 100, GOAL_R = 240, BAR = 120, LINE = 198, MID = 170;
   var overlay = document.getElementById("overlay"), startBtn = document.getElementById("start-btn");
   var g = fresh();
-  function fresh() { return { kicks: 0, goals: 0, score: 0, streak: 0, kx: MID, gx: MID, dive: null, gdive: null }; }
+  /* v27 (Michael, Dec 16, 2026): ONE goalie in goal at a time. Goose and the Goat take turns, swapping after every kick. */
+  var SWAP = 0.7; /* seconds for the quick swap between kicks */
+  function fresh() { return { kicks: 0, goals: 0, score: 0, streak: 0, kx: MID, dive: null, hop: false, keeper: "goose", swap: null }; }
+  function isGoat() { return g.keeper === "goat"; }
   document.getElementById("best").textContent = CrittersPlay.getBest(KEY);
   function hud() {
     document.getElementById("score").textContent = g.score;
@@ -21,36 +24,34 @@
       var shotX = st.ball.to.x, side = Math.sign(shotX - g.kx) || 1;
       var dir = Math.random() < 0.38 ? side : -side; /* guesses the right way a bit over a third of the time */
       g.dive = { dir: dir, speed: 105 + Math.random() * 40 };
-      /* v26: the Goat, second goalie. Guesses on its own, so sometimes both dive the same way (easy goal)
-         and sometimes they cover both corners. */
-      var gside = Math.sign(shotX - g.gx) || -side;
-      var gdir = Math.random() < 0.42 ? gside : -gside;
-      g.gdive = { dir: gdir, speed: 95 + Math.random() * 40, hop: Math.random() < 0.5 };
+      g.hop = isGoat() && Math.random() < 0.5;
     },
     update: function (dt, st) {
       if (g.dive) {
         g.kx = Math.max(GOAL_L + 14, Math.min(GOAL_R - 14, g.kx + g.dive.dir * g.dive.speed * dt));
-        g.gx = Math.max(GOAL_L + 14, Math.min(GOAL_R - 14, g.gx + g.gdive.dir * g.gdive.speed * dt));
       } else if (!st.ball) {
-        g.kx = MID - 30 + Math.sin(st.t * 1.6) * 16;
-        g.gx = MID + 30 - Math.sin(st.t * 1.6 + 0.8) * 16;
+        g.kx = MID + Math.sin(st.t * 1.6) * 34;
       }
+      if (g.swap) { g.swap.t += dt; if (g.swap.t >= SWAP) g.swap = null; }
     },
     judge: function (h, v) {
       var x = MID + h, y = 160 - v;
       if (x < GOAL_L + 4 || x > GOAL_R - 4) return { hit: false, pts: 0, label: x < MID ? "Just wide left" : "Just wide right" };
       if (y < BAR + 2) return { hit: false, pts: 0, label: "Over the bar!" };
-      if (v < -40) return { hit: false, pts: 0, label: "A gentle roller. The goalies share it" };
-      var gooseSave = Math.abs(x - g.kx) < 22 && y > BAR + 6;
-      var goatSave = Math.abs(x - g.gx) < 20 && y > BAR + 6;
-      if (gooseSave && goatSave) return { hit: false, pts: 0, label: "Double save! Goose and the Goat pile on" };
-      if (gooseSave) return { hit: false, pts: 0, label: "Saved by Goose!" };
-      if (goatSave) return { hit: false, pts: 0, label: "Saved by the Goat! Baa-locked!" };
+      if (v < -40) return { hit: false, pts: 0, label: isGoat() ? "A gentle roller. The Goat scoops it up" : "A gentle roller. Goose scoops it up" };
+      if (Math.abs(x - g.kx) < 24 && y > BAR + 6) return { hit: false, pts: 0, label: isGoat() ? "Saved by the Goat! Baa-locked!" : "Saved by Goose!" };
       var corner = Math.abs(h) > 46 && y < BAR + 34;
       return { hit: true, pts: corner ? 150 : 100, label: corner ? "Top corner! GOAL!" : "GOAL!" };
     },
     onResult: function (r) {
-      g.kicks += 1; g.dive = null; g.gdive = null;
+      g.kicks += 1; g.dive = null;
+      /* swap keepers between kicks (not after the last kick of the round) */
+      if (g.kicks < KICKS) {
+        var from = g.keeper;
+        g.keeper = isGoat() ? "goose" : "goat";
+        g.swap = { t: 0, from: from };
+        g.kx = MID;
+      }
       if (r.hit) { g.goals += 1; g.streak += 1; g.score += r.pts + (g.streak > 1 ? 15 * (g.streak - 1) : 0); }
       else g.streak = 0;
       hud();
@@ -65,19 +66,40 @@
       for (var y = BAR; y <= LINE; y += 10) { e.beginPath(); e.moveTo(GOAL_L, y); e.lineTo(GOAL_R, y); e.stroke(); }
       e.fillStyle = "#f6f0e1"; e.fillRect(GOAL_L - 4, BAR - 4, 5, LINE - BAR + 4); e.fillRect(GOAL_R - 1, BAR - 4, 5, LINE - BAR + 4); e.fillRect(GOAL_L - 4, BAR - 4, GOAL_R - GOAL_L + 8, 5);
       e.fillStyle = "#c9a227"; e.fillRect(GOAL_L - 4, BAR - 5, GOAL_R - GOAL_L + 8, 1.5);
-      /* Goose the goalie, in green gloves */
-      e.save(); e.translate(g.kx, LINE - 14); e.scale(1.45, 1.45);
-      TossEngine.goose(e, 0, 0, g.dive ? g.dive.dir < 0 : Math.sin(st.t) < 0);
-      e.fillStyle = "#1f4d2b"; e.beginPath(); e.arc(-14, -6, 3.2, 0, 6.3); e.fill(); e.beginPath(); e.arc(14, -6, 3.2, 0, 6.3); e.fill();
-      e.restore();
-      /* v26: the Goat, second goalie, in gold gloves */
-      e.save(); e.translate(g.gx, LINE - 12);
-      if (g.gdive && g.gdive.hop) e.rotate(g.gdive.dir * 0.35);
-      e.scale(1.45, 1.45);
-      drawGoatKeeper(e, 0, 0, g.gdive ? g.gdive.dir > 0 : Math.sin(st.t) > 0);
-      e.restore();
-      e.font = "bold 7px 'DM Sans', sans-serif"; e.textAlign = "center"; e.fillStyle = "#f3dc8a";
-      e.fillText("GOOSE", g.kx, LINE + 11); e.fillText("THE GOAT", g.gx, LINE + 11);
+      /* One keeper in goal: Goose (green gloves) or the Goat (gold gloves), normal single-goalie size */
+      function drawKeeper(who, x, alpha) {
+        e.save(); e.globalAlpha = alpha;
+        if (who === "goat") {
+          e.translate(x, LINE - 12);
+          if (g.dive && g.hop) e.rotate(g.dive.dir * 0.35);
+          e.scale(1.7, 1.7);
+          drawGoatKeeper(e, 0, 0, g.dive ? g.dive.dir > 0 : Math.sin(st.t) > 0);
+        } else {
+          e.translate(x, LINE - 14); e.scale(1.7, 1.7);
+          TossEngine.goose(e, 0, 0, g.dive ? g.dive.dir < 0 : Math.sin(st.t) < 0);
+          e.fillStyle = "#1f4d2b"; e.beginPath(); e.arc(-14, -6, 3.2, 0, 6.3); e.fill(); e.beginPath(); e.arc(14, -6, 3.2, 0, 6.3); e.fill();
+        }
+        e.restore();
+      }
+      var label = isGoat() ? "THE GOAT · GOALIE" : "GOOSE · GOALIE";
+      if (g.swap) {
+        /* quick swap: the old keeper jogs out one side, then the new one jogs in; never two in the goal */
+        var p = g.swap.t / SWAP, off = GOAL_R + 40;
+        if (p < 0.5) { var q = p / 0.5; drawKeeper(g.swap.from, g.kx + (off - g.kx) * q * q, 1 - q * 0.3); label = g.swap.from === "goat" ? "THE GOAT · GOALIE" : "GOOSE · GOALIE"; }
+        else { var q2 = (p - 0.5) / 0.5; drawKeeper(g.keeper, off - (off - g.kx) * (1 - (1 - q2) * (1 - q2)), 0.7 + q2 * 0.3); }
+      } else drawKeeper(g.keeper, g.kx, 1);
+      if (!g.swap) { e.font = "bold 8px 'DM Sans', sans-serif"; e.textAlign = "center"; e.fillStyle = "#f3dc8a"; e.fillText(label, g.kx, LINE + 12); }
+      if (g.swap && g.swap.t > SWAP * 0.5) {
+        /* short "Goat's in!" / "Goose's in!" banner above the bar */
+        var txt = isGoat() ? "Goat's in!" : "Goose's in!";
+        e.save(); e.globalAlpha = Math.min(1, (SWAP - g.swap.t) * 4 + 0.2);
+        e.font = "700 13px Fraunces, Georgia, serif"; e.textAlign = "center";
+        var tw = e.measureText(txt).width + 18;
+        e.fillStyle = "rgba(22,56,40,0.88)"; e.fillRect(MID - tw / 2, BAR - 26, tw, 19);
+        e.strokeStyle = "#b88a2e"; e.lineWidth = 1; e.strokeRect(MID - tw / 2, BAR - 26, tw, 19);
+        e.fillStyle = "#f3dc8a"; e.fillText(txt, MID, BAR - 12);
+        e.restore();
+      }
     }
   });
 
@@ -212,5 +234,5 @@
     if (CrittersPlay.clearWin) CrittersPlay.clearWin();
     g = fresh(); hud(); overlay.classList.add("hidden"); T.setReady(true);
   });
-  window.PenaltyKicks = { get state() { return g; }, stadiums: STADIUMS, get stadium() { return stadium; } };
+  window.PenaltyKicks = { get state() { return g; }, get engine() { return T.state; }, stadiums: STADIUMS, get stadium() { return stadium; } };
 })();

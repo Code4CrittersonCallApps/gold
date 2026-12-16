@@ -402,7 +402,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (r) { r.update(); }).catch(function () {}); });
 }
 </script>
-<script src="js/gold-config.js?v=26"></script>
+<script src="js/gold-config.js?v=27"></script>
 <script src="games/js/friends-config.js?v=26"></script>
 <script src="games/js/players.js?v=26"></script>
 <script>
@@ -493,7 +493,10 @@ if ("serviceWorker" in navigator) {
     var cats = (window.GOLD_CATEGORIES || []).slice();
     var known = cats.map(function (c) { return c.id; });
     if (games.some(function (g) { return known.indexOf(g.category) < 0; })) cats.push({ id: "__other", title: "More games", blurb: "" });
-    var ordered = [];
+    /* v27 (Michael, Dec 16, 2026): hub leads with Pyrenees Guard (the Pyr), then Barncat Calm, then Feed Wilbur; the rest follow in their current order. */
+    var LEAD = ["pyrenees", "barn-cat", "feed-wilbur"];
+    var ordered = LEAD.map(function (id) { return games.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean);
+    games = games.filter(function (g) { return LEAD.indexOf(g.id) < 0; });
     cats.forEach(function (c) {
       var inCat = games.filter(function (g) { return c.id === "__other" ? known.indexOf(g.category) < 0 : g.category === c.id; });
       if (!inCat.length) return;
