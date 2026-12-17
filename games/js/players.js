@@ -867,6 +867,7 @@
       : '<div class="' + cls + '">' + inner + "</div>";
   }
   var HOME_URL = "https://sheehanhomestead.com";
+  var LOCAL_GOAT_PAGE = "https://code4crittersoncallapps.github.io/critters-on-call/collateral/local-goat/";
   /* v13: the strip between the scoreboard and the court is gone, so the Local GOATs row
      under the court is the only partner row on the page. */
   function renderBar() {
@@ -879,20 +880,71 @@
   function renderRow() {
     if (!rowEl) return;
     var feat = featuredId();
-    var html = rowTiers().map(function (t) {
+    function tierBlock(t) {
       var cols = t.tier.cols || 2;
       return '<div class="sr-tier sr-tier-' + t.tier.id + '"><p class="sr-title">' + t.tier.heading + '</p><div class="sr-grid sr-cols-' + cols + '">' +
         t.ids.map(function (k) { return tile(LOGOS[k], "sr-tile" + (k === feat ? " is-featured" : ""), tileCaption(k)); }).join("") + "</div></div>";
-    }).join("");
+    }
+    var tiers = rowTiers();
+    /* Michael's own brands (Our Brands & On-Call Posse) first, then the other brands underneath them */
+    var html = tiers.filter(function (t) { return t.tier.id === "posse"; }).map(tierBlock).join("");
+    html += otherBrandsBlock();
+    /* Co-Sponsors (paid tier) only when partner sponsors are switched on, as before */
+    html += tiers.filter(function (t) { return t.tier.id !== "posse" && t.tier.id !== "goat"; }).map(tierBlock).join("");
     var goats = (FF.localGoat || []).filter(function (g) { return g && g.name; });
     if (goats.length) {
       var g = goats[Math.floor(Math.random() * goats.length)];
       var inner = '<span class="lg-kicker">Today\u2019s Local GOAT</span><b>' + String(g.name).replace(/[<>&]/g, "") + "</b>";
       html += g.url ? '<a class="local-goat" href="' + g.url + '" target="_blank" rel="noopener">' + inner + "</a>" : '<div class="local-goat">' + inner + "</div>";
     }
-    /* v21: open "Your brand here" slot at the end of the bottom sponsor strip */
+    /* v21: open "Your brand here" slot */
     html += '<div class="sr-tier sr-tier-open"><div class="sr-grid sr-cols-1">' + openSlot() + "</div></div>";
+    /* v27 (Michael, Dec 17, 2026): the Local GOATs sit underneath the Gold sponsor slot, on every game, by default */
+    html += localGoatsBlock();
     rowEl.innerHTML = html + sponsorToggle();
+  }
+  /* v27: other brands under Michael's logos. Same brand list as the teaser slide 8 "other brands" strip
+     (Critters on Call, Local & Community GOAT, Sheehan Homestead, Magic / Bouncy House / Music / Trivia on Call),
+     minus the three logos already shown in the row above (Critters on Call, STEM on Call, Sheehan Homestead). */
+  var OTHER_BRANDS = [
+    { name: "Local & Community GOAT", src: null, wordmark: ["LOCAL &", "COMMUNITY GOAT"], url: LOCAL_GOAT_PAGE },
+    { name: "Magic on Call", src: null, wordmark: ["MAGIC", "ON CALL"], url: null, soon: true },
+    { name: "Bouncy House on Call", src: null, wordmark: ["BOUNCY HOUSE", "ON CALL"], url: null, soon: true },
+    { name: "Music on Call", src: null, wordmark: ["MUSIC", "ON CALL"], url: null, soon: true },
+    { name: "Trivia on Call", src: null, wordmark: ["TRIVIA", "ON CALL"], url: null, soon: true }
+  ];
+  function otherBrandsBlock() {
+    return '<div class="sr-tier sr-tier-other"><p class="sr-title">Other brands</p><div class="sr-grid sr-cols-5">' +
+      OTHER_BRANDS.map(function (b) {
+        var inner = plate(b) + '<span class="sb-name">' + b.name + (b.url ? '&nbsp;<i aria-hidden="true">\u2197</i>' : "") + "</span>" +
+          (b.soon ? '<span class="sb-aka">In discussions</span>' : "");
+        return b.url
+          ? '<a class="sr-tile sr-other" href="' + b.url + '" target="_blank" rel="noopener" aria-label="' + b.name.replace(/&/g, "&amp;") + ' (opens in a new tab)">' + inner + "</a>"
+          : '<div class="sr-tile sr-other">' + inner + "</div>";
+      }).join("") + "</div></div>";
+  }
+  /* v27: Local GOATs under the Gold sponsor slot. Uses this game's own verified Local GOAT partners from friends-config.js;
+     a game with none listed (Barncat Calm, Critter Match, Hunter Shogun) shows every verified Local GOAT. */
+  function goatIdsHere() {
+    function listed(lg) {
+      var list = lg.games || ["*"];
+      for (var i = 0; i < list.length; i++) {
+        var g = list[i];
+        if (g === "*" || g === PAGE_GAME) return true;
+        var grp = (FF.gameGroups || {})[g];
+        if (grp && grp.indexOf(PAGE_GAME) >= 0) return true;
+      }
+      return false;
+    }
+    var all = Object.keys(LOGOS).filter(function (k) { return LOGOS[k].tier === "goat"; });
+    var here = all.filter(function (k) { return listed(LOGOS[k]); });
+    return here.length ? here : all;
+  }
+  function localGoatsBlock() {
+    var ids = goatIdsHere();
+    if (!ids.length) return "";
+    return '<div class="sr-tier sr-tier-goat sr-tier-goat-under"><p class="sr-title"><a class="sr-title-link" href="' + LOCAL_GOAT_PAGE + '" target="_blank" rel="noopener">Local GOATs&nbsp;<i aria-hidden="true">\u2197</i></a></p><div class="sr-grid sr-cols-3">' +
+      ids.map(function (k) { return tile(LOGOS[k], "sr-tile", ""); }).join("") + "</div></div>";
   }
   /* v26: small grown-up link to show or hide partner sponsors (same as ?sponsor=all / ?sponsor=ours). */
   function sponsorToggle() {
@@ -940,7 +992,7 @@
     var stage = shell.querySelector(".game-stage");
     /* v16: a page without the player card (Evade Elon: Feed the Farm) can still show the partner row,
        as long as a partner in the config lists this game. Barn Cat lists none, so it stays without a row. */
-    if (stage && rowTiers().length && !document.body.hasAttribute("data-no-sponsor-row")) {
+    if (stage && !document.body.hasAttribute("data-no-sponsor-row")) { /* v27: every game gets the brand / sponsor / Local GOAT strip */
       rowEl = el("section", "sponsor-row"); rowEl.setAttribute("aria-label", "Partners");
       var after = shell.querySelector(".game-hint") || stage;
       after.insertAdjacentElement("afterend", rowEl);

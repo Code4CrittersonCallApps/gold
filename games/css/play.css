@@ -1317,3 +1317,24 @@ canvas.hunter-portrait { display: block; width: 7rem; height: 8rem; margin: 0 au
 .pc-in { width: 4.5rem; padding: 0.4rem; border-radius: 0.5rem; border: 1px solid rgba(255,248,230,0.3); background: rgba(0,0,0,0.3); color: #f5f0e6; font: inherit; }
 .pc-go { padding: 0.45rem 0.8rem; border-radius: 0.5rem; border: 0; background: #c9a227; color: #14120f; font: inherit; font-weight: 700; min-height: 2.75rem; }
 .pc-err { color: #e88a7a; }
+
+/* v27 (Michael, Dec 17, 2026): other brands underneath Michael's logos; Local GOATs underneath the Gold sponsor slot */
+.sr-tier-other { margin-top: 0.7rem; }
+.sr-grid.sr-cols-4 { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.sr-cols-4 .sr-tile { min-height: 4.6rem; padding: 0.45rem 0.2rem; }
+.sr-cols-4 .sr-tile .sb-logo { height: 2rem; max-width: 4.2rem; }
+.sr-cols-4 .sr-tile .sb-plate-word { height: 2rem; min-width: 0; }
+.sr-cols-4 .sr-tile .sb-plate-word b { font-size: 0.66rem; letter-spacing: 0.03em; }
+.sr-cols-4 .sr-tile .sb-name { font-size: 0.6rem; }
+.sr-cols-4 .sr-tile .sb-aka { font-size: 0.52rem; }
+.sr-tier-goat-under { margin-top: 0.8rem; }
+.sr-title .sr-title-link { color: inherit; text-decoration: none; }
+.sr-title .sr-title-link i { font-style: normal; }
+.sr-title .sr-title-link:hover { text-decoration: underline; }
+.sr-grid.sr-cols-5 { grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
+.sr-cols-5 .sr-tile { grid-column: span 2; min-height: 4.6rem; padding: 0.45rem 0.2rem; }
+.sr-cols-5 .sr-tile:nth-child(4) { grid-column: 2 / span 2; }
+.sr-cols-5 .sr-tile .sb-plate-word { height: 2rem; min-width: 0; }
+.sr-cols-5 .sr-tile .sb-plate-word b { font-size: 0.66rem; letter-spacing: 0.03em; }
+.sr-cols-5 .sr-tile .sb-name { font-size: 0.6rem; }
+.sr-cols-5 .sr-tile .sb-aka { font-size: 0.52rem; }
